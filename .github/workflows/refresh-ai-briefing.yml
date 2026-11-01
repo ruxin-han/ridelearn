@@ -1,0 +1,30 @@
+name: Refresh AI briefing
+
+on:
+  schedule:
+    - cron: '0 0 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/update-ai-briefing.mjs
+      - name: Commit updated briefing
+        run: |
+          if git diff --quiet -- src/data/ai-briefing.json; then
+            echo "No briefing changes"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/ai-briefing.json
+          git commit -m "chore: refresh weekly AI briefing"
+          git push

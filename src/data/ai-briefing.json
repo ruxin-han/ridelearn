@@ -1,0 +1,115 @@
+{
+  "updatedAt": "2026-11-01T12:00:23.918Z",
+  "sourceNote": "自动采集自 Hugging Face Daily Papers 与公开 Model Hub；热度只用于发现候选，课程讲解仍需核对论文、代码和模型卡。",
+  "papers": [
+    {
+      "id": "2610.38293",
+      "title": "EPSBench: Benchmarking LLM Agents for Earnings Forecasting",
+      "summary": "The study introduces EPSBench to evaluate AI agents in forecasting quarterly earnings by linking financial evidence to income-statement drivers and comparing model predictions to analyst consensus.",
+      "publishedAt": "2026-10-28T05:24:11.000Z",
+      "upvotes": 2,
+      "url": "https://huggingface.co/papers/2610.38293",
+      "codeUrl": "https://github.com/JadeXu16/epsbench"
+    },
+    {
+      "id": "2610.38681",
+      "title": "Weaken to Strengthen: Weakening-Induced On-Policy Self-Distillation for Large Reasoning Models",
+      "summary": "WISD improves reasoning models by contrasting them with weaker quantized or pruned versions to generate training signals without privileged data.",
+      "publishedAt": "2026-10-28T00:00:00.000Z",
+      "upvotes": 2,
+      "url": "https://huggingface.co/papers/2610.38681",
+      "codeUrl": "https://github.com/jet-ai-projects/WISD"
+    },
+    {
+      "id": "2610.39293",
+      "title": "Unlocking Any-Order Generation in Pretrained Autoregressive Image Models",
+      "summary": "Pretrained raster-scan autoregressive image models can be adapted into flexible any-order generators via future-aware positional embeddings and an ordering curriculum, enabling inpainting and outpainting with minimal extra compute.",
+      "publishedAt": "2026-10-29T00:00:00.000Z",
+      "upvotes": 2,
+      "url": "https://huggingface.co/papers/2610.39293",
+      "codeUrl": "https://github.com/Ordered-AR/unlockedadaptation"
+    },
+    {
+      "id": "2610.34298",
+      "title": "Matched Capabilities, Different Behaviors: A Controlled Study of MCP and CLI Interfaces for Language Agents",
+      "summary": "Matched interface representations significantly alter agent behavior despite identical executable capabilities, and targeted repair of interface-specific realization improves performance while reducing cost.",
+      "publishedAt": "2026-10-25T00:00:00.000Z",
+      "upvotes": 4,
+      "url": "https://huggingface.co/papers/2610.34298",
+      "codeUrl": "https://github.com/ModalityDance/MICA"
+    },
+    {
+      "id": "2609.05881",
+      "title": "Broken on Arrival: Non-Functional Quantized LLM Artifacts in Public Model Registries and How to Catch Them",
+      "summary": "Quantized small language model files in public registries can be non-functional due to uncalibrated quantization recipes, and screening plus calibration is recommended before release.",
+      "publishedAt": "2026-10-25T00:00:00.000Z",
+      "upvotes": 5,
+      "url": "https://huggingface.co/papers/2609.05881",
+      "codeUrl": "https://github.com/aditi-p31/quantcheck"
+    },
+    {
+      "id": "2610.40564",
+      "title": "Training Foundation Models with a Single Algorithm",
+      "summary": "Foundation-model training stages can be unified under a single likelihood-based algorithm that blends static data and reinforcement learning generations, improving efficiency and capability retention.",
+      "publishedAt": "2026-10-29T00:00:00.000Z",
+      "upvotes": 8,
+      "url": "https://huggingface.co/papers/2610.40564",
+      "codeUrl": "https://github.com/yudasong/unified-training"
+    }
+  ],
+  "models": [
+    {
+      "id": "Nanbeige/Nanbeige4.3-33B",
+      "updatedAt": "2026-10-28T01:59:01.000Z",
+      "likes": 950,
+      "downloads": 15795,
+      "license": "apache-2.0",
+      "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-33B"
+    },
+    {
+      "id": "LiquidAI/LFM3-1.7B",
+      "updatedAt": "2026-10-28T17:16:37.000Z",
+      "likes": 653,
+      "downloads": 37568,
+      "license": "other",
+      "url": "https://huggingface.co/LiquidAI/LFM3-1.7B"
+    },
+    {
+      "id": "XHToken/Spark-X2.6-4B",
+      "updatedAt": "2026-10-31T02:26:15.000Z",
+      "likes": 942,
+      "downloads": 16707,
+      "license": "apache-2.0",
+      "url": "https://huggingface.co/XHToken/Spark-X2.6-4B"
+    },
+    {
+      "id": "RecursiveSI/flint",
+      "updatedAt": "2026-10-21T14:24:03.000Z",
+      "likes": 1285,
+      "downloads": 26703,
+      "license": "apache-2.0",
+      "url": "https://huggingface.co/RecursiveSI/flint"
+    },
+    {
+      "id": "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF",
+      "updatedAt": "2026-10-28T21:27:34.000Z",
+      "likes": 521,
+      "downloads": 2294642,
+      "license": "mit",
+      "url": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF"
+    },
+    {
+      "id": "Diffuspace/Clover-35B-A3B-Preview",
+      "updatedAt": "2026-10-28T03:07:54.000Z",
+      "likes": 199,
+      "downloads": 2352,
+      "license": "apache-2.0",
+      "url": "https://huggingface.co/Diffuspace/Clover-35B-A3B-Preview"
+    }
+  ],
+  "recommendations": [
+    "本周只精读一篇论文：先看问题与实验，再看方法细节。",
+    "试用模型前先核对许可证、显存需求、语言能力和真实场景成本。",
+    "任何榜单结论都用自己的三到五条样例做一次最小验证。"
+  ]
+}

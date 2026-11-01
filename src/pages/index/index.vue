@@ -1,0 +1,438 @@
+<script setup lang="ts">
+import { computed, onMounted, ref } from 'vue'
+import { englishListeningScript, lessons, principles, trackColors, type Lesson } from '../../data/curriculum'
+import aiBriefing from '../../data/ai-briefing.json'
+
+type Tab = 'today' | 'plan' | 'review' | 'profile'
+type Session = 'morning' | 'evening'
+
+const activeTab = ref<Tab>('today')
+const currentDay = ref(1)
+const completed = ref<Record<string, boolean>>({})
+const showRide = ref(false)
+const rideSession = ref<Session>('morning')
+const rideIndex = ref(0)
+const seconds = ref(0)
+const selectedLesson = ref<Lesson | null>(null)
+const showCoach = ref(false)
+const coachStage = ref(0)
+const coachSeconds = ref(0)
+const transcript = ref('')
+const isListening = ref(false)
+const coachFeedback = ref<string[]>([])
+const mastery = ref<'practicing' | 'developing' | 'mastered'>('practicing')
+let timer: ReturnType<typeof setInterval> | null = null
+let coachTimer: ReturnType<typeof setInterval> | null = null
+let rideAutoTimer: ReturnType<typeof setTimeout> | null = null
+let recognition: { start: () => void; stop: () => void } | null = null
+
+const today = computed(() => lessons[currentDay.value - 1])
+const completedCount = computed(() => Object.values(completed.value).filter(Boolean).length)
+const progress = computed(() => Math.round((completedCount.value / 56) * 100))
+const sessionSteps = computed(() => rideSession.value === 'morning' ? today.value.morning : today.value.evening)
+const dueReviews = computed(() => lessons.filter(item => {
+  const gap = currentDay.value - item.day
+  return gap > 0 && [1, 3, 7, 14].includes(gap)
+}).slice(-4).reverse())
+const timeLabel = computed(() => `${String(Math.floor(seconds.value / 60)).padStart(2, '0')}:${String(seconds.value % 60).padStart(2, '0')}`)
+const isFirstTrackLesson = computed(() => today.value.day <= 4)
+const coachPrompts = computed(() => [
+  `先不用专业术语，用你自己的话解释“${today.value.title}”。假设我完全不了解它。`,
+  `很好。现在请举一个你亲身经历或工作中可能出现的例子，说明它如何发生。`,
+  `如果有人理解错了，你会怎样纠正他？请说出它不是什么，或者什么时候不适用。`,
+  `最后，请用“核心是……因为……所以我会……”完成一分钟总结。`
+])
+const coachPrompt = computed(() => coachPrompts.value[coachStage.value])
+const timePhase = computed(() => coachSeconds.value < 35 ? '先把想法说出来' : coachSeconds.value < 80 ? '正在展开，不必赶时间' : '可以慢慢收束到结论')
+const briefingDate = computed(() => new Date(aiBriefing.updatedAt).toLocaleDateString('zh-CN', { year: 'numeric', month: 'short', day: 'numeric' }))
+
+onMounted(() => {
+  const saved = uni.getStorageSync('ridelearn-progress')
+  if (saved) completed.value = saved
+  const day = Number(uni.getStorageSync('ridelearn-day'))
+  if (day >= 1 && day <= 28) currentDay.value = day
+})
+
+function persist() {
+  uni.setStorageSync('ridelearn-progress', completed.value)
+  uni.setStorageSync('ridelearn-day', currentDay.value)
+}
+
+function startRide(session: Session) {
+  rideSession.value = session
+  rideIndex.value = 0
+  seconds.value = 0
+  showRide.value = true
+  timer = setInterval(() => seconds.value++, 1000)
+  playCurrentStep(`${session === 'morning' ? '早间输入' : '晚间输出'}开始。`)
+}
+
+function startCoach() {
+  showCoach.value = true
+  coachStage.value = 0
+  coachSeconds.value = 0
+  transcript.value = ''
+  coachFeedback.value = []
+  mastery.value = 'practicing'
+  coachTimer = setInterval(() => {
+    coachSeconds.value++
+    if (coachSeconds.value === 45) speak('不用着急，请补充一个具体例子。')
+    if (coachSeconds.value === 90) speak('已经表达得很充分了，可以用一句话总结。')
+  }, 1000)
+  speak(`对话训练开始。${coachPrompt.value}`)
+}
+
+function toggleListening() {
+  if (isListening.value) {
+    recognition?.stop()
+    isListening.value = false
+    return
+  }
+  // #ifdef H5
+  const SpeechRecognition = (window as unknown as { SpeechRecognition?: new () => any; webkitSpeechRecognition?: new () => any }).SpeechRecognition
+    || (window as unknown as { webkitSpeechRecognition?: new () => any }).webkitSpeechRecognition
+  if (SpeechRecognition) {
+    const instance = new SpeechRecognition()
+    instance.lang = 'zh-CN'
+    instance.continuous = true
+    instance.interimResults = true
+    instance.onresult = (event: any) => {
+      let words = ''
+      for (let i = event.resultIndex; i < event.results.length; i++) words += event.results[i][0].transcript
+      transcript.value += words
+    }
+    instance.onend = () => { isListening.value = false }
+    instance.onerror = () => {
+      isListening.value = false
+      uni.showToast({ title: '语音识别不可用，可改用文字输入', icon: 'none' })
+    }
+    recognition = instance
+    instance.start()
+    isListening.value = true
+  } else {
+    uni.showToast({ title: '当前环境不支持语音识别，请用文字输入', icon: 'none' })
+  }
+  // #endif
+  // #ifndef H5
+  uni.showToast({ title: '当前版本请用文字输入或接入平台语音插件', icon: 'none' })
+  // #endif
+}
+
+function evaluateAnswer() {
+  const answer = transcript.value.trim()
+  if (!answer) {
+    coachFeedback.value = ['先随便说一句也可以：我理解的核心是……']
+    speak(coachFeedback.value[0])
+    return
+  }
+  const feedback: string[] = []
+  if (answer.length < 28) feedback.push('内容还比较短。请补上“为什么”或“它解决了什么问题”。')
+  if (!/(比如|例如|举例|我遇到|工作中|生活中)/.test(answer)) feedback.push('缺少具体例子。试着从工作或生活中找一个真实场景。')
+  if (!/(因为|所以|导致|意味着|核心|本质)/.test(answer)) feedback.push('逻辑关系还不明显。可以用“因为……所以……”重新连接。')
+  if (coachStage.value >= 2 && !/(不是|不适用|但是|边界|除非|容易误解)/.test(answer)) feedback.push('再补一个边界：它不是什么，或在什么情况下不适用。')
+
+  if (!feedback.length && answer.length >= 60) {
+    mastery.value = coachStage.value >= 2 ? 'mastered' : 'developing'
+    feedback.push('这次表达已经包含概念、逻辑和例子。接下来我会追问边界，确认你能否迁移使用。')
+  } else {
+    mastery.value = answer.length >= 45 ? 'developing' : 'practicing'
+  }
+  coachFeedback.value = feedback.slice(0, 2)
+  speak(coachFeedback.value.join('。'))
+}
+
+function nextCoachStage() {
+  evaluateAnswer()
+  if (mastery.value === 'practicing') return
+  if (coachStage.value < coachPrompts.value.length - 1) {
+    coachStage.value++
+    transcript.value = ''
+    coachSeconds.value = 0
+    setTimeout(() => speak(coachPrompt.value), 500)
+  } else {
+    mastery.value = 'mastered'
+    speak('你已经能够独立解释、举例并说出边界。本次训练完成。')
+  }
+}
+
+function finishCoach() {
+  recognition?.stop()
+  if (coachTimer) clearInterval(coachTimer)
+  completed.value[`${today.value.id}-evening`] = mastery.value === 'mastered'
+  persist()
+  showCoach.value = false
+  uni.showToast({ title: mastery.value === 'mastered' ? '已达到掌握标准' : '练习已保存', icon: 'none' })
+}
+
+function speak(text: string) {
+  // #ifdef H5
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel()
+    const utterance = new SpeechSynthesisUtterance(text)
+    utterance.lang = 'zh-CN'
+    utterance.rate = 0.92
+    window.speechSynthesis.speak(utterance)
+  }
+  // #endif
+}
+
+function playCurrentStep(prefix = '') {
+  const instruction = `${prefix}${sessionSteps.value[rideIndex.value]}`
+  const shouldPlayEnglish = rideSession.value === 'morning'
+    && today.value.track === 'english'
+    && /盲听|英文原声|英文素材/.test(instruction)
+  if (!shouldPlayEnglish) {
+    speak(instruction)
+    scheduleAutoAdvance()
+    return
+  }
+  // #ifdef H5
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel()
+    const guide = new SpeechSynthesisUtterance(`${instruction}。下面开始播放，原文暂不显示。`)
+    guide.lang = 'zh-CN'
+    guide.rate = 0.92
+    const passage = new SpeechSynthesisUtterance(englishListeningScript)
+    passage.lang = 'en-US'
+    passage.rate = 0.88
+    window.speechSynthesis.speak(guide)
+    window.speechSynthesis.speak(passage)
+    scheduleAutoAdvance()
+    return
+  }
+  // #endif
+  speak(instruction)
+  scheduleAutoAdvance()
+}
+
+function scheduleAutoAdvance() {
+  if (rideAutoTimer) clearTimeout(rideAutoTimer)
+  const step = sessionSteps.value[rideIndex.value]
+  const minutes = Number(step.match(/(\d+)\s*分钟/)?.[1] || 2)
+  rideAutoTimer = setTimeout(() => advanceRideStep(), minutes * 60 * 1000)
+}
+
+function advanceRideStep() {
+  if (rideIndex.value < sessionSteps.value.length - 1) {
+    rideIndex.value++
+    playCurrentStep('上一阶段已完成。')
+  } else {
+    speak('本次学习已完成，进度已经记录。')
+    finishRide()
+  }
+}
+
+function nextStep() {
+  if (rideAutoTimer) clearTimeout(rideAutoTimer)
+  advanceRideStep()
+}
+
+function finishRide() {
+  if (timer) clearInterval(timer)
+  if (rideAutoTimer) clearTimeout(rideAutoTimer)
+  const key = `${today.value.id}-${rideSession.value}`
+  completed.value[key] = true
+  persist()
+  showRide.value = false
+  uni.showToast({ title: '本次学习已记录', icon: 'success' })
+}
+
+function toggleComplete(session: Session) {
+  const key = `${today.value.id}-${session}`
+  completed.value[key] = !completed.value[key]
+  persist()
+}
+
+function chooseDay(day: number) {
+  currentDay.value = day
+  persist()
+  activeTab.value = 'today'
+}
+
+function openLesson(lesson: Lesson) {
+  selectedLesson.value = lesson
+}
+
+function openExternal(url: string) {
+  // #ifdef H5
+  window.open(url, '_blank', 'noopener,noreferrer')
+  // #endif
+  // #ifndef H5
+  uni.setClipboardData({ data: url, success: () => uni.showToast({ title: '链接已复制', icon: 'none' }) })
+  // #endif
+}
+
+const tabs = [
+  { key: 'today' as const, label: '今日', icon: '◉' },
+  { key: 'plan' as const, label: '课程', icon: '▦' },
+  { key: 'review' as const, label: '复习', icon: '↻' },
+  { key: 'profile' as const, label: '我的', icon: '◎' }
+]
+</script>
+
+<template>
+  <view class="app-shell">
+    <view class="topbar">
+      <view>
+        <text class="eyebrow">RIDE · RECALL · GROW</text>
+        <text class="brand">骑学</text>
+      </view>
+      <view class="streak"><text class="flame">◆</text><text>{{ Math.ceil(completedCount / 2) }} 天</text></view>
+    </view>
+
+    <scroll-view scroll-y class="content">
+      <view v-if="activeTab === 'today'" class="page">
+        <view class="hero-card">
+          <view class="hero-copy">
+            <text class="micro">第 {{ today.week }} 周 · DAY {{ today.day }}</text>
+            <text class="hero-title">把路上的风，变成成长的回声。</text>
+            <text class="hero-sub">今天专注 {{ today.trackName }} · {{ today.title }}</text>
+          </view>
+          <view class="progress-ring" :style="{ '--p': `${progress * 3.6}deg` }">
+            <view class="ring-inner"><text class="ring-num">{{ progress }}</text><text class="ring-unit">%</text></view>
+          </view>
+        </view>
+
+        <view class="safety-note"><text class="safety-icon">!</text><text>请在出发前操作。骑行中只听音频，不看屏幕。</text></view>
+
+        <view class="section-head"><text>今日双程</text><text class="section-meta">共 60 分钟</text></view>
+        <view class="session-card morning">
+          <view class="session-time"><text class="time-large">30</text><text>分钟</text></view>
+          <view class="session-main">
+            <text class="session-tag">去程 · 输入</text>
+            <text class="session-title">听懂一个核心概念</text>
+            <text class="session-desc">{{ isFirstTrackLesson ? '先验唤醒 → 精听 → 跟随作答 → 一句话总结' : '回忆 → 精听 → 跟随作答 → 一句话总结' }}</text>
+          </view>
+          <button class="round-play" @click="startRide('morning')">▶</button>
+        </view>
+        <view class="session-card evening">
+          <view class="session-time"><text class="time-large">30</text><text>分钟</text></view>
+          <view class="session-main">
+            <text class="session-tag">返程 · 输出</text>
+            <text class="session-title">把知识说成自己的</text>
+            <text class="session-desc">回忆 → 复述 → 校准 → 明日线索</text>
+          </view>
+          <button class="round-play dark" @click="startCoach">◉</button>
+        </view>
+
+        <view class="recall-card">
+          <text class="quote-mark">“</text>
+          <text class="recall-label">今日主动回忆</text>
+          <text class="recall-question">{{ today.recallQuestion }}</text>
+          <view class="recall-actions">
+            <button @click="toggleComplete('morning')">{{ completed[`${today.id}-morning`] ? '✓ 早间已完成' : '标记早间完成' }}</button>
+            <button @click="toggleComplete('evening')">{{ completed[`${today.id}-evening`] ? '✓ 晚间已完成' : '标记晚间完成' }}</button>
+          </view>
+        </view>
+      </view>
+
+      <view v-else-if="activeTab === 'plan'" class="page">
+        <view class="page-intro"><text class="micro">28 DAY CURRICULUM</text><text class="page-title">四周能力跃迁</text><text class="page-desc">四类主题交错学习。每一天都由输入、提取、输出和校准构成。</text></view>
+        <view class="legend">
+          <view v-for="(color, key) in trackColors" :key="key"><view class="legend-dot" :style="{ background: color }"></view><text>{{ { english: '英语', expression: '表达', psychology: '心理', ai: '大模型' }[key] }}</text></view>
+        </view>
+        <view v-for="week in 4" :key="week" class="week-block">
+          <view class="week-title"><text>WEEK {{ week }}</text><text>{{ ['建立系统', '加深理解', '迁移应用', '综合输出'][week - 1] }}</text></view>
+          <view class="lesson-row" v-for="lesson in lessons.filter(x => x.week === week)" :key="lesson.id" @click="openLesson(lesson)">
+            <view class="day-dot" :style="{ borderColor: trackColors[lesson.track] }"><text>{{ lesson.day }}</text></view>
+            <view class="lesson-copy"><text class="lesson-track">{{ lesson.trackName }}</text><text class="lesson-title">{{ lesson.title }}</text></view>
+            <text v-if="completed[`${lesson.id}-evening`]" class="done">✓</text><text v-else class="chevron">›</text>
+          </view>
+        </view>
+      </view>
+
+      <view v-else-if="activeTab === 'review'" class="page">
+        <view class="page-intro"><text class="micro">SPACED REPETITION</text><text class="page-title">该忘的时候，恰好想起</text><text class="page-desc">系统按 1、3、7、14 天安排回忆。先回答，再打开答案。</text></view>
+        <view v-if="dueReviews.length" class="review-list">
+          <view v-for="item in dueReviews" :key="item.id" class="review-card" @click="openLesson(item)">
+            <text class="review-gap">DAY {{ item.day }} · {{ item.trackName }}</text>
+            <text class="review-title">{{ item.recallQuestion }}</text>
+            <text class="review-cta">开始口述回忆 →</text>
+          </view>
+        </view>
+        <view v-else class="empty-state"><text class="empty-symbol">◌</text><text class="empty-title">还没有到期的复习</text><text>完成第 1 天后，间隔复习卡会出现在这里。</text></view>
+      </view>
+
+      <view v-else class="page">
+        <view class="profile-card"><text class="micro">YOUR LEARNING SYSTEM</text><text class="page-title">不是更用力，而是更会学。</text><view class="stats"><view><text class="stat-value">{{ completedCount }}</text><text class="stat-label">完成航段</text></view><view><text class="stat-value">{{ completedCount * 30 }}</text><text class="stat-label">学习分钟</text></view><view><text class="stat-value">{{ progress }}%</text><text class="stat-label">课程进度</text></view></view></view>
+        <view class="section-head"><text>高手共同使用的方法</text></view>
+        <view class="principle-grid">
+          <view v-for="(item, index) in principles" :key="item.name" class="principle-card"><text class="principle-num">0{{ index + 1 }}</text><text class="principle-name">{{ item.name }}</text><text class="principle-desc">{{ item.desc }}</text></view>
+        </view>
+        <button class="reset-button" @click="completed = {}; currentDay = 1; persist()">重置本地进度</button>
+      </view>
+      <view class="bottom-spacer"></view>
+    </scroll-view>
+
+    <view class="tabbar">
+      <view v-for="tab in tabs" :key="tab.key" :class="['tab', { active: activeTab === tab.key }]" @click="activeTab = tab.key"><text class="tab-icon">{{ tab.icon }}</text><text>{{ tab.label }}</text></view>
+    </view>
+
+    <view v-if="showRide" class="ride-overlay">
+      <view class="ride-top"><text>{{ rideSession === 'morning' ? '去程 · 输入' : '返程 · 输出' }}</text><text>{{ timeLabel }}</text></view>
+      <view class="pulse-wrap"><view class="pulse p1"></view><view class="pulse p2"></view><view class="voice-core">◖</view></view>
+      <text class="ride-kicker">自动进行中 · {{ rideIndex + 1 }} / {{ sessionSteps.length }}</text>
+      <text class="ride-title">{{ sessionSteps[rideIndex] }}</text>
+      <text class="ride-hint">无需触碰屏幕，阶段结束后会自动继续 · 耳机音量请勿遮蔽环境声</text>
+      <button class="ride-next" @click="nextStep">{{ rideIndex === sessionSteps.length - 1 ? '停车后可提前结束' : '停车后可手动跳到下一步' }}</button>
+      <button class="ride-exit" @click="finishRide">提前结束</button>
+    </view>
+
+    <view v-if="showCoach" class="coach-overlay">
+      <view class="coach-head"><view><text class="coach-eyebrow">AI DIALOGUE COACH</text><text class="coach-phase">{{ timePhase }}</text></view><button @click="finishCoach">结束</button></view>
+      <view class="stage-line"><view v-for="index in 4" :key="index" :class="['stage-dot', { active: index - 1 <= coachStage }]" /></view>
+      <scroll-view scroll-y class="coach-scroll">
+        <view class="coach-bubble">
+          <text class="coach-role">教练追问 · {{ coachStage + 1 }}/4</text>
+          <text class="coach-question">{{ coachPrompt }}</text>
+        </view>
+        <view v-if="coachFeedback.length" class="feedback-card">
+          <text class="feedback-title">刚才可以这样改进</text>
+          <text v-for="item in coachFeedback" :key="item" class="feedback-item">• {{ item }}</text>
+          <text class="feedback-scaffold">不会说时，可用：我理解的核心是……因为……比如……所以……</text>
+        </view>
+        <textarea v-model="transcript" class="transcript-box" maxlength="1000" placeholder="语音识别内容会出现在这里；也可以停车后直接输入……" />
+      </scroll-view>
+      <view class="coach-controls">
+        <button :class="['mic-button', { listening: isListening }]" @click="toggleListening"><text>{{ isListening ? '■' : '●' }}</text><text>{{ isListening ? '停止聆听' : '按下开始说' }}</text></button>
+        <button class="feedback-button" @click="evaluateAnswer">先听反馈</button>
+        <button class="coach-next" @click="nextCoachStage">{{ coachStage === 3 ? '完成掌握检验' : '反馈后继续追问' }}</button>
+      </view>
+    </view>
+
+    <view v-if="selectedLesson" class="modal-mask" @click.self="selectedLesson = null">
+      <view class="lesson-modal">
+        <view class="modal-handle"></view>
+        <view class="modal-head">
+          <text class="micro">DAY {{ selectedLesson.day }} · {{ selectedLesson.trackName }}</text>
+          <button class="modal-close" aria-label="关闭课程详情" @click="selectedLesson = null">×</button>
+        </view>
+        <text class="modal-title">{{ selectedLesson.title }}</text>
+        <view v-if="selectedLesson.track === 'ai'" class="briefing-panel">
+          <view class="briefing-head"><text>本期前沿简报</text><text>更新于 {{ briefingDate }}</text></view>
+          <text class="briefing-note">{{ aiBriefing.sourceNote }}</text>
+          <text class="modal-label">最新论文候选</text>
+          <button v-for="paper in aiBriefing.papers.slice(0, 3)" :key="paper.id" class="briefing-item" @click="openExternal(paper.url)">
+            <text class="briefing-kind">PAPER · {{ paper.id }}</text>
+            <text class="briefing-title">{{ paper.title }}</text>
+            <text class="briefing-summary">{{ paper.summary }}</text>
+          </button>
+          <text class="modal-label">近期热门模型</text>
+          <button v-for="model in aiBriefing.models.slice(0, 3)" :key="model.id" class="briefing-item model" @click="openExternal(model.url)">
+            <text class="briefing-kind">MODEL · {{ model.license }}</text>
+            <text class="briefing-title">{{ model.id }}</text>
+            <text class="briefing-summary">{{ model.downloads.toLocaleString() }} 次下载 · {{ model.likes }} 个喜欢</text>
+          </button>
+          <text class="modal-label">本周学习建议</text>
+          <text v-for="item in aiBriefing.recommendations" :key="item" class="briefing-advice">• {{ item }}</text>
+        </view>
+        <text class="modal-label">早间 30 分钟</text><text v-for="x in selectedLesson.morning" :key="x" class="modal-step">{{ x }}</text>
+        <text class="modal-label">晚间 30 分钟</text><text v-for="x in selectedLesson.evening" :key="x" class="modal-step">{{ x }}</text>
+        <view class="modal-actions">
+          <button class="secondary-button" @click="selectedLesson = null">暂不设置</button>
+          <button class="primary-button" @click="chooseDay(selectedLesson.day); selectedLesson = null">设为今日课程</button>
+        </view>
+      </view>
+    </view>
+  </view>
+</template>
