@@ -1,13 +1,31 @@
 {
-  "updatedAt": "2026-11-01T12:00:23.918Z",
+  "updatedAt": "2026-11-02T02:51:16.225Z",
   "sourceNote": "自动采集自 Hugging Face Daily Papers 与公开 Model Hub；热度只用于发现候选，课程讲解仍需核对论文、代码和模型卡。",
   "papers": [
+    {
+      "id": "2610.40748",
+      "title": "WorldBridge: Bridging Video and Action for Task Generalization in World Action Models",
+      "summary": "WorldBridge improves robot task generalization by combining video prediction with sparse action supervision via separate video and action experts, achieving state-of-the-art results across manipulation benchmarks.",
+      "publishedAt": "2026-10-29T00:00:00.000Z",
+      "upvotes": 1,
+      "url": "https://huggingface.co/papers/2610.40748",
+      "codeUrl": null
+    },
+    {
+      "id": "2610.40373",
+      "title": "HiFOR: Hierarchical Foresight with Action-Guided World Grounding for Vision-Language-Action Model",
+      "summary": "HiFOR improves robotic manipulation by hierarchically predicting future states and retrieving relevant future information to guide action generation.",
+      "publishedAt": "2026-10-29T00:00:00.000Z",
+      "upvotes": 2,
+      "url": "https://huggingface.co/papers/2610.40373",
+      "codeUrl": null
+    },
     {
       "id": "2610.38293",
       "title": "EPSBench: Benchmarking LLM Agents for Earnings Forecasting",
       "summary": "The study introduces EPSBench to evaluate AI agents in forecasting quarterly earnings by linking financial evidence to income-statement drivers and comparing model predictions to analyst consensus.",
       "publishedAt": "2026-10-28T05:24:11.000Z",
-      "upvotes": 2,
+      "upvotes": 3,
       "url": "https://huggingface.co/papers/2610.38293",
       "codeUrl": "https://github.com/JadeXu16/epsbench"
     },
@@ -16,7 +34,7 @@
       "title": "Weaken to Strengthen: Weakening-Induced On-Policy Self-Distillation for Large Reasoning Models",
       "summary": "WISD improves reasoning models by contrasting them with weaker quantized or pruned versions to generate training signals without privileged data.",
       "publishedAt": "2026-10-28T00:00:00.000Z",
-      "upvotes": 2,
+      "upvotes": 3,
       "url": "https://huggingface.co/papers/2610.38681",
       "codeUrl": "https://github.com/jet-ai-projects/WISD"
     },
@@ -25,7 +43,7 @@
       "title": "Unlocking Any-Order Generation in Pretrained Autoregressive Image Models",
       "summary": "Pretrained raster-scan autoregressive image models can be adapted into flexible any-order generators via future-aware positional embeddings and an ordering curriculum, enabling inpainting and outpainting with minimal extra compute.",
       "publishedAt": "2026-10-29T00:00:00.000Z",
-      "upvotes": 2,
+      "upvotes": 3,
       "url": "https://huggingface.co/papers/2610.39293",
       "codeUrl": "https://github.com/Ordered-AR/unlockedadaptation"
     },
@@ -34,50 +52,32 @@
       "title": "Matched Capabilities, Different Behaviors: A Controlled Study of MCP and CLI Interfaces for Language Agents",
       "summary": "Matched interface representations significantly alter agent behavior despite identical executable capabilities, and targeted repair of interface-specific realization improves performance while reducing cost.",
       "publishedAt": "2026-10-25T00:00:00.000Z",
-      "upvotes": 4,
+      "upvotes": 6,
       "url": "https://huggingface.co/papers/2610.34298",
       "codeUrl": "https://github.com/ModalityDance/MICA"
-    },
-    {
-      "id": "2609.05881",
-      "title": "Broken on Arrival: Non-Functional Quantized LLM Artifacts in Public Model Registries and How to Catch Them",
-      "summary": "Quantized small language model files in public registries can be non-functional due to uncalibrated quantization recipes, and screening plus calibration is recommended before release.",
-      "publishedAt": "2026-10-25T00:00:00.000Z",
-      "upvotes": 5,
-      "url": "https://huggingface.co/papers/2609.05881",
-      "codeUrl": "https://github.com/aditi-p31/quantcheck"
-    },
-    {
-      "id": "2610.40564",
-      "title": "Training Foundation Models with a Single Algorithm",
-      "summary": "Foundation-model training stages can be unified under a single likelihood-based algorithm that blends static data and reinforcement learning generations, improving efficiency and capability retention.",
-      "publishedAt": "2026-10-29T00:00:00.000Z",
-      "upvotes": 8,
-      "url": "https://huggingface.co/papers/2610.40564",
-      "codeUrl": "https://github.com/yudasong/unified-training"
     }
   ],
   "models": [
     {
-      "id": "Nanbeige/Nanbeige4.3-33B",
-      "updatedAt": "2026-10-28T01:59:01.000Z",
-      "likes": 950,
-      "downloads": 15795,
-      "license": "apache-2.0",
-      "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-33B"
-    },
-    {
       "id": "LiquidAI/LFM3-1.7B",
       "updatedAt": "2026-10-28T17:16:37.000Z",
-      "likes": 653,
+      "likes": 706,
       "downloads": 37568,
       "license": "other",
       "url": "https://huggingface.co/LiquidAI/LFM3-1.7B"
     },
     {
+      "id": "Nanbeige/Nanbeige4.3-33B",
+      "updatedAt": "2026-10-28T01:59:01.000Z",
+      "likes": 975,
+      "downloads": 15795,
+      "license": "apache-2.0",
+      "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-33B"
+    },
+    {
       "id": "XHToken/Spark-X2.6-4B",
-      "updatedAt": "2026-10-31T02:26:15.000Z",
-      "likes": 942,
+      "updatedAt": "2026-11-01T13:51:41.000Z",
+      "likes": 947,
       "downloads": 16707,
       "license": "apache-2.0",
       "url": "https://huggingface.co/XHToken/Spark-X2.6-4B"
@@ -85,26 +85,26 @@
     {
       "id": "RecursiveSI/flint",
       "updatedAt": "2026-10-21T14:24:03.000Z",
-      "likes": 1285,
+      "likes": 1295,
       "downloads": 26703,
       "license": "apache-2.0",
       "url": "https://huggingface.co/RecursiveSI/flint"
     },
     {
-      "id": "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF",
-      "updatedAt": "2026-10-28T21:27:34.000Z",
-      "likes": 521,
-      "downloads": 2294642,
-      "license": "mit",
-      "url": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF"
-    },
-    {
       "id": "Diffuspace/Clover-35B-A3B-Preview",
       "updatedAt": "2026-10-28T03:07:54.000Z",
-      "likes": 199,
+      "likes": 205,
       "downloads": 2352,
       "license": "apache-2.0",
       "url": "https://huggingface.co/Diffuspace/Clover-35B-A3B-Preview"
+    },
+    {
+      "id": "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF",
+      "updatedAt": "2026-10-28T21:27:34.000Z",
+      "likes": 535,
+      "downloads": 2294642,
+      "license": "mit",
+      "url": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF"
     }
   ],
   "recommendations": [
