@@ -1,110 +1,110 @@
 {
-  "updatedAt": "2026-11-02T02:51:16.225Z",
+  "updatedAt": "2026-11-09T03:08:00.121Z",
   "sourceNote": "自动采集自 Hugging Face Daily Papers 与公开 Model Hub；热度只用于发现候选，课程讲解仍需核对论文、代码和模型卡。",
   "papers": [
     {
-      "id": "2610.40748",
-      "title": "WorldBridge: Bridging Video and Action for Task Generalization in World Action Models",
-      "summary": "WorldBridge improves robot task generalization by combining video prediction with sparse action supervision via separate video and action experts, achieving state-of-the-art results across manipulation benchmarks.",
-      "publishedAt": "2026-10-29T00:00:00.000Z",
-      "upvotes": 1,
-      "url": "https://huggingface.co/papers/2610.40748",
+      "id": "2611.06043",
+      "title": "Confucius4-R2T2: A Stable-Prefix Streaming ASR Model for Real Real-Time Transcription",
+      "summary": "A stable-prefix streaming speech recognition model achieves near full-context accuracy with low latency by post-training on longest stable prefix labels without architectural changes.",
+      "publishedAt": "2026-11-04T06:46:50.000Z",
+      "upvotes": 0,
+      "url": "https://huggingface.co/papers/2611.06043",
+      "codeUrl": "https://github.com/netease-youdao/Confucius4-R2T2"
+    },
+    {
+      "id": "2611.07624",
+      "title": "Beneath the Surface: What We Overlook When We Talk About Agent Evolution",
+      "summary": "Agent harness evolution enables recursive self-improvement (RSI) without updating model weights. We examine whether higher benchmark scores yield reliable, efficient, and transferable improvement. We evaluate four methods across harnesses,…",
+      "publishedAt": "2026-11-05T00:00:00.000Z",
+      "upvotes": 4,
+      "url": "https://huggingface.co/papers/2611.07624",
       "codeUrl": null
     },
     {
-      "id": "2610.40373",
-      "title": "HiFOR: Hierarchical Foresight with Action-Guided World Grounding for Vision-Language-Action Model",
-      "summary": "HiFOR improves robotic manipulation by hierarchically predicting future states and retrieving relevant future information to guide action generation.",
-      "publishedAt": "2026-10-29T00:00:00.000Z",
-      "upvotes": 2,
-      "url": "https://huggingface.co/papers/2610.40373",
-      "codeUrl": null
+      "id": "2611.04434",
+      "title": "Sketchpad: certified exact arithmetic with a small vision-language model",
+      "summary": "Language models are accurate on most long-arithmetic problems, but their accuracy is estimated on samples and carries no guarantee for an unseen input; tool use is exact but moves the computation outside the network. We show that exactness…",
+      "publishedAt": "2026-11-03T07:25:42.000Z",
+      "upvotes": 0,
+      "url": "https://huggingface.co/papers/2611.04434",
+      "codeUrl": "https://github.com/NeoVand/sketchpad"
     },
     {
-      "id": "2610.38293",
-      "title": "EPSBench: Benchmarking LLM Agents for Earnings Forecasting",
-      "summary": "The study introduces EPSBench to evaluate AI agents in forecasting quarterly earnings by linking financial evidence to income-statement drivers and comparing model predictions to analyst consensus.",
-      "publishedAt": "2026-10-28T05:24:11.000Z",
-      "upvotes": 3,
-      "url": "https://huggingface.co/papers/2610.38293",
-      "codeUrl": "https://github.com/JadeXu16/epsbench"
-    },
-    {
-      "id": "2610.38681",
-      "title": "Weaken to Strengthen: Weakening-Induced On-Policy Self-Distillation for Large Reasoning Models",
-      "summary": "WISD improves reasoning models by contrasting them with weaker quantized or pruned versions to generate training signals without privileged data.",
-      "publishedAt": "2026-10-28T00:00:00.000Z",
-      "upvotes": 3,
-      "url": "https://huggingface.co/papers/2610.38681",
-      "codeUrl": "https://github.com/jet-ai-projects/WISD"
-    },
-    {
-      "id": "2610.39293",
-      "title": "Unlocking Any-Order Generation in Pretrained Autoregressive Image Models",
-      "summary": "Pretrained raster-scan autoregressive image models can be adapted into flexible any-order generators via future-aware positional embeddings and an ordering curriculum, enabling inpainting and outpainting with minimal extra compute.",
-      "publishedAt": "2026-10-29T00:00:00.000Z",
-      "upvotes": 3,
-      "url": "https://huggingface.co/papers/2610.39293",
-      "codeUrl": "https://github.com/Ordered-AR/unlockedadaptation"
-    },
-    {
-      "id": "2610.34298",
-      "title": "Matched Capabilities, Different Behaviors: A Controlled Study of MCP and CLI Interfaces for Language Agents",
-      "summary": "Matched interface representations significantly alter agent behavior despite identical executable capabilities, and targeted repair of interface-specific realization improves performance while reducing cost.",
-      "publishedAt": "2026-10-25T00:00:00.000Z",
+      "id": "2611.06500",
+      "title": "Tools Need Not Speak in Text: Latent Context Compression for Agents",
+      "summary": "Large language model (LLM) agents typically append raw tool outputs to their context. Over multi-step interactions, long and noisy observations incur substantial context overhead and dilute the agent's attention to task-relevant informatio…",
+      "publishedAt": "2026-11-04T00:00:00.000Z",
       "upvotes": 6,
-      "url": "https://huggingface.co/papers/2610.34298",
-      "codeUrl": "https://github.com/ModalityDance/MICA"
+      "url": "https://huggingface.co/papers/2611.06500",
+      "codeUrl": "https://github.com/THU-Agent/Coca-cola"
+    },
+    {
+      "id": "2611.06498",
+      "title": "Signed but Steerable: Measuring and Closing the Text-Vector Integrity Gap in Offline Retrieval-Augmented Generation",
+      "summary": "Signed retrieval packs can contain embedding vectors that do not match their text, and practical vector verification and compressed-index audits leave many queries vulnerable, while code-level verification with calibrated ambiguity handlin…",
+      "publishedAt": "2026-11-04T13:32:04.000Z",
+      "upvotes": 4,
+      "url": "https://huggingface.co/papers/2611.06498",
+      "codeUrl": "https://github.com/securagenai/signed-but-steerable"
+    },
+    {
+      "id": "2611.04386",
+      "title": "StepX-OPD: Rethinking Multi-Teacher On-Policy Distillation in Diffusion Models",
+      "summary": "StepX-OPD jointly trains a text-to-image diffusion model to acquire capabilities and few-step sampling simultaneously, outperforming sequential approaches while reducing training cost.",
+      "publishedAt": "2026-11-03T00:00:00.000Z",
+      "upvotes": 4,
+      "url": "https://huggingface.co/papers/2611.04386",
+      "codeUrl": "https://github.com/WinterCCC/StepX-OPD"
     }
   ],
   "models": [
     {
+      "id": "xtools-at/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic",
+      "updatedAt": "2026-11-08T03:48:02.000Z",
+      "likes": 869,
+      "downloads": 7088,
+      "license": "apache-2.0",
+      "url": "https://huggingface.co/xtools-at/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic"
+    },
+    {
+      "id": "NousResearch/Arete-27B",
+      "updatedAt": "2026-11-06T21:04:27.000Z",
+      "likes": 297,
+      "downloads": 1747,
+      "license": "apache-2.0",
+      "url": "https://huggingface.co/NousResearch/Arete-27B"
+    },
+    {
+      "id": "ccore/Qwen3.5-4B-GLB-3D-Coder",
+      "updatedAt": "2026-11-06T00:47:29.000Z",
+      "likes": 275,
+      "downloads": 33641,
+      "license": "apache-2.0",
+      "url": "https://huggingface.co/ccore/Qwen3.5-4B-GLB-3D-Coder"
+    },
+    {
+      "id": "webAI-Official/TwIL-8B",
+      "updatedAt": "2026-11-08T09:57:35.000Z",
+      "likes": 235,
+      "downloads": 22737,
+      "license": "other",
+      "url": "https://huggingface.co/webAI-Official/TwIL-8B"
+    },
+    {
+      "id": "AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF",
+      "updatedAt": "2026-10-31T07:29:05.000Z",
+      "likes": 391,
+      "downloads": 130020,
+      "license": "mit",
+      "url": "https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF"
+    },
+    {
       "id": "LiquidAI/LFM3-1.7B",
-      "updatedAt": "2026-10-28T17:16:37.000Z",
-      "likes": 706,
-      "downloads": 37568,
+      "updatedAt": "2026-11-03T18:08:34.000Z",
+      "likes": 1558,
+      "downloads": 73562,
       "license": "other",
       "url": "https://huggingface.co/LiquidAI/LFM3-1.7B"
-    },
-    {
-      "id": "Nanbeige/Nanbeige4.3-33B",
-      "updatedAt": "2026-10-28T01:59:01.000Z",
-      "likes": 975,
-      "downloads": 15795,
-      "license": "apache-2.0",
-      "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-33B"
-    },
-    {
-      "id": "XHToken/Spark-X2.6-4B",
-      "updatedAt": "2026-11-01T13:51:41.000Z",
-      "likes": 947,
-      "downloads": 16707,
-      "license": "apache-2.0",
-      "url": "https://huggingface.co/XHToken/Spark-X2.6-4B"
-    },
-    {
-      "id": "RecursiveSI/flint",
-      "updatedAt": "2026-10-21T14:24:03.000Z",
-      "likes": 1295,
-      "downloads": 26703,
-      "license": "apache-2.0",
-      "url": "https://huggingface.co/RecursiveSI/flint"
-    },
-    {
-      "id": "Diffuspace/Clover-35B-A3B-Preview",
-      "updatedAt": "2026-10-28T03:07:54.000Z",
-      "likes": 205,
-      "downloads": 2352,
-      "license": "apache-2.0",
-      "url": "https://huggingface.co/Diffuspace/Clover-35B-A3B-Preview"
-    },
-    {
-      "id": "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF",
-      "updatedAt": "2026-10-28T21:27:34.000Z",
-      "likes": 535,
-      "downloads": 2294642,
-      "license": "mit",
-      "url": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF"
     }
   ],
   "recommendations": [
