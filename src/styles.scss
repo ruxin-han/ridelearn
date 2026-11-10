@@ -3,7 +3,7 @@ $paper: #f4f1e8;
 $orange: #cc5a36;
 $green: #416c57;
 
-* { box-sizing: border-box; }
+view, text, button, scroll-view, textarea { box-sizing: border-box; }
 page { min-height: 100%; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; }
 button { margin: 0; padding: 0; font: inherit; line-height: 1; background: none; border: 0; }
 button::after { border: 0; }
