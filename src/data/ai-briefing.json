@@ -1,110 +1,110 @@
 {
-  "updatedAt": "2026-11-16T03:19:21.878Z",
+  "updatedAt": "2026-11-23T04:10:08.690Z",
   "sourceNote": "自动采集自 Hugging Face Daily Papers 与公开 Model Hub；热度只用于发现候选，课程讲解仍需核对论文、代码和模型卡。",
   "papers": [
     {
-      "id": "2611.14504",
-      "title": "Emergent Biological Capabilities in a Foundation Model for Molecular Interactions",
-      "summary": "Foundation models trained on large unlabeled corpora develop emergent capabilities, tasks that go beyond the training objective. We extend this paradigm to multimodal biology with Bonbon, a foundation model for molecular interactions train…",
-      "publishedAt": "2026-11-10T00:00:00.000Z",
+      "id": "2611.15449",
+      "title": "Reading the Unreadable: Text-Aware Image Super-Resolution Needs Reasoning",
+      "summary": "Text-aware image super-resolution (TAISR) aims to recover high-resolution images from low-resolution inputs while preserving textual content. Existing methods treat this as a visual restoration problem, yet severely degraded text often can…",
+      "publishedAt": "2026-11-11T00:00:00.000Z",
       "upvotes": 1,
-      "url": "https://huggingface.co/papers/2611.14504",
-      "codeUrl": null
+      "url": "https://huggingface.co/papers/2611.15449",
+      "codeUrl": "https://github.com/jasonleex1995/TAISR_needs_Reasoning"
     },
     {
-      "id": "2611.16439",
-      "title": "HALO: Human-Aligned Data Collection for WhoLe-body MObile Manipulation",
-      "summary": "Learning whole-body mobile manipulation requires demonstrations that coordinate bimanual actions with locomotion across extended workspaces. However, existing interfaces trade off direct robot control, perception and action alignment, and …",
-      "publishedAt": "2026-11-12T00:00:00.000Z",
-      "upvotes": 1,
-      "url": "https://huggingface.co/papers/2611.16439",
-      "codeUrl": "https://github.com/robbyant-research/Lingbot-ALOHA"
+      "id": "2611.24636",
+      "title": "Clover-35B-A3B-Preview Technical Report",
+      "summary": "We introduce Clover-35B-A3B-Preview (Clover), a mixture-of-experts diffusion language model with 35 billion total parameters and 3 billion activated parameters, supporting thinking-mode generation. Clover adapts Gated Delta Networks to blo…",
+      "publishedAt": "2026-11-18T00:00:00.000Z",
+      "upvotes": 17,
+      "url": "https://huggingface.co/papers/2611.24636",
+      "codeUrl": "https://github.com/DiffuSpace/Clover-35B-A3B-Preview"
     },
     {
-      "id": "2611.07226",
-      "title": "Loopback Transformer: Towards a Unified View of Residual Looped Transformers",
-      "summary": "A looped Transformer that separately controls input strength, total update weight, and per-update allocation achieves lower validation loss and higher downstream accuracy than standard and looped residual baselines while using fewer parame…",
-      "publishedAt": "2026-11-04T00:00:00.000Z",
+      "id": "2611.27229",
+      "title": "Prune to Expand: Training Prompt Enhancers with Less to Imitate",
+      "summary": "Prune to Expand (P2E) refines dense-caption supervision by selectively removing redundant sentences under a per-example deletion bound, improving prompt enhancement alignment with human preferences and visual quality over conventional dens…",
+      "publishedAt": "2026-11-20T00:00:00.000Z",
       "upvotes": 2,
-      "url": "https://huggingface.co/papers/2611.07226",
-      "codeUrl": "https://github.com/yancyou/Loopback"
-    },
-    {
-      "id": "2611.10439",
-      "title": "Who Remembers What? Multi-Granularity Memory Extraction for Multi-User, Multi-Agent Interaction",
-      "summary": "MixUA distills lessons from independent user-agent trajectories and assigns them to appropriate scopes to balance cross-user and cross-agent learning with privacy, evaluated by CrossLearnBench.",
-      "publishedAt": "2026-11-07T00:00:00.000Z",
-      "upvotes": 14,
-      "url": "https://huggingface.co/papers/2611.10439",
+      "url": "https://huggingface.co/papers/2611.27229",
       "codeUrl": null
     },
     {
-      "id": "2611.16728",
-      "title": "EgoX: Egocentric Cross-Embodiment Manipulation with Embodiment Dreaming",
-      "summary": "EgoX is an egocentric cross-embodiment learning framework that pretrains a modular Transformer with embodiment dreaming on heterogeneous human, robot, and simulated demonstrations, then fine-tunes it to improve manipulation task progress, …",
-      "publishedAt": "2026-11-12T00:00:00.000Z",
+      "id": "2611.24077",
+      "title": "AeroRSI: Recursive Self-Improvement for Aerial Vision-Language Navigation",
+      "summary": "Vision-language-action (VLA) models enable unmanned aerial vehicles (UAVs) to follow natural-language instructions, yet still fail frequently in closed-loop flight. Correcting these failures requires repairs, i.e., actions that avoid them …",
+      "publishedAt": "2026-11-18T00:00:00.000Z",
       "upvotes": 1,
-      "url": "https://huggingface.co/papers/2611.16728",
-      "codeUrl": "https://github.com/egox-dream/egox"
+      "url": "https://huggingface.co/papers/2611.24077",
+      "codeUrl": "https://github.com/starsholic/AeroRSI"
     },
     {
-      "id": "2611.17336",
-      "title": "Back to Pixels: Lifting Latent Video Diffusion into Pixel Space",
-      "summary": "Frontier video generation models work in a VAE latent space that compresses video in both space and time. This compression made training tractable, but now limits high-resolution, controllable, and interactive generation -- doubling resolu…",
-      "publishedAt": "2026-11-12T00:00:00.000Z",
-      "upvotes": 6,
-      "url": "https://huggingface.co/papers/2611.17336",
+      "id": "2611.25773",
+      "title": "Duopra: From Full-Duplex Conversation to Full-Duplex Agency",
+      "summary": "Full-duplex interaction models exhibit strong conversational agency, enabling natural, low-latency turn-taking, backchannels, and interruptions. However, completing tasks further requires task agency: timely tool invocation and argument re…",
+      "publishedAt": "2026-11-19T00:00:00.000Z",
+      "upvotes": 11,
+      "url": "https://huggingface.co/papers/2611.25773",
+      "codeUrl": "https://github.com/cyChen2003/duopra"
+    },
+    {
+      "id": "2611.21485",
+      "title": "Lost in the Hallway: Benchmarking Persistent Spatial Memory Across Revisits",
+      "summary": "Persistent spatial understanding is essential for embodied agents to operate reliably in environments they repeatedly encounter. It requires recognizing revisited places despite viewpoint changes, distinguishing them from similar-looking r…",
+      "publishedAt": "2026-11-16T00:00:00.000Z",
+      "upvotes": 5,
+      "url": "https://huggingface.co/papers/2611.21485",
       "codeUrl": null
     }
   ],
   "models": [
     {
-      "id": "xtools-at/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic",
-      "updatedAt": "2026-11-12T20:59:57.000Z",
-      "likes": 7552,
-      "downloads": 27037,
+      "id": "maxwell-model/Maxwell-V1-Flash",
+      "updatedAt": "2026-11-14T03:50:21.000Z",
+      "likes": 363,
+      "downloads": 3317,
       "license": "apache-2.0",
-      "url": "https://huggingface.co/xtools-at/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic"
+      "url": "https://huggingface.co/maxwell-model/Maxwell-V1-Flash"
     },
     {
-      "id": "NousResearch/Arete-27B",
-      "updatedAt": "2026-11-06T21:04:27.000Z",
-      "likes": 614,
-      "downloads": 7497,
-      "license": "apache-2.0",
-      "url": "https://huggingface.co/NousResearch/Arete-27B"
-    },
-    {
-      "id": "Edge0/Edge0-145B-NVFP4",
-      "updatedAt": "2026-11-15T17:09:24.000Z",
-      "likes": 292,
-      "downloads": 41606,
+      "id": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
+      "updatedAt": "2026-10-23T19:03:57.000Z",
+      "likes": 777,
+      "downloads": 203420,
       "license": "other",
-      "url": "https://huggingface.co/Edge0/Edge0-145B-NVFP4"
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB"
     },
     {
-      "id": "LiquidAI/LFM3-1.7B",
-      "updatedAt": "2026-11-09T17:57:55.000Z",
-      "likes": 1800,
-      "downloads": 103744,
-      "license": "other",
-      "url": "https://huggingface.co/LiquidAI/LFM3-1.7B"
-    },
-    {
-      "id": "AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF",
-      "updatedAt": "2026-10-31T07:29:05.000Z",
-      "likes": 663,
-      "downloads": 200993,
+      "id": "inclusionAI/LingSante-3.1-flash",
+      "updatedAt": "2026-11-22T17:58:08.000Z",
+      "likes": 58,
+      "downloads": 0,
       "license": "mit",
-      "url": "https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF"
+      "url": "https://huggingface.co/inclusionAI/LingSante-3.1-flash"
     },
     {
-      "id": "taobao-mnn/MNN-Pocket-0.3B",
-      "updatedAt": "2026-11-10T06:46:47.000Z",
-      "likes": 290,
-      "downloads": 4580,
+      "id": "meta-llama/Meta-Llama-3-8B-Instruct",
+      "updatedAt": "2025-06-18T23:49:51.000Z",
+      "likes": 6554,
+      "downloads": 428267,
+      "license": "llama3",
+      "url": "https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct"
+    },
+    {
+      "id": "microsoft/Aion-1.0-Instruct-2.3B",
+      "updatedAt": "2026-11-18T22:31:44.000Z",
+      "likes": 263,
+      "downloads": 3836,
+      "license": "mit",
+      "url": "https://huggingface.co/microsoft/Aion-1.0-Instruct-2.3B"
+    },
+    {
+      "id": "OVHaiLLM/Olala-v1.0-mini-7A1B",
+      "updatedAt": "2026-11-22T09:17:20.000Z",
+      "likes": 277,
+      "downloads": 62806,
       "license": "apache-2.0",
-      "url": "https://huggingface.co/taobao-mnn/MNN-Pocket-0.3B"
+      "url": "https://huggingface.co/OVHaiLLM/Olala-v1.0-mini-7A1B"
     }
   ],
   "recommendations": [
