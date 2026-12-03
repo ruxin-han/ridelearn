@@ -64,10 +64,21 @@ jobs:
           git commit -m "chore: grow verified knowledge base"
           git push || (git pull --rebase origin main && git push)
       - name: Configure or enable GitHub Pages
+        id: pages
+        continue-on-error: true
         uses: actions/configure-pages@v5
         with:
           token: ${{ secrets.PAGES_ADMIN_TOKEN || github.token }}
           enablement: ${{ secrets.PAGES_ADMIN_TOKEN != '' }}
       - name: Deploy knowledge and audio
+        if: steps.pages.outcome == 'success'
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Record publication status
+        if: always()
+        run: |
+          if [ "${{ steps.pages.outcome }}" = "success" ]; then
+            echo "Knowledge courses and audio were published to GitHub Pages." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Courses and audio were generated and saved as the github-pages artifact. Enable Pages with GitHub Actions, or add PAGES_ADMIN_TOKEN, to make them public." >> "$GITHUB_STEP_SUMMARY"
+          fi
