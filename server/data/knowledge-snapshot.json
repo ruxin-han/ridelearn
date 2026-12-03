@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "version": 47,
-  "generatedAt": "2026-12-03T09:02:07.369Z",
+  "version": 48,
+  "generatedAt": "2026-12-03T09:39:06.065Z",
   "knowledge": [
     [
       "d5a8b79ad539e2999f2d65d05bb4f9a5a06997081269e7a3075c75982d4aecc0",
@@ -16,7 +16,7 @@
       "bibliographic_metadata_crosscheck",
       0.95,
       "2026-12-03T08:33:19.329Z",
-      "2026-12-03T09:02:05.892Z"
+      "2026-12-03T09:39:05.230Z"
     ],
     [
       "891665f77ac7b971ee24468bd0c5b352d4b1bff4e0c2890f12f00b696598c550",
@@ -31,7 +31,7 @@
       "bibliographic_metadata_crosscheck",
       0.95,
       "2026-12-03T08:33:20.138Z",
-      "2026-12-03T09:02:05.922Z"
+      "2026-12-03T09:39:05.256Z"
     ],
     [
       "cf40d209ffacf9e4fe5b33867b2dfbcd3b8913403d0345ff5e4d5d8d691b26fc",
@@ -46,7 +46,7 @@
       "bibliographic_metadata_crosscheck",
       0.95,
       "2026-12-03T08:33:20.416Z",
-      "2026-12-03T09:02:06.111Z"
+      "2026-12-03T09:39:05.270Z"
     ],
     [
       "3a40079a6d4d2ee7b635ba024a160d8b08119b032b0e702315a514069964823f",
@@ -61,7 +61,7 @@
       "bibliographic_metadata_crosscheck",
       0.95,
       "2026-12-03T08:33:20.748Z",
-      "2026-12-03T09:02:06.122Z"
+      "2026-12-03T09:39:05.284Z"
     ],
     [
       "0a38dd2303aa422c14b27265725985074f3d17dd09855cc93fa0e01871ea8c5f",
@@ -106,7 +106,7 @@
       "bibliographic_metadata_crosscheck",
       0.95,
       "2026-12-03T08:33:21.695Z",
-      "2026-12-03T09:02:06.204Z"
+      "2026-12-03T09:39:05.305Z"
     ],
     [
       "3d0b9a6f469b895c9eaa686fd4f5d25ea0518f2035f34147049377d2e62b3a87",
@@ -121,7 +121,7 @@
       "bibliographic_metadata_crosscheck",
       0.95,
       "2026-12-03T08:33:22.019Z",
-      "2026-12-03T09:02:06.249Z"
+      "2026-12-03T09:39:05.327Z"
     ],
     [
       "c784d6c77c96ace4570bd6fa28cd4a26148a6f3ae0278535dace49d936bcc9fe",
@@ -136,7 +136,7 @@
       "bibliographic_metadata_crosscheck",
       0.95,
       "2026-12-03T08:33:22.331Z",
-      "2026-12-03T09:02:06.295Z"
+      "2026-12-03T09:39:05.366Z"
     ],
     [
       "1b5d7c416d006a4829596f40cb4cdde5325d33d986056612be68045dab34a27d",
@@ -151,7 +151,7 @@
       "bibliographic_metadata_crosscheck",
       0.8833333333333333,
       "2026-12-03T08:33:22.629Z",
-      "2026-12-03T09:02:06.336Z"
+      "2026-12-03T09:39:05.383Z"
     ],
     [
       "b0b61a90553d3a969c621fc8feae1cff49e977c9c48fa4a4eb58b6a3171f23d4",
@@ -166,7 +166,7 @@
       "bibliographic_metadata_crosscheck",
       0.95,
       "2026-12-03T08:33:22.896Z",
-      "2026-12-03T09:02:06.381Z"
+      "2026-12-03T09:39:05.407Z"
     ],
     [
       "b4bcf9647a03972f7cc33200593210be7793b2f640fc7daa84c4fc90a910e70c",
@@ -181,7 +181,7 @@
       "bibliographic_metadata_crosscheck",
       0.95,
       "2026-12-03T08:33:24.793Z",
-      "2026-12-03T09:02:06.564Z"
+      "2026-12-03T09:39:05.488Z"
     ],
     [
       "18e0c1e882eea65aa1a0f452efce67caa588069c4e84667ff2baa2d7df31c2db",
@@ -196,7 +196,7 @@
       "bibliographic_metadata_crosscheck",
       0.95,
       "2026-12-03T08:33:25.457Z",
-      "2026-12-03T09:02:06.657Z"
+      "2026-12-03T09:39:05.573Z"
     ],
     [
       "9b52d45c35edc8ca4b6029054f2506c4d3b4492b5a39f7b950e8d22722bdcba8",
@@ -211,7 +211,7 @@
       "bibliographic_metadata_crosscheck",
       0.95,
       "2026-12-03T08:33:26.061Z",
-      "2026-12-03T09:02:06.756Z"
+      "2026-12-03T09:39:05.661Z"
     ],
     [
       "e861aad99edeb680464f0cb5d16a008c08772ea9bce6109d5a104d7beaf714e0",
@@ -256,7 +256,7 @@
       "bibliographic_metadata_crosscheck",
       0.95,
       "2026-12-03T08:33:28.412Z",
-      "2026-12-03T09:02:07.089Z"
+      "2026-12-03T09:39:05.805Z"
     ],
     [
       "cb921a765c6c2bf39d7cbe778a4bc93f05cb338747406904b0bdec37f681984a",
@@ -271,7 +271,7 @@
       "bibliographic_metadata_crosscheck",
       0.95,
       "2026-12-03T08:33:30.113Z",
-      "2026-12-03T09:02:07.135Z"
+      "2026-12-03T09:39:05.887Z"
     ],
     [
       "7d545ab6d1e650d196708c6e49234a74a2ebbcd75807d3f2231ff2a3b64d22cc",
@@ -286,7 +286,7 @@
       "bibliographic_metadata_crosscheck",
       0.95,
       "2026-12-03T08:33:30.474Z",
-      "2026-12-03T09:02:07.179Z"
+      "2026-12-03T09:39:05.909Z"
     ],
     [
       "deac1aedda9678dfe137d59cfdeee9e344f989ce4ba7cc9806135c16c46efef8",
@@ -301,7 +301,7 @@
       "bibliographic_metadata_crosscheck",
       0.95,
       "2026-12-03T08:33:31.082Z",
-      "2026-12-03T09:02:07.270Z"
+      "2026-12-03T09:39:06.007Z"
     ],
     [
       "b9b8fcc15b4a06b2762f5161381e09fd91ec9680c769ae31eb1b476f8d089f08",
@@ -316,7 +316,7 @@
       "bibliographic_metadata_crosscheck",
       0.95,
       "2026-12-03T08:33:31.812Z",
-      "2026-12-03T09:02:07.322Z"
+      "2026-12-03T09:39:06.028Z"
     ],
     [
       "6f0c61269b0c2e00509f12f4c0760dae7da923a6929caf28c82f6510abca4c4f",
@@ -331,7 +331,7 @@
       "bibliographic_metadata_crosscheck",
       0.95,
       "2026-12-03T08:33:32.122Z",
-      "2026-12-03T09:02:07.366Z"
+      "2026-12-03T09:39:06.055Z"
     ],
     [
       "c5f2a59a23c996e2fa8a1579860482000006a163d0b4b36cb309ef5ffba523c6",
@@ -346,7 +346,7 @@
       "bibliographic_metadata_crosscheck",
       0.95,
       "2026-12-03T08:41:00.054Z",
-      "2026-12-03T09:02:05.829Z"
+      "2026-12-03T09:39:05.222Z"
     ],
     [
       "cbd22365b2951f1d3513524b99c1db5375a9f2a5c024dfcf81a38488f9fcabf9",
@@ -361,7 +361,7 @@
       "bibliographic_metadata_crosscheck",
       0.95,
       "2026-12-03T08:41:07.544Z",
-      "2026-12-03T09:02:06.865Z"
+      "2026-12-03T09:39:05.745Z"
     ],
     [
       "7f1d803ec5cdbc158ef43d65c361334c4a0cff2e2bea30e8743a5c11e4f411d5",
@@ -376,7 +376,22 @@
       "bibliographic_metadata_crosscheck",
       0.95,
       "2026-12-03T08:45:26.300Z",
-      "2026-12-03T08:56:25.098Z"
+      "2026-12-03T09:39:05.867Z"
+    ],
+    [
+      "7edbca71ae27d169b0b1615ee415c0e89aeee3ae43f4ef950a985d3833a7cff2",
+      "ai",
+      "Particle Forcing: Guiding Spatio-Temporal Layouts, Learning Physics-Aware Generation",
+      "Generating physically coherent videos from a first frame, a scene description, and an action instruction requires coordinating subject motion with scene geometry and visibility over time. Existing methods commonly use image-plane motion, trajectories, geometry, or rendered outputs as control conditions. Three-dimensional spatial information plays a crucial role in guiding physically plausible video generation, as it helps resolve the inherent ambiguity of 2D visual conditions by providing cues about scene geometry, depth ordering, and occlusion relationships. We introduce ParForce, a physics-conditioned video generation framework that jointly guides spatial-temporal layouts using perspective particle state and a surface-depth condition. Obtaining fully paired supervision from real-world videos is inherently challenging, as monocular observations cannot uniquely recover the underlying 3D ",
+      "[\"particle\",\"forcing\",\"guiding\",\"spatio-temporal\",\"layouts\",\"learning\",\"physics-aware\",\"generation\"]",
+      "[\"Generating physically coherent videos from a first frame, a scene description, and an action instruction requires coordinating subject motion with scene geometry and visibility over time.\",\"Existing methods commonly use image-plane motion, trajectories, geometry, or rendered outputs as control conditions.\",\"Three-dimensional spatial information plays a crucial role in guiding physically plausible video generation, as it helps resolve the inherent ambiguity of 2D visual conditions by providing cues about scene geometry, depth ordering, and occlusion relationships.\"]",
+      "[{\"name\":\"Hugging Face Daily Papers\",\"url\":\"https://huggingface.co/papers/2611.37479\",\"role\":\"collector\"},{\"name\":\"arXiv\",\"url\":\"https://arxiv.org/abs/2611.37479\",\"role\":\"primary_record_check\"}]",
+      "2026-11-27T00:00:00.000Z",
+      "metadata_verified",
+      "bibliographic_metadata_crosscheck",
+      0.95,
+      "2026-12-03T09:39:05.186Z",
+      "2026-12-03T09:39:05.186Z"
     ]
   ],
   "courses": [
@@ -629,6 +644,16 @@
       "9fff80eb18bd5362ac5af7eb3706a1ea6e5e640f090efeaaab42dce39b7e5cb4",
       47,
       "2026-12-03T08:45:26.300Z"
+    ],
+    [
+      "remote-7edbca71ae27d169",
+      "7edbca71ae27d169b0b1615ee415c0e89aeee3ae43f4ef950a985d3833a7cff2",
+      "ai",
+      "Particle Forcing: Guiding Spatio-Temporal Layouts, …",
+      "{\"id\":\"remote-7edbca71ae27d169\",\"week\":0,\"day\":0,\"track\":\"ai\",\"trackName\":\"大模型\",\"title\":\"Particle Forcing: Guiding Spatio-Temporal Layouts, …\",\"morning\":[\"3 分钟：只根据标题预测材料想解决什么问题\",\"15 分钟：听取来源摘要与核心概念，区分来源声称与已证实事实\",\"8 分钟：用问题—方法或观点—证据结构复述，不确定处明确说不知道\",\"4 分钟：说出一个可能的应用和一个不能越过的边界\"],\"evening\":[\"5 分钟：不看提示回忆标题、问题和三个关键词\",\"12 分钟：用自己的话解释“Particle Forcing: Guiding Spatio-Temporal Layouts, …”\",\"8 分钟：对照来源摘要，修正夸大、遗漏和因果倒置\",\"5 分钟：形成一句可验证的结论，并记录下次需要查证的问题\"],\"recallQuestion\":\"不看提示，你能否说明“Particle Forcing: Guiding Spatio-Temporal Layouts, …”讨论了什么、证据来自哪里、目前不能推出什么？\",\"takeaway\":\"Generating physically coherent videos from a first frame, a scene description, and an action instruction requires coordinating subject motion with scene geometry and visibility over time.\",\"summary\":\"Generating physically coherent videos from a first frame, a scene description, and an action instruction requires coordinating subject motion with scene geometry and visibility over time. Existing methods commonly use image-plane motion, trajectories, geometry, or rendered outputs as control conditions. Three-dimensional spatial information plays a crucial role in guiding physically plausible video generation, as it helps resolve the inherent ambiguity of 2D visual conditions by providing cues about scene geometry, depth ordering, and occlusion relationships. We introduce ParForce, a physics-conditioned video generation framework that jointly guides spatial-temporal layouts using perspective particle state and a surface-depth condition. Obtaining fully paired supervision from real-world videos is inherently challenging, as monocular observations cannot uniquely recover the underlying 3D \",\"verification\":{\"status\":\"metadata_verified\",\"scope\":\"bibliographic_metadata_crosscheck\",\"confidence\":0.95,\"note\":\"本课只复述来源摘要明确表达的内容。文献身份已经交叉核验，但研究结论没有在本系统中独立复现实验。\"},\"sources\":[{\"name\":\"Hugging Face Daily Papers\",\"url\":\"https://huggingface.co/papers/2611.37479\",\"role\":\"collector\"},{\"name\":\"arXiv\",\"url\":\"https://arxiv.org/abs/2611.37479\",\"role\":\"primary_record_check\"}],\"reviewOffsets\":[1,3,7,14],\"remote\":true,\"audioPath\":{\"morning\":\"audio/remote-7edbca71ae27d169-morning.m4a\",\"evening\":\"audio/remote-7edbca71ae27d169-evening.m4a\"},\"audioScript\":{\"morning\":[\"骑学新课程，大模型，Particle Forcing: Guiding Spatio-Temporal Layouts, …。先只根据标题预测：它试图解决什么问题？接下来有安静思考时间，请继续注意道路。\",\"本课只复述来源摘要明确表达的内容。文献身份已经交叉核验，但研究结论没有在本系统中独立复现实验。 信息来源是Hugging Face Daily Papers、arXiv。来源摘要如下：Generating physically coherent videos from a first frame, a scene description, and an action instruction requires coordinating subject motion with scene geometry and visibility over time. Existing methods commonly use image-plane motion, trajectories, geometry, or rendered outputs as control conditions. Three-dimensional spatial information plays a crucial role in guiding physically plausible video generation, as it helps resolve the inherent ambiguity of 2D visual conditions by providing cues about scene geometry, depth ordering, and occlusion relationships. We introduce ParForce, a physics-conditioned video generation framework that jointly guides spatial-temporal layouts using perspective particle state and a surface-depth condition. Obtaining fully paired supervision from real-world videos is inherently challenging, as monocular observations cannot uniquely recover the underlying 3D \",\"现在请用自己的话复述。先说问题，再说方法、观点或证据。不确定的地方请明确说不知道，不要补造内容。\",\"最后，请说出一个可能的应用和一个不能越过的边界。今天最值得带走的一句话是：Generating physically coherent videos from a first frame, a scene description, and an action instruction requires coordinating subject motion with scene geometry and visibility over time.\"],\"evening\":[\"返程主动回忆开始。课程是Particle Forcing: Guiding Spatio-Temporal Layouts, …。请先无提示回忆标题、研究问题和三个关键词。\",\"现在请把知识说成自己的：它讨论了什么，证据来自哪里，目前不能推出什么？请举一个真实使用场景。\",\"开始校准。来源摘要是：Generating physically coherent videos from a first frame, a scene description, and an action instruction requires coordinating subject motion with scene geometry and visibility over time. Existing methods commonly use image-plane motion, trajectories, geometry, or rendered outputs as control conditions. Three-dimensional spatial information plays a crucial role in guiding physically plausible video generation, as it helps resolve the inherent ambiguity of 2D visual conditions by providing cues about scene geometry, depth ordering, and occlusion relationships. We introduce ParForce, a physics-conditioned video generation framework that jointly guides spatial-temporal layouts using perspective particle state and a surface-depth condition. Obtaining fully paired supervision from real-world videos is inherently challenging, as monocular observations cannot uniquely recover the underlying 3D 。请检查自己刚才是否夸大了结论、遗漏了限制，或者把相关关系说成因果关系。\",\"请用一句可验证的话收束，并说出下次仍需查证的问题。本课程结束后，将按一、三、七、十四天安排复习。\"]}}",
+      "77366ac9c1d61481444b179effd08568952254e8968c1eafd71f3a327fb6b905",
+      48,
+      "2026-12-03T09:39:05.186Z"
     ]
   ]
 }
