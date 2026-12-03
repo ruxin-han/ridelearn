@@ -1,6 +1,10 @@
 name: Refresh and publish knowledge
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publish-knowledge.yml'
   schedule:
     - cron: '20 0 * * 1'
   workflow_dispatch:
