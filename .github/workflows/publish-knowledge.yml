@@ -60,10 +60,14 @@ jobs:
           git add server/data/knowledge-snapshot.json
           git commit -m "chore: grow verified knowledge base"
           git push
-      - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
           path: public
+      - name: Configure or enable GitHub Pages
+        uses: actions/configure-pages@v5
+        with:
+          token: ${{ secrets.PAGES_ADMIN_TOKEN || github.token }}
+          enablement: ${{ secrets.PAGES_ADMIN_TOKEN != '' }}
       - name: Deploy knowledge and audio
         id: deployment
         uses: actions/deploy-pages@v4
