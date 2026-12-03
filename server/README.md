@@ -20,7 +20,7 @@ node --env-file=.env server/api.mjs
 
 `npm run knowledge:update` 会一次完成采集、核验、快照、语音和静态接口导出。语音生成依赖 `espeak-ng`、`ffmpeg` 和 `ffprobe`；Docker 镜像已经内置这些工具。每门活动课程生成早晚各30分钟音频，阶段之间使用安静练习时间，确保锁屏后仍由同一个背景音频会话推进。
 
-知识永久保存在 `server/data/knowledge-snapshot.json`，客户端与音频发布只保留最新28门活动课程，避免资源无限增长。`.github/workflows/publish-knowledge.yml` 每周刷新并发布到 GitHub Pages；私有仓库需要 GitHub Pro、Team 或 Enterprise 才能使用 Pages。
+知识永久保存在 `server/data/knowledge-snapshot.json`，客户端与音频发布只保留最新28门活动课程，避免资源无限增长。`.github/workflows/publish-knowledge.yml` 每周刷新并发布到 GitHub Pages；私有仓库需要 GitHub Pro、Team 或 Enterprise 才能使用 Pages。首次发布可先在仓库 Settings → Pages 中把 Source 设为 GitHub Actions；也可配置仓库 Secret `PAGES_ADMIN_TOKEN`（细粒度令牌需 Administration 与 Pages 写权限），让工作流自动启用 Pages。无论 Pages 是否已启用，工作流都会先上传完整课程与音频制品，避免生成结果丢失。
 
 ## 核验边界
 
