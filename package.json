@@ -1,6 +1,6 @@
 {
   "name": "ride-study-companion",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "private": true,
   "description": "为每日骑行通勤设计的语音优先学习助手",
   "scripts": {
@@ -8,11 +8,18 @@
     "build:h5": "uni build",
     "dev:weapp": "uni -p mp-weixin",
     "build:weapp": "uni build -p mp-weixin",
+    "dev:app": "uni -p app",
+    "build:app": "uni build -p app",
+    "audio:generate": "node scripts/generate-course-audio.mjs",
     "typecheck": "vue-tsc --noEmit",
-    "refresh:ai": "node scripts/update-ai-briefing.mjs"
+    "refresh:ai": "node scripts/update-ai-briefing.mjs",
+    "knowledge:refresh": "node --env-file-if-exists=.env server/pipeline/run.mjs",
+    "knowledge:serve": "node --env-file-if-exists=.env server/api.mjs",
+    "knowledge:test": "node --test server/tests/*.test.mjs"
   },
   "dependencies": {
     "@dcloudio/uni-app": "3.0.0-4060620250520001",
+    "@dcloudio/uni-app-plus": "3.0.0-4060620250520001",
     "@dcloudio/uni-components": "3.0.0-4060620250520001",
     "@dcloudio/uni-h5": "3.0.0-4060620250520001",
     "@dcloudio/uni-mp-weixin": "3.0.0-4060620250520001",

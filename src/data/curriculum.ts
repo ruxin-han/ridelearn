@@ -11,6 +11,18 @@ export interface Lesson {
   evening: string[]
   recallQuestion: string
   takeaway: string
+  summary?: string
+  reviewOffsets?: number[]
+  remote?: boolean
+  syncVersion?: number
+  publishedAt?: string
+  verification?: {
+    status: string
+    scope: string
+    confidence: number
+    note: string
+  }
+  sources?: Array<{ name: string; url: string; role?: string }>
 }
 
 // 原创训练语料：七次英语训练始终复用同一段，避免频繁更换材料。

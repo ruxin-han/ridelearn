@@ -2,11 +2,27 @@
   "name": "骑学 RideLearn",
   "appid": "__UNI__RIDELEARN",
   "description": "语音优先的骑行通勤学习助手",
-  "versionName": "1.0.0",
-  "versionCode": "100",
+  "versionName": "1.2.0",
+  "versionCode": "120",
   "transformPx": false,
+  "app-plus": {
+    "usingComponents": true,
+    "distribute": {
+      "android": {
+        "packagename": "com.ruxin.ridelearn"
+      },
+      "ios": {
+        "appid": "com.ruxin.ridelearn",
+        "UIBackgroundModes": ["audio"],
+        "privacyDescription": {
+          "NSMicrophoneUsageDescription": "用于在表达训练中记录你的口述内容；骑行播放不使用麦克风。"
+        }
+      }
+    }
+  },
   "mp-weixin": {
     "appid": "wx8cb2bf5947ae4ec6",
+    "requiredBackgroundModes": ["audio"],
     "setting": {
       "urlCheck": false
     },

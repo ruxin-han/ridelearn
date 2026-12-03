@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import { englishListeningScript, lessons, principles, trackColors, type Lesson } from '../../data/curriculum'
+import { playBackgroundLesson, stopBackgroundLesson } from '../../services/backgroundAudio'
+import { syncRemoteCourses } from '../../services/courseSync'
 import aiBriefing from '../../data/ai-briefing.json'
 
 type Tab = 'today' | 'plan' | 'review' | 'profile'
@@ -8,7 +10,11 @@ type Session = 'morning' | 'evening'
 
 const activeTab = ref<Tab>('today')
 const currentDay = ref(1)
+const allLessons = ref<Lesson[]>([...lessons])
 const completed = ref<Record<string, boolean>>({})
+const completionDates = ref<Record<string, string>>({})
+const knowledgeVersion = ref(0)
+const syncSource = ref<'remote' | 'cache' | 'builtin'>('builtin')
 const showRide = ref(false)
 const rideSession = ref<Session>('morning')
 const rideIndex = ref(0)
@@ -26,14 +32,20 @@ let coachTimer: ReturnType<typeof setInterval> | null = null
 let rideAutoTimer: ReturnType<typeof setTimeout> | null = null
 let recognition: { start: () => void; stop: () => void } | null = null
 
-const today = computed(() => lessons[currentDay.value - 1])
+const today = computed(() => allLessons.value[currentDay.value - 1] || allLessons.value[0])
 const completedCount = computed(() => Object.values(completed.value).filter(Boolean).length)
-const progress = computed(() => Math.round((completedCount.value / 56) * 100))
+const progress = computed(() => Math.round((completedCount.value / Math.max(2, allLessons.value.length * 2)) * 100))
 const sessionSteps = computed(() => rideSession.value === 'morning' ? today.value.morning : today.value.evening)
-const dueReviews = computed(() => lessons.filter(item => {
+const dueReviews = computed(() => allLessons.value.filter(item => {
+  const completedAt = completionDates.value[`${item.id}-evening`] || completionDates.value[`${item.id}-morning`]
+  if (completedAt) {
+    const gap = Math.floor((Date.now() - new Date(completedAt).getTime()) / 86400000)
+    return (item.reviewOffsets || [1, 3, 7, 14]).includes(gap)
+  }
   const gap = currentDay.value - item.day
-  return gap > 0 && [1, 3, 7, 14].includes(gap)
+  return completed.value[`${item.id}-evening`] && gap > 0 && [1, 3, 7, 14].includes(gap)
 }).slice(-4).reverse())
+const weekNumbers = computed(() => [...new Set(allLessons.value.map(item => item.week))])
 const timeLabel = computed(() => `${String(Math.floor(seconds.value / 60)).padStart(2, '0')}:${String(seconds.value % 60).padStart(2, '0')}`)
 const isFirstTrackLesson = computed(() => today.value.day <= 4)
 const coachPrompts = computed(() => [
@@ -46,24 +58,57 @@ const coachPrompt = computed(() => coachPrompts.value[coachStage.value])
 const timePhase = computed(() => coachSeconds.value < 35 ? '先把想法说出来' : coachSeconds.value < 80 ? '正在展开，不必赶时间' : '可以慢慢收束到结论')
 const briefingDate = computed(() => new Date(aiBriefing.updatedAt).toLocaleDateString('zh-CN', { year: 'numeric', month: 'short', day: 'numeric' }))
 
-onMounted(() => {
+onMounted(async () => {
   const saved = uni.getStorageSync('ridelearn-progress')
   if (saved) completed.value = saved
+  const savedDates = uni.getStorageSync('ridelearn-completion-dates')
+  if (savedDates) completionDates.value = savedDates
   const day = Number(uni.getStorageSync('ridelearn-day'))
-  if (day >= 1 && day <= 28) currentDay.value = day
+  if (day >= 1) currentDay.value = day
+  const sync = await syncRemoteCourses()
+  knowledgeVersion.value = sync.version
+  syncSource.value = sync.source
+  allLessons.value = [...lessons, ...sync.courses]
+  if (currentDay.value > allLessons.value.length) currentDay.value = allLessons.value.length
 })
 
 function persist() {
   uni.setStorageSync('ridelearn-progress', completed.value)
+  uni.setStorageSync('ridelearn-completion-dates', completionDates.value)
   uni.setStorageSync('ridelearn-day', currentDay.value)
 }
 
-function startRide(session: Session) {
+function recordCompletion(key: string, value: boolean) {
+  completed.value[key] = value
+  if (value) completionDates.value[key] = new Date().toISOString()
+  else delete completionDates.value[key]
+}
+
+async function startRide(session: Session) {
   rideSession.value = session
   rideIndex.value = 0
   seconds.value = 0
   showRide.value = true
   timer = setInterval(() => seconds.value++, 1000)
+  // #ifndef H5
+  try {
+    await playBackgroundLesson(today.value.day, session, today.value.title, {
+      onEnded: finishRide,
+      onError: (message) => {
+        uni.showToast({ title: message, icon: 'none' })
+        playCurrentStep(`${session === 'morning' ? '早间输入' : '晚间输出'}开始。`)
+      },
+      onTimeUpdate: (currentTime, duration) => {
+        if (!duration) return
+        rideIndex.value = Math.min(sessionSteps.value.length - 1, Math.floor((currentTime / duration) * sessionSteps.value.length))
+      }
+    })
+  } catch {
+    uni.showToast({ title: '课程音频加载失败，请检查网络后重试', icon: 'none' })
+    finishRide()
+  }
+  return;
+  // #endif
   playCurrentStep(`${session === 'morning' ? '早间输入' : '晚间输出'}开始。`)
 }
 
@@ -158,7 +203,7 @@ function nextCoachStage() {
 function finishCoach() {
   recognition?.stop()
   if (coachTimer) clearInterval(coachTimer)
-  completed.value[`${today.value.id}-evening`] = mastery.value === 'mastered'
+  recordCompletion(`${today.value.id}-evening`, mastery.value === 'mastered')
   persist()
   showCoach.value = false
   uni.showToast({ title: mastery.value === 'mastered' ? '已达到掌握标准' : '练习已保存', icon: 'none' })
@@ -230,8 +275,11 @@ function nextStep() {
 function finishRide() {
   if (timer) clearInterval(timer)
   if (rideAutoTimer) clearTimeout(rideAutoTimer)
+  // #ifndef H5
+  stopBackgroundLesson()
+  // #endif
   const key = `${today.value.id}-${rideSession.value}`
-  completed.value[key] = true
+  recordCompletion(key, true)
   persist()
   showRide.value = false
   uni.showToast({ title: '本次学习已记录', icon: 'success' })
@@ -239,7 +287,7 @@ function finishRide() {
 
 function toggleComplete(session: Session) {
   const key = `${today.value.id}-${session}`
-  completed.value[key] = !completed.value[key]
+  recordCompletion(key, !completed.value[key])
   persist()
 }
 
@@ -331,9 +379,9 @@ const tabs = [
         <view class="legend">
           <view v-for="(color, key) in trackColors" :key="key"><view class="legend-dot" :style="{ background: color }"></view><text>{{ { english: '英语', expression: '表达', psychology: '心理', ai: '大模型' }[key] }}</text></view>
         </view>
-        <view v-for="week in 4" :key="week" class="week-block">
-          <view class="week-title"><text>WEEK {{ week }}</text><text>{{ ['建立系统', '加深理解', '迁移应用', '综合输出'][week - 1] }}</text></view>
-          <view class="lesson-row" v-for="lesson in lessons.filter(x => x.week === week)" :key="lesson.id" @click="openLesson(lesson)">
+        <view v-for="week in weekNumbers" :key="week" class="week-block">
+          <view class="week-title"><text>WEEK {{ week }}</text><text>{{ ['建立系统', '加深理解', '迁移应用', '综合输出'][week - 1] || '持续更新课程' }}</text></view>
+          <view class="lesson-row" v-for="lesson in allLessons.filter(x => x.week === week)" :key="lesson.id" @click="openLesson(lesson)">
             <view class="day-dot" :style="{ borderColor: trackColors[lesson.track] }"><text>{{ lesson.day }}</text></view>
             <view class="lesson-copy"><text class="lesson-track">{{ lesson.trackName }}</text><text class="lesson-title">{{ lesson.title }}</text></view>
             <text v-if="completed[`${lesson.id}-evening`]" class="done">✓</text><text v-else class="chevron">›</text>
@@ -354,12 +402,12 @@ const tabs = [
       </view>
 
       <view v-else class="page">
-        <view class="profile-card"><text class="micro">YOUR LEARNING SYSTEM</text><text class="page-title">不是更用力，而是更会学。</text><view class="stats"><view><text class="stat-value">{{ completedCount }}</text><text class="stat-label">完成航段</text></view><view><text class="stat-value">{{ completedCount * 30 }}</text><text class="stat-label">学习分钟</text></view><view><text class="stat-value">{{ progress }}%</text><text class="stat-label">课程进度</text></view></view></view>
+        <view class="profile-card"><text class="micro">YOUR LEARNING SYSTEM</text><text class="page-title">不是更用力，而是更会学。</text><view class="stats"><view><text class="stat-value">{{ completedCount }}</text><text class="stat-label">完成航段</text></view><view><text class="stat-value">{{ completedCount * 30 }}</text><text class="stat-label">学习分钟</text></view><view><text class="stat-value">{{ progress }}%</text><text class="stat-label">课程进度</text></view></view><text class="page-desc">知识库 v{{ knowledgeVersion }} · {{ syncSource === 'remote' ? '已获取最新课程' : syncSource === 'cache' ? '正在使用本地缓存' : '正在使用内置课程' }}</text></view>
         <view class="section-head"><text>高手共同使用的方法</text></view>
         <view class="principle-grid">
           <view v-for="(item, index) in principles" :key="item.name" class="principle-card"><text class="principle-num">0{{ index + 1 }}</text><text class="principle-name">{{ item.name }}</text><text class="principle-desc">{{ item.desc }}</text></view>
         </view>
-        <button class="reset-button" @click="completed = {}; currentDay = 1; persist()">重置本地进度</button>
+        <button class="reset-button" @click="completed = {}; completionDates = {}; currentDay = 1; persist()">重置本地进度</button>
       </view>
       <view class="bottom-spacer"></view>
     </scroll-view>
@@ -408,6 +456,14 @@ const tabs = [
           <button class="modal-close" aria-label="关闭课程详情" @click="selectedLesson = null">×</button>
         </view>
         <text class="modal-title">{{ selectedLesson.title }}</text>
+        <view v-if="selectedLesson.remote" class="briefing-panel">
+          <text class="modal-label">来源与核验边界</text>
+          <text class="briefing-note">{{ selectedLesson.verification?.note }}</text>
+          <text class="briefing-summary">{{ selectedLesson.summary }}</text>
+          <button v-for="source in selectedLesson.sources" :key="source.url" class="briefing-item" @click="openExternal(source.url)">
+            <text class="briefing-kind">{{ source.role || 'SOURCE' }}</text><text class="briefing-title">{{ source.name }}</text>
+          </button>
+        </view>
         <view v-if="selectedLesson.track === 'ai'" class="briefing-panel">
           <view class="briefing-head"><text>本期前沿简报</text><text>更新于 {{ briefingDate }}</text></view>
           <text class="briefing-note">{{ aiBriefing.sourceNote }}</text>

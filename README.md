@@ -21,9 +21,16 @@ pnpm build:h5
 
 # 微信小程序（首次发布前请在 src/manifest.json 填入自己的微信小程序 appid）
 pnpm build:weapp
+
+# 原生 App 资源（安装包需在 HBuilderX 中签名或云打包）
+pnpm build:app
 ```
 
-微信开发者工具导入 `dist/build/mp-weixin`。iOS / Android 可使用 HBuilderX 导入项目后进行云打包，或把 H5 构建产物接入 Capacitor。
+微信开发者工具导入 `dist/build/mp-weixin`。iOS / Android 使用 HBuilderX 导入项目后进行云打包。App 已配置包名 `com.ruxin.ridelearn`，iOS 已声明音频后台模式。
+
+## 后台播放
+
+微信小程序与原生 App 使用平台背景音频管理器，切后台或锁屏后可继续播放。微信小程序配置了 `requiredBackgroundModes: ["audio"]`，并把四周音频拆成四个按需加载分包；正式发布前需要在微信公众平台通过相应能力审核。iOS 的后台音频声明只有在签名打包后的 ipa 中生效。Android 默认可后台播放，但通知栏媒体按钮需要另接原生插件。H5 仍使用浏览器语音接口，仅用于预览，不承诺锁屏连续播放。
 
 ## 课程方法
 
@@ -56,3 +63,15 @@ H5 端在盲听步骤会先播中文任务说明，再使用英文语音播放�
 大模型课程由固定底层知识改为“最小基础 + 每周前沿”。运行 `pnpm refresh:ai` 会从 Hugging Face Daily Papers 和公开 Model Hub 获取近期论文与文本生成模型，更新 `src/data/ai-briefing.json`。仓库中的 GitHub Actions 工作流会在每周一 UTC 00:00（北京时间周一 08:00）自动刷新并提交变化，也支持手动触发。
 
 自动榜单仅用于发现候选。课程要求继续核查论文正文、代码仓库、模型卡、许可证、评测口径和真实场景成本，不能把热度直接当成技术结论。
+
+## 自增长知识服务
+
+`server/` 提供可独立部署的知识服务：从 OpenAlex、Crossref、Hugging Face 与 arXiv 采集并交叉核验公开学术元数据，使用稳定 DOI/arXiv ID 去重，累积写入 SQLite，随后拆成带来源和核验边界的课程。客户端启动时通过 `VITE_KNOWLEDGE_API_BASE` 增量同步，网络失败时使用本地缓存，再失败则使用内置 28 天课程。
+
+```bash
+cp .env.example .env
+npm run knowledge:refresh
+npm run knowledge:serve
+```
+
+详细配置、接口和生产部署边界见 `server/README.md`。远端课程采用 1、3、7、14 天复习间隔；完成时间保存在设备本地，不上传个人学习记录。

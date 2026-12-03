@@ -1,0 +1,49 @@
+import type { Lesson } from '../data/curriculum'
+
+const CACHE_KEY = 'ridelearn-remote-courses'
+const VERSION_KEY = 'ridelearn-knowledge-version'
+
+type SyncResponse = {
+  version: number
+  courses: Lesson[]
+  deletedIds: string[]
+}
+
+export type CourseSyncResult = {
+  courses: Lesson[]
+  version: number
+  source: 'remote' | 'cache' | 'builtin'
+}
+
+function cachedCourses(): Lesson[] {
+  const value = uni.getStorageSync(CACHE_KEY)
+  return Array.isArray(value) ? value : []
+}
+
+function normalizeDays(courses: Lesson[]) {
+  return courses.map((course, index) => ({ ...course, day: index + 29, week: Math.ceil((index + 29) / 7) }))
+}
+
+export async function syncRemoteCourses(): Promise<CourseSyncResult> {
+  const baseUrl = String(import.meta.env.VITE_KNOWLEDGE_API_BASE || '').replace(/\/$/, '')
+  const cached = cachedCourses()
+  const currentVersion = Number(uni.getStorageSync(VERSION_KEY) || 0)
+  if (!baseUrl) return { courses: normalizeDays(cached), version: currentVersion, source: cached.length ? 'cache' : 'builtin' }
+
+  try {
+    const response = await new Promise<UniApp.RequestSuccessCallbackResult>((resolve, reject) => {
+      uni.request({ url: `${baseUrl}/v1/sync?after=${currentVersion}`, method: 'GET', timeout: 12000, success: resolve, fail: reject })
+    })
+    if (response.statusCode !== 200) throw new Error(`sync ${response.statusCode}`)
+    const data = response.data as SyncResponse
+    const deleted = new Set(data.deletedIds || [])
+    const merged = new Map(cached.filter(item => !deleted.has(item.id)).map(item => [item.id, item]))
+    for (const course of data.courses || []) merged.set(course.id, course)
+    const courses = [...merged.values()].sort((a, b) => Number(a.syncVersion || 0) - Number(b.syncVersion || 0))
+    uni.setStorageSync(CACHE_KEY, courses)
+    uni.setStorageSync(VERSION_KEY, data.version)
+    return { courses: normalizeDays(courses), version: data.version, source: 'remote' }
+  } catch {
+    return { courses: normalizeDays(cached), version: currentVersion, source: cached.length ? 'cache' : 'builtin' }
+  }
+}

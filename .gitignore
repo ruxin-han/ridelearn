@@ -4,3 +4,6 @@ dist/
 .DS_Store
 *.local
 .hbuilderx/
+.env
+server/data/*.sqlite
+server/data/*.sqlite-*

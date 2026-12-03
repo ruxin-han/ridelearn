@@ -1,0 +1,23 @@
+# RideLearn 自增长知识服务
+
+这部分实现完整链路：公开学术元数据采集、稳定标识去重、第二来源交叉核验、知识拆分、课程生成、SQLite 累积存储和客户端增量下发。
+
+## 本地运行
+
+```bash
+cp .env.example .env
+node --env-file=.env server/pipeline/run.mjs
+node --env-file=.env server/api.mjs
+```
+
+接口：
+
+- `GET /health`：服务与知识版本。
+- `GET /v1/sync?after=<version>`：只返回指定版本之后的新课程。
+- `POST /v1/admin/refresh`：携带 `Authorization: Bearer <KNOWLEDGE_ADMIN_TOKEN>` 手动刷新。
+
+设置 `KNOWLEDGE_AUTO_REFRESH=true` 后，服务启动时刷新一次，之后按 `KNOWLEDGE_REFRESH_HOURS` 周期刷新。生产环境必须使用持久化磁盘保存 SQLite、HTTPS 域名以及随机管理令牌；微信公众平台还需把 HTTPS API 域名加入 request 合法域名。
+
+## 核验边界
+
+OpenAlex 条目通过 DOI 到 Crossref 交叉核对；Hugging Face 论文通过 arXiv 原始记录交叉核对。这里核验的是文献身份和摘要来源，不等同于独立复现实验，所以生成课程会保留来源和限制说明。未通过核验的候选只记录在流水线错误中，不会下发。
