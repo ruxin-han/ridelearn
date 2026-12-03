@@ -7,6 +7,7 @@ type SyncResponse = {
   version: number
   courses: Lesson[]
   deletedIds: string[]
+  activeIds?: string[]
 }
 
 export type CourseSyncResult = {
@@ -31,13 +32,16 @@ export async function syncRemoteCourses(): Promise<CourseSyncResult> {
   if (!baseUrl) return { courses: normalizeDays(cached), version: currentVersion, source: cached.length ? 'cache' : 'builtin' }
 
   try {
-    const response = await new Promise<UniApp.RequestSuccessCallbackResult>((resolve, reject) => {
-      uni.request({ url: `${baseUrl}/v1/sync?after=${currentVersion}`, method: 'GET', timeout: 12000, success: resolve, fail: reject })
+    const request = (url: string) => new Promise<UniApp.RequestSuccessCallbackResult>((resolve, reject) => {
+      uni.request({ url, method: 'GET', timeout: 12000, success: resolve, fail: reject })
     })
+    let response = await request(`${baseUrl}/v1/sync?after=${currentVersion}`)
+    if (response.statusCode !== 200) response = await request(`${baseUrl}/v1/sync.json`)
     if (response.statusCode !== 200) throw new Error(`sync ${response.statusCode}`)
     const data = response.data as SyncResponse
     const deleted = new Set(data.deletedIds || [])
-    const merged = new Map(cached.filter(item => !deleted.has(item.id)).map(item => [item.id, item]))
+    const active = data.activeIds?.length ? new Set(data.activeIds) : null
+    const merged = new Map(cached.filter(item => !deleted.has(item.id) && (!active || active.has(item.id))).map(item => [item.id, item]))
     for (const course of data.courses || []) merged.set(course.id, course)
     const courses = [...merged.values()].sort((a, b) => Number(a.syncVersion || 0) - Number(b.syncVersion || 0))
     uni.setStorageSync(CACHE_KEY, courses)

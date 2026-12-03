@@ -6,6 +6,7 @@ import test from 'node:test'
 import { openDatabase } from '../db.mjs'
 import { deduplicate, titleSimilarity } from '../pipeline/normalize.mjs'
 import { runPipeline } from '../pipeline/run.mjs'
+import { buildAudioPlan, plannedDuration } from '../audio/plan.mjs'
 
 test('deduplicates DOI records and keeps the richer abstract', () => {
   const rows = deduplicate([
@@ -26,8 +27,9 @@ test('pipeline accumulates verified knowledge without publishing duplicates', as
   const candidate = { track: 'ai', arxivId: '1234.5678', title: 'Reliable Agent Evaluation', abstract: 'The study evaluates reliable agent behavior. It reports bounded evidence.', publishedAt: '2026-01-01', sourceName: 'Fixture', sourceUrl: 'https://example.test/paper' }
   const collector = async () => ({ candidates: [candidate, candidate], errors: [] })
   const verifier = async row => ({ ...row, verified: true, confidence: 0.9, verificationScope: 'fixture_crosscheck', sources: [{ name: 'A', url: 'https://a.test' }, { name: 'B', url: 'https://b.test' }] })
-  const first = await runPipeline({ dbPath, collector, verifier })
-  const second = await runPipeline({ dbPath, collector, verifier })
+  const snapshotPath = join(directory, 'snapshot.json')
+  const first = await runPipeline({ dbPath, snapshotPath, collector, verifier })
+  const second = await runPipeline({ dbPath, snapshotPath, collector, verifier })
   assert.equal(first.published, 1)
   assert.equal(second.published, 0)
   const db = openDatabase(dbPath)
@@ -35,4 +37,10 @@ test('pipeline accumulates verified knowledge without publishing duplicates', as
   assert.equal(db.prepare('SELECT COUNT(*) AS count FROM courses').get().count, 1)
   db.close()
   rmSync(directory, { recursive: true, force: true })
+})
+
+test('generated ride audio plans last exactly 30 minutes', () => {
+  const course = { id: 'course', audioScript: { morning: ['a', 'b', 'c', 'd'], evening: ['a', 'b', 'c', 'd'] } }
+  assert.equal(plannedDuration(buildAudioPlan(course, 'morning')), 1800)
+  assert.equal(plannedDuration(buildAudioPlan(course, 'evening')), 1800)
 })

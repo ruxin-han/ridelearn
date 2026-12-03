@@ -2,8 +2,8 @@
   "name": "骑学 RideLearn",
   "appid": "__UNI__RIDELEARN",
   "description": "语音优先的骑行通勤学习助手",
-  "versionName": "1.2.0",
-  "versionCode": "120",
+  "versionName": "1.3.0",
+  "versionCode": "130",
   "transformPx": false,
   "app-plus": {
     "usingComponents": true,

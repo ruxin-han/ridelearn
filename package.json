@@ -1,6 +1,6 @@
 {
   "name": "ride-study-companion",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "private": true,
   "description": "为每日骑行通勤设计的语音优先学习助手",
   "scripts": {
@@ -15,7 +15,10 @@
     "refresh:ai": "node scripts/update-ai-briefing.mjs",
     "knowledge:refresh": "node --env-file-if-exists=.env server/pipeline/run.mjs",
     "knowledge:serve": "node --env-file-if-exists=.env server/api.mjs",
-    "knowledge:test": "node --test server/tests/*.test.mjs"
+    "knowledge:test": "node --test server/tests/*.test.mjs",
+    "knowledge:audio": "node --env-file-if-exists=.env server/audio/generate.mjs",
+    "knowledge:export": "node --env-file-if-exists=.env server/static-export.mjs",
+    "knowledge:update": "node --env-file-if-exists=.env server/refresh-all.mjs"
   },
   "dependencies": {
     "@dcloudio/uni-app": "3.0.0-4060620250520001",

@@ -7,3 +7,4 @@ dist/
 .env
 server/data/*.sqlite
 server/data/*.sqlite-*
+public/

@@ -23,6 +23,8 @@ export interface Lesson {
     note: string
   }
   sources?: Array<{ name: string; url: string; role?: string }>
+  audio?: { morning?: string; evening?: string }
+  audioPath?: { morning?: string; evening?: string }
 }
 
 // 原创训练语料：七次英语训练始终复用同一段，避免频繁更换材料。

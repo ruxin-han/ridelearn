@@ -102,7 +102,7 @@ async function startRide(session: Session) {
         if (!duration) return
         rideIndex.value = Math.min(sessionSteps.value.length - 1, Math.floor((currentTime / duration) * sessionSteps.value.length))
       }
-    })
+    }, today.value.audio?.[session])
   } catch {
     uni.showToast({ title: '课程音频加载失败，请检查网络后重试', icon: 'none' })
     finishRide()

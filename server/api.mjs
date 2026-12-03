@@ -1,7 +1,11 @@
 import { createServer } from 'node:http'
+import { createReadStream, existsSync } from 'node:fs'
+import { basename, resolve } from 'node:path'
 import { config } from './config.mjs'
 import { currentVersion, openDatabase } from './db.mjs'
-import { runPipeline } from './pipeline/run.mjs'
+import { refreshAll } from './refresh-all.mjs'
+import { syncPayload } from './catalog.mjs'
+import { importSnapshot } from './snapshot.mjs'
 
 function json(response, status, body, headers = {}) {
   response.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...headers })
@@ -19,8 +23,15 @@ export function createApiServer() {
     const cors = corsHeaders(request)
     if (request.method === 'OPTIONS') return json(response, 204, {}, { ...cors, 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS' })
     const url = new URL(request.url || '/', `http://${request.headers.host || 'localhost'}`)
+    if (request.method === 'GET' && url.pathname.startsWith('/audio/')) {
+      const file = resolve(config.publicDir, 'audio', basename(url.pathname))
+      if (!existsSync(file)) return json(response, 404, { error: 'audio_not_found' }, cors)
+      response.writeHead(200, { ...cors, 'Content-Type': 'audio/mp4', 'Cache-Control': 'public, max-age=604800, immutable' })
+      return createReadStream(file).pipe(response)
+    }
     if (request.method === 'GET' && url.pathname === '/health') {
       const db = openDatabase(config.dbPath)
+      await importSnapshot(db, config.snapshotPath)
       const body = { ok: true, version: currentVersion(db), time: new Date().toISOString() }
       db.close()
       return json(response, 200, body, cors)
@@ -28,15 +39,17 @@ export function createApiServer() {
     if (request.method === 'GET' && url.pathname === '/v1/sync') {
       const after = Math.max(0, Number(url.searchParams.get('after') || 0))
       const db = openDatabase(config.dbPath)
-      const version = currentVersion(db)
-      const courses = db.prepare('SELECT payload_json, sync_version, published_at FROM courses WHERE sync_version > ? ORDER BY sync_version').all(after)
-        .map(row => ({ ...JSON.parse(row.payload_json), syncVersion: row.sync_version, publishedAt: row.published_at }))
+      await importSnapshot(db, config.snapshotPath)
+      const forwarded = String(request.headers['x-forwarded-proto'] || '').split(',')[0]
+      const protocol = forwarded || 'http'
+      const publicBaseUrl = config.publicBaseUrl || `${protocol}://${request.headers.host}`
+      const body = syncPayload(db, { after, publicBaseUrl })
       db.close()
-      return json(response, 200, { version, courses, deletedIds: [], generatedAt: new Date().toISOString() }, { ...cors, ETag: `"${version}"` })
+      return json(response, 200, body, { ...cors, ETag: `"${body.version}"` })
     }
     if (request.method === 'POST' && url.pathname === '/v1/admin/refresh') {
       if (!config.adminToken || request.headers.authorization !== `Bearer ${config.adminToken}`) return json(response, 401, { error: 'unauthorized' }, cors)
-      try { return json(response, 200, await runPipeline(), cors) }
+      try { return json(response, 200, await refreshAll(), cors) }
       catch (error) { return json(response, 502, { error: 'refresh_failed', detail: String(error) }, cors) }
     }
     return json(response, 404, { error: 'not_found' }, cors)
@@ -45,7 +58,7 @@ export function createApiServer() {
 
 if (process.argv[1] && import.meta.url === new URL(`file://${process.argv[1]}`).href) {
   const refresh = async () => {
-    try { console.log('Knowledge refresh:', await runPipeline()) }
+    try { console.log('Knowledge refresh:', await refreshAll()) }
     catch (error) { console.error('Knowledge refresh failed:', error) }
   }
   if (config.autoRefresh) {

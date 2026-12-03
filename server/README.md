@@ -1,6 +1,6 @@
 # RideLearn 自增长知识服务
 
-这部分实现完整链路：公开学术元数据采集、稳定标识去重、第二来源交叉核验、知识拆分、课程生成、SQLite 累积存储和客户端增量下发。
+这部分实现完整链路：公开学术元数据采集、稳定标识去重、第二来源交叉核验、知识拆分、课程生成、SQLite 累积存储、30 分钟课程音频和客户端增量下发。
 
 ## 本地运行
 
@@ -17,6 +17,10 @@ node --env-file=.env server/api.mjs
 - `POST /v1/admin/refresh`：携带 `Authorization: Bearer <KNOWLEDGE_ADMIN_TOKEN>` 手动刷新。
 
 设置 `KNOWLEDGE_AUTO_REFRESH=true` 后，服务启动时刷新一次，之后按 `KNOWLEDGE_REFRESH_HOURS` 周期刷新。生产环境必须使用持久化磁盘保存 SQLite、HTTPS 域名以及随机管理令牌；微信公众平台还需把 HTTPS API 域名加入 request 合法域名。
+
+`npm run knowledge:update` 会一次完成采集、核验、快照、语音和静态接口导出。语音生成依赖 `espeak-ng`、`ffmpeg` 和 `ffprobe`；Docker 镜像已经内置这些工具。每门活动课程生成早晚各30分钟音频，阶段之间使用安静练习时间，确保锁屏后仍由同一个背景音频会话推进。
+
+知识永久保存在 `server/data/knowledge-snapshot.json`，客户端与音频发布只保留最新28门活动课程，避免资源无限增长。`.github/workflows/publish-knowledge.yml` 每周刷新并发布到 GitHub Pages；私有仓库需要 GitHub Pro、Team 或 Enterprise 才能使用 Pages。
 
 ## 核验边界
 
