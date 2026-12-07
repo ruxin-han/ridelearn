@@ -1,110 +1,110 @@
 {
-  "updatedAt": "2026-11-30T04:36:24.004Z",
+  "updatedAt": "2026-12-07T04:45:36.466Z",
   "sourceNote": "自动采集自 Hugging Face Daily Papers 与公开 Model Hub；热度只用于发现候选，课程讲解仍需核对论文、代码和模型卡。",
   "papers": [
     {
-      "id": "2611.36203",
-      "title": "StereoHand: Geometry-Aware Hand Motion Reconstruction from Egocentric Stereo Videos",
-      "summary": "Recovering metric world-space hand motion from egocentric video provides essential geometric demonstrations for embodied learning. Monocular approaches achieve plausible 2D alignment but incur centimeter-scale errors in absolute 3D positio…",
-      "publishedAt": "2026-11-26T00:00:00.000Z",
-      "upvotes": 1,
-      "url": "https://huggingface.co/papers/2611.36203",
-      "codeUrl": "https://github.com/stereohand/StereoHand"
-    },
-    {
-      "id": "2611.35081",
-      "title": "EponaX: Recipes for Training and Deploying World-Action Models in the Real World",
-      "summary": "World-action models promise to turn predictive scene representations directly into driving decisions. Deploying these models on real vehicles requires processing multi-camera context and long-horizon dynamics within the onboard computation…",
-      "publishedAt": "2026-11-25T00:00:00.000Z",
-      "upvotes": 3,
-      "url": "https://huggingface.co/papers/2611.35081",
-      "codeUrl": "https://github.com/GarlicBa/EponaX"
-    },
-    {
-      "id": "2611.35672",
-      "title": "You CAN Teach an Old Model New Tricks: Domain Adaptation via Complementary Subspace Expansion",
-      "summary": "Complementary Subspace Expansion preserves a frozen retrieval encoder's outputs while adding a trainable complementary channel whose inference-time blending weight controls the trade-off between domain-specific and general retrieval, with …",
-      "publishedAt": "2026-11-26T00:00:00.000Z",
-      "upvotes": 0,
-      "url": "https://huggingface.co/papers/2611.35672",
-      "codeUrl": null
-    },
-    {
-      "id": "2611.36564",
-      "title": "LEAP: Lean as Policy for Verifiable Robot Control",
-      "summary": "A language-model agent writes feasible action sets in Lean 4, enabling selection and verification of robot actions before execution, validated on manipulation benchmarks.",
-      "publishedAt": "2026-11-26T00:00:00.000Z",
+      "id": "2612.03336",
+      "title": "ProgramGen: Scalable Environment Construction for Long-Horizon Coding Agents",
+      "summary": "ProgramGen turns real repositories into scalable training environments where coding agents learn forward and reverse engineering, improving their performance on several software engineering benchmarks.",
+      "publishedAt": "2026-12-02T00:00:00.000Z",
       "upvotes": 5,
-      "url": "https://huggingface.co/papers/2611.36564",
-      "codeUrl": "https://github.com/WeichenFan/LEAP"
+      "url": "https://huggingface.co/papers/2612.03336",
+      "codeUrl": "https://github.com/LegoX/ProgramGen"
     },
     {
-      "id": "2611.34043",
-      "title": "WISER-RL: A Wake-Sleep Learning Mechanism for Robot Reinforcement Learning from One Demonstration",
-      "summary": "A robot learning from one human demonstration may rarely succeed on its own, leaving reinforcement learning (RL) with little reward feedback. We introduce WISER-RL ({W}ake--sleep policy improvement loop, {I}mitation, and {S}elective {E}xpe…",
+      "id": "2611.35062",
+      "title": "Toward Social World Models: Emergent Stories and Playable Cinematic Worlds",
+      "summary": "We envision social world models that sustain persistent, evolving virtual societies, where autonomous characters accumulate experiences, develop relationships, and create stories that people can watch, enter, and influence. Realizing this …",
       "publishedAt": "2026-11-25T00:00:00.000Z",
-      "upvotes": 12,
-      "url": "https://huggingface.co/papers/2611.34043",
+      "upvotes": 10,
+      "url": "https://huggingface.co/papers/2611.35062",
       "codeUrl": null
     },
     {
-      "id": "2611.35782",
-      "title": "MaLiang: Painting Playable Game Worlds from Numbers",
-      "summary": "A video diffusion transformer conditioned directly on per-pixel integer scene maps renders playable game video with precise control and real-time streaming, avoiding proxy footage.",
-      "publishedAt": "2026-11-26T00:00:00.000Z",
-      "upvotes": 1,
-      "url": "https://huggingface.co/papers/2611.35782",
-      "codeUrl": "https://github.com/YeyingLab/MaLiang"
+      "id": "2612.07628",
+      "title": "PokéWorld: Training Video World Models for an Hours-Long Role-Playing Game",
+      "summary": "Video world models show plausible generation following interactive inputs, yet their outcomes can disagree with distant history. To our knowledge, we are the first to study this gap over hours of play: in Pokémon Emerald, choices made minu…",
+      "publishedAt": "2026-12-04T00:00:00.000Z",
+      "upvotes": 17,
+      "url": "https://huggingface.co/papers/2612.07628",
+      "codeUrl": "https://github.com/SNU-VGILab/pokeworld"
+    },
+    {
+      "id": "2612.05284",
+      "title": "Robots Should Not Start Over",
+      "summary": "A new task episode is not always a new problem. Past attempts may already hold the key to the robot's next success. Successes offer strategies to build on; failures, lessons to carry forward. Carrying these experiences into similar tasks l…",
+      "publishedAt": "2026-12-03T00:00:00.000Z",
+      "upvotes": 6,
+      "url": "https://huggingface.co/papers/2612.05284",
+      "codeUrl": "https://github.com/robbyant-research/Agentic-SnowBall"
+    },
+    {
+      "id": "2612.06455",
+      "title": "NatureSwarm: Nature-Inspired Coordination for Large-Scale LLM Multi-Agent Systems",
+      "summary": "As LLM multi-agent teams scale, central coordinators become slower and less effective, whereas adaptive leaderless mechanisms such as NatureSwarm preserve coordination and lower cost, especially under communication constraints.",
+      "publishedAt": "2026-12-03T00:00:00.000Z",
+      "upvotes": 4,
+      "url": "https://huggingface.co/papers/2612.06455",
+      "codeUrl": "https://github.com/NatureSwarm/NatureSwarm"
+    },
+    {
+      "id": "2612.07890",
+      "title": "CodeV: Taming Video Generation via Agentic Coding",
+      "summary": "Recent advances in video generation are shifting the paradigm from coarse-grained synthesis toward fine-grained directorial control. However, existing models still struggle to satisfy complex, compositional constraints, particularly in ach…",
+      "publishedAt": "2026-12-04T00:00:00.000Z",
+      "upvotes": 15,
+      "url": "https://huggingface.co/papers/2612.07890",
+      "codeUrl": "https://github.com/robingg1/CodeV"
     }
   ],
   "models": [
     {
-      "id": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
-      "updatedAt": "2026-11-24T21:12:50.000Z",
-      "likes": 885,
-      "downloads": 554366,
-      "license": "apache-2.0",
-      "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF"
+      "id": "Amazon-FMR/Ergo",
+      "updatedAt": "2026-12-04T03:30:35.000Z",
+      "likes": 2536,
+      "downloads": 22534,
+      "license": "other",
+      "url": "https://huggingface.co/Amazon-FMR/Ergo"
     },
     {
-      "id": "ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
-      "updatedAt": "2026-11-26T21:53:17.000Z",
-      "likes": 432,
-      "downloads": 139677,
+      "id": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+      "updatedAt": "2026-12-06T22:47:06.000Z",
+      "likes": 612,
+      "downloads": 0,
       "license": "apache-2.0",
-      "url": "https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF"
+      "url": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF"
     },
     {
-      "id": "baidu/ERNIE-5.5-Flash-Preview",
-      "updatedAt": "2026-11-24T07:17:13.000Z",
-      "likes": 472,
-      "downloads": 4711,
+      "id": "google/cellgemma-e4b",
+      "updatedAt": "2026-12-01T13:21:17.000Z",
+      "likes": 658,
+      "downloads": 14517,
       "license": "apache-2.0",
-      "url": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview"
+      "url": "https://huggingface.co/google/cellgemma-e4b"
     },
     {
-      "id": "orcarouter/Inkling-2-Mini-abliterated-GGUF",
-      "updatedAt": "2026-11-23T06:07:16.000Z",
-      "likes": 419,
-      "downloads": 25915,
+      "id": "strata-engine/Qwen4-35B-A3B-Strata",
+      "updatedAt": "2026-12-04T13:14:28.000Z",
+      "likes": 332,
+      "downloads": 593545,
       "license": "apache-2.0",
-      "url": "https://huggingface.co/orcarouter/Inkling-2-Mini-abliterated-GGUF"
+      "url": "https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata"
     },
     {
-      "id": "KRAFTON/Raon-1-mini",
-      "updatedAt": "2026-11-27T08:43:43.000Z",
-      "likes": 257,
-      "downloads": 2243,
+      "id": "openbmb/MiniCPM5-15B-A2.5B",
+      "updatedAt": "2026-12-03T14:02:41.000Z",
+      "likes": 909,
+      "downloads": 11332,
       "license": "apache-2.0",
-      "url": "https://huggingface.co/KRAFTON/Raon-1-mini"
+      "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B"
     },
     {
-      "id": "Aleph-Alpha/Kolibri-1.1",
-      "updatedAt": "2026-11-24T10:51:37.000Z",
-      "likes": 254,
-      "downloads": 2357,
-      "license": "apache-2.0",
-      "url": "https://huggingface.co/Aleph-Alpha/Kolibri-1.1"
+      "id": "black-forest-labs/flung-8b",
+      "updatedAt": "2026-12-04T10:24:28.000Z",
+      "likes": 292,
+      "downloads": 1456,
+      "license": "cc-by-nc-4.0",
+      "url": "https://huggingface.co/black-forest-labs/flung-8b"
     }
   ],
   "recommendations": [
