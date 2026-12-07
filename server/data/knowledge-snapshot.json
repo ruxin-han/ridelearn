@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "version": 48,
-  "generatedAt": "2026-12-03T09:39:06.065Z",
+  "version": 57,
+  "generatedAt": "2026-12-07T08:32:24.656Z",
   "knowledge": [
     [
       "d5a8b79ad539e2999f2d65d05bb4f9a5a06997081269e7a3075c75982d4aecc0",
@@ -106,7 +106,7 @@
       "bibliographic_metadata_crosscheck",
       0.95,
       "2026-12-03T08:33:21.695Z",
-      "2026-12-03T09:39:05.305Z"
+      "2026-12-07T08:32:23.786Z"
     ],
     [
       "3d0b9a6f469b895c9eaa686fd4f5d25ea0518f2035f34147049377d2e62b3a87",
@@ -121,7 +121,7 @@
       "bibliographic_metadata_crosscheck",
       0.95,
       "2026-12-03T08:33:22.019Z",
-      "2026-12-03T09:39:05.327Z"
+      "2026-12-07T08:32:23.806Z"
     ],
     [
       "c784d6c77c96ace4570bd6fa28cd4a26148a6f3ae0278535dace49d936bcc9fe",
@@ -136,7 +136,7 @@
       "bibliographic_metadata_crosscheck",
       0.95,
       "2026-12-03T08:33:22.331Z",
-      "2026-12-03T09:39:05.366Z"
+      "2026-12-07T08:32:23.824Z"
     ],
     [
       "1b5d7c416d006a4829596f40cb4cdde5325d33d986056612be68045dab34a27d",
@@ -151,7 +151,7 @@
       "bibliographic_metadata_crosscheck",
       0.8833333333333333,
       "2026-12-03T08:33:22.629Z",
-      "2026-12-03T09:39:05.383Z"
+      "2026-12-07T08:32:23.840Z"
     ],
     [
       "b0b61a90553d3a969c621fc8feae1cff49e977c9c48fa4a4eb58b6a3171f23d4",
@@ -166,7 +166,7 @@
       "bibliographic_metadata_crosscheck",
       0.95,
       "2026-12-03T08:33:22.896Z",
-      "2026-12-03T09:39:05.407Z"
+      "2026-12-07T08:32:23.857Z"
     ],
     [
       "b4bcf9647a03972f7cc33200593210be7793b2f640fc7daa84c4fc90a910e70c",
@@ -181,7 +181,7 @@
       "bibliographic_metadata_crosscheck",
       0.95,
       "2026-12-03T08:33:24.793Z",
-      "2026-12-03T09:39:05.488Z"
+      "2026-12-07T08:32:24.007Z"
     ],
     [
       "18e0c1e882eea65aa1a0f452efce67caa588069c4e84667ff2baa2d7df31c2db",
@@ -196,7 +196,7 @@
       "bibliographic_metadata_crosscheck",
       0.95,
       "2026-12-03T08:33:25.457Z",
-      "2026-12-03T09:39:05.573Z"
+      "2026-12-07T08:32:23.941Z"
     ],
     [
       "9b52d45c35edc8ca4b6029054f2506c4d3b4492b5a39f7b950e8d22722bdcba8",
@@ -211,7 +211,7 @@
       "bibliographic_metadata_crosscheck",
       0.95,
       "2026-12-03T08:33:26.061Z",
-      "2026-12-03T09:39:05.661Z"
+      "2026-12-07T08:32:24.072Z"
     ],
     [
       "e861aad99edeb680464f0cb5d16a008c08772ea9bce6109d5a104d7beaf714e0",
@@ -256,7 +256,7 @@
       "bibliographic_metadata_crosscheck",
       0.95,
       "2026-12-03T08:33:28.412Z",
-      "2026-12-03T09:39:05.805Z"
+      "2026-12-07T08:32:24.130Z"
     ],
     [
       "cb921a765c6c2bf39d7cbe778a4bc93f05cb338747406904b0bdec37f681984a",
@@ -271,7 +271,7 @@
       "bibliographic_metadata_crosscheck",
       0.95,
       "2026-12-03T08:33:30.113Z",
-      "2026-12-03T09:39:05.887Z"
+      "2026-12-07T08:32:24.325Z"
     ],
     [
       "7d545ab6d1e650d196708c6e49234a74a2ebbcd75807d3f2231ff2a3b64d22cc",
@@ -286,7 +286,7 @@
       "bibliographic_metadata_crosscheck",
       0.95,
       "2026-12-03T08:33:30.474Z",
-      "2026-12-03T09:39:05.909Z"
+      "2026-12-07T08:32:24.552Z"
     ],
     [
       "deac1aedda9678dfe137d59cfdeee9e344f989ce4ba7cc9806135c16c46efef8",
@@ -361,7 +361,7 @@
       "bibliographic_metadata_crosscheck",
       0.95,
       "2026-12-03T08:41:07.544Z",
-      "2026-12-03T09:39:05.745Z"
+      "2026-12-07T08:32:24.274Z"
     ],
     [
       "7f1d803ec5cdbc158ef43d65c361334c4a0cff2e2bea30e8743a5c11e4f411d5",
@@ -376,7 +376,7 @@
       "bibliographic_metadata_crosscheck",
       0.95,
       "2026-12-03T08:45:26.300Z",
-      "2026-12-03T09:39:05.867Z"
+      "2026-12-07T08:32:24.188Z"
     ],
     [
       "7edbca71ae27d169b0b1615ee415c0e89aeee3ae43f4ef950a985d3833a7cff2",
@@ -392,6 +392,141 @@
       0.95,
       "2026-12-03T09:39:05.186Z",
       "2026-12-03T09:39:05.186Z"
+    ],
+    [
+      "e9df7b231348b4ce1369edf1fb0068753f9511b1c6d3807660597f02ea0b1014",
+      "ai",
+      "Synthetic Triangulation Matting for Translucent Color-Key Assets",
+      "Translucent structures such as veils, glassware, and thin fabrics cannot be uniquely separated from a single uniform screen because three RGB channels must specify both foreground color and alpha. Classical triangulation resolves this ambiguity by photographing the subject against two known backgrounds, yet pre-generated illustration assets exist on one screen and cannot be reshot. We propose Synthetic Triangulation Matting (STM), a multi-observation method that prompts an instruction-guided image editing model for two recolored-screen views rather than an alpha channel. STM measures the realized screen colors, filters geometric drift via similarity registration, gates local edits by orthogonal residuals, and solves a weighted joint objective anchored on the original screen image. On four synthetic scenes with ground-truth alpha, joint STM lowers alpha MAE from 0.2023 to 0.0022 relative ",
+      "[\"synthetic\",\"triangulation\",\"matting\",\"translucent\",\"color-key\",\"assets\"]",
+      "[\"Translucent structures such as veils, glassware, and thin fabrics cannot be uniquely separated from a single uniform screen because three RGB channels must specify both foreground color and alpha.\",\"Classical triangulation resolves this ambiguity by photographing the subject against two known backgrounds, yet pre-generated illustration assets exist on one screen and cannot be reshot.\",\"We propose Synthetic Triangulation Matting (STM), a multi-observation method that prompts an instruction-guided image editing model for two recolored-screen views rather than an alpha channel.\"]",
+      "[{\"name\":\"Hugging Face Daily Papers\",\"url\":\"https://huggingface.co/papers/2612.02063\",\"role\":\"collector\"},{\"name\":\"arXiv\",\"url\":\"https://arxiv.org/abs/2612.02063\",\"role\":\"primary_record_check\"}]",
+      "2026-12-01T00:00:00.000Z",
+      "metadata_verified",
+      "bibliographic_metadata_crosscheck",
+      0.95,
+      "2026-12-07T08:32:23.700Z",
+      "2026-12-07T08:32:23.700Z"
+    ],
+    [
+      "758ebf5669966e010f1580db452e990e2790678e82e9f7acaea58bbe227f03c6",
+      "ai",
+      "WebRelay: Plan-First Synthesis of Verifiable Long-Horizon Tasks for Browser Agents",
+      "Long-horizon browser tasks require agents to gather live evidence across websites, carry intermediate values across steps, and synthesize structured artifacts. However, agents may rely on parametric knowledge rather than page content, thus producing plausible yet unsupported results. Furthermore, answer-only grading misses such failures in the execution process. Therefore, we address this with WebRelay, a plan-first, phrase-last synthesis framework that locks cross-site routes, deliverables, and trajectory-checkable requirements over a 517-site typed information-flow graph before a language model chooses entities and phrases goals, yielding 3,549 tasks. From this pool, we curate LH-LiveWeb, 100 human-audited live-web tasks across 100 distinct hosts with page-grounded, drift-tolerant answer keys, evaluated across artifact, process, and answer layers from recorded trajectories and screensh",
+      "[\"webrelay\",\"plan-first\",\"synthesis\",\"verifiable\",\"long-horizon\",\"tasks\",\"browser\",\"agents\"]",
+      "[\"Long-horizon browser tasks require agents to gather live evidence across websites, carry intermediate values across steps, and synthesize structured artifacts.\",\"However, agents may rely on parametric knowledge rather than page content, thus producing plausible yet unsupported results.\",\"Furthermore, answer-only grading misses such failures in the execution process.\"]",
+      "[{\"name\":\"Hugging Face Daily Papers\",\"url\":\"https://huggingface.co/papers/2612.02298\",\"role\":\"collector\"},{\"name\":\"arXiv\",\"url\":\"https://arxiv.org/abs/2612.02298\",\"role\":\"primary_record_check\"}]",
+      "2026-12-01T00:00:00.000Z",
+      "metadata_verified",
+      "bibliographic_metadata_crosscheck",
+      0.95,
+      "2026-12-07T08:32:23.715Z",
+      "2026-12-07T08:32:23.715Z"
+    ],
+    [
+      "73b939ed6e2a130d783d8a779cfcfeef9f248d81a98bd59eab744661f0a20d9e",
+      "ai",
+      "GigaWorld-Policy-0.6: Learning Dexterous Manipulation from Human Videos",
+      "Dexterous manipulation is essential for many real-world tasks, yet robots still struggle to achieve human-like agility under occlusion and complex hand-object interactions. World-action models (WAMs) offer a promising approach by jointly learning action generation and visual dynamics. However, robot demonstrations are costly and limited in diversity. Compared with gripper-based manipulation, dexterous manipulation also demands more complex coordination and contact control, resulting in conservative demonstration speeds that imitation-learned policies inherit. We introduce GigaWorld-Policy-0.6, a WAM that addresses these limitations through unified human-robot action representations and temporally compressed policy learning. Our key insight is to express human arm motion and retargeted hand motion in a robot-compatible action space, enabling human videos and robot demonstrations to jointl",
+      "[\"gigaworld-policy-\",\"learning\",\"dexterous\",\"manipulation\",\"from\",\"human\",\"videos\"]",
+      "[\"Dexterous manipulation is essential for many real-world tasks, yet robots still struggle to achieve human-like agility under occlusion and complex hand-object interactions.\",\"World-action models (WAMs) offer a promising approach by jointly learning action generation and visual dynamics.\",\"However, robot demonstrations are costly and limited in diversity.\"]",
+      "[{\"name\":\"Hugging Face Daily Papers\",\"url\":\"https://huggingface.co/papers/2611.40739\",\"role\":\"collector\"},{\"name\":\"arXiv\",\"url\":\"https://arxiv.org/abs/2611.40739\",\"role\":\"primary_record_check\"}]",
+      "2026-11-30T00:00:00.000Z",
+      "metadata_verified",
+      "bibliographic_metadata_crosscheck",
+      0.95,
+      "2026-12-07T08:32:23.728Z",
+      "2026-12-07T08:32:23.728Z"
+    ],
+    [
+      "028bd00d1fa085f5de853a8c8c2508ed3d997438ab4a8c8d684f8ae295912ed4",
+      "ai",
+      "BennuFork: Scaling Agent Forks at Development Time for LLM-Free Robot Policies",
+      "The strongest entries on robot manipulation benchmarks spend their compute at inference, calling a large model at every step. We spend it at development time instead: coding agents write the robot controllers, and we scale per-task effort by forking parallel agent sessions. Under our protocol, Sprout-and-Graft, each task is owned by a long-running trunk session; when it stalls, fresh agents (sprouts) are forked from its frozen code with distinct briefs and told to treat the trunk's conclusions as testable hypotheses. Because simulator noise lets a lucky run masquerade as a better idea, a sprout is grafted back only if it clears a paired, interleaved gate pre-registered before the round begins. Over twelve rounds and about 17,000 simulator batches, 147 sprouts ran and 31 were grafted. The resulting frozen code forms BennuFork, a robot policy that makes no LLM or VLM calls at inference and",
+      "[\"bennufork\",\"scaling\",\"agent\",\"forks\",\"development\",\"time\",\"llm-free\",\"robot\"]",
+      "[\"The strongest entries on robot manipulation benchmarks spend their compute at inference, calling a large model at every step.\",\"We spend it at development time instead: coding agents write the robot controllers, and we scale per-task effort by forking parallel agent sessions.\",\"Under our protocol, Sprout-and-Graft, each task is owned by a long-running trunk session; when it stalls, fresh agents (sprouts) are forked from its frozen code with distinct briefs and told to treat the trunk's conclusions as testable hypotheses.\"]",
+      "[{\"name\":\"Hugging Face Daily Papers\",\"url\":\"https://huggingface.co/papers/2612.07080\",\"role\":\"collector\"},{\"name\":\"arXiv\",\"url\":\"https://arxiv.org/abs/2612.07080\",\"role\":\"primary_record_check\"}]",
+      "2026-12-04T00:00:00.000Z",
+      "metadata_verified",
+      "bibliographic_metadata_crosscheck",
+      0.95,
+      "2026-12-07T08:32:23.734Z",
+      "2026-12-07T08:32:23.734Z"
+    ],
+    [
+      "4eb3ff1c0743721345507c7cd26448884211c9cc428d60f1f8bb49dca60ab4c1",
+      "ai",
+      "Generate, Track, Match (GTM): Zero-Shot 3D Shape Correspondence via Video Generation",
+      "Dense correspondence between non-rigid 3D shapes remains challenging under large changes in pose and geometry, irregular sampling, and topological noise. In this work, we show that the spatiotemporal prior of a pretrained video model can be repurposed for this task. Our key insight is that a plausible visual transition must preserve the identity of parts as one shape morphs into the other, allowing correspondence to be treated as a by-product of temporal coherence. We introduce Generate, Track, Match (GTM), a zero-shot framework that generates transitions between multiview renderings of coarsely aligned shapes, tracks projected source points through the videos, and unprojects their final pixel locations onto the target geometry. Dense correspondence is then obtained by aggregating the results across views and generation seeds. GTM requires no correspondence-specific training or category-",
+      "[\"generate\",\"track\",\"match\",\"zero-shot\",\"shape\",\"correspondence\",\"video\",\"generation\"]",
+      "[\"Dense correspondence between non-rigid 3D shapes remains challenging under large changes in pose and geometry, irregular sampling, and topological noise.\",\"In this work, we show that the spatiotemporal prior of a pretrained video model can be repurposed for this task.\",\"Our key insight is that a plausible visual transition must preserve the identity of parts as one shape morphs into the other, allowing correspondence to be treated as a by-product of temporal coherence.\"]",
+      "[{\"name\":\"Hugging Face Daily Papers\",\"url\":\"https://huggingface.co/papers/2612.05610\",\"role\":\"collector\"},{\"name\":\"arXiv\",\"url\":\"https://arxiv.org/abs/2612.05610\",\"role\":\"primary_record_check\"}]",
+      "2026-12-03T00:00:00.000Z",
+      "metadata_verified",
+      "bibliographic_metadata_crosscheck",
+      0.95,
+      "2026-12-07T08:32:23.747Z",
+      "2026-12-07T08:32:23.747Z"
+    ],
+    [
+      "3a48a6d25e1c36132c0fd74c61e730fea8baca2ecaf0f4e153e52e5f55b4d4f6",
+      "ai",
+      "Projective Steering of In Situ-Identified Attention Heads Improves Directional Relation Prediction in Vision-Language Models",
+      "Despite their strong general capabilities, vision-language models (VLMs) struggle to accurately predict directional relations such as left of, right of, above, below, in front of, and behind. Steering offers a lightweight way to improve model behavior at inference time without expensive weight optimization by shifting internal activations of selected model components (e.g., attention heads). Its effectiveness depends on finding suitable components that influence the desired behavior. Therefore, probing is commonly used to identify steering targets. However, this probing-steering pipeline has two weaknesses. First, probing establishes correlation, not causation: a concept being decodable from a representation does not necessarily influence the final answer. Second, most steering methods add a fixed vector to the activations regardless of the input, which can degrade output quality through",
+      "[\"projective\",\"steering\",\"situ-identified\",\"attention\",\"heads\",\"improves\",\"directional\",\"relation\"]",
+      "[\"Despite their strong general capabilities, vision-language models (VLMs) struggle to accurately predict directional relations such as left of, right of, above, below, in front of, and behind.\",\"Steering offers a lightweight way to improve model behavior at inference time without expensive weight optimization by shifting internal activations of selected model components (e.g., attention heads).\",\"Its effectiveness depends on finding suitable components that influence the desired behavior.\"]",
+      "[{\"name\":\"Hugging Face Daily Papers\",\"url\":\"https://huggingface.co/papers/2611.38708\",\"role\":\"collector\"},{\"name\":\"arXiv\",\"url\":\"https://arxiv.org/abs/2611.38708\",\"role\":\"primary_record_check\"}]",
+      "2026-11-28T00:00:00.000Z",
+      "metadata_verified",
+      "bibliographic_metadata_crosscheck",
+      0.95,
+      "2026-12-07T08:32:23.760Z",
+      "2026-12-07T08:32:23.760Z"
+    ],
+    [
+      "771e8527ae022cf326d1d8990bf1fbfebe24c775ff723626bf56d35c1a1b0a10",
+      "psychology",
+      "Social Support in the Attention Economy: Examining Perceived Support, Peer Cues, and Temporary Collectivity among Gen Z in Livestream Commerce",
+      "Background: In the attention economy, livestream commerce has emerged as the preferred shopping channel for young consumers. During the live sessions, sellers offer exclusive promotions and encourage host-audience and viewer interaction. Rather than establishing a permanent or cohesive community, these real-time interaction dynamics foster a temporary shopping collection centered on shared attention toward the promoted product. This study examines how Indonesian Generation Z viewers experience perceived social support, need for community, and peer cues within livestream commerce. Methods: The survey becomes the primary methodological approach by distributing 404 online questionnaires to the Indonesian Gen Z livestream commerce viewers. Results and Discussion: The results indicate that social support influences the purchase intention of live shopping viewers. Their engagement in live shop",
+      "[\"social\",\"support\",\"attention\",\"economy\",\"examining\",\"perceived\",\"peer\",\"cues\"]",
+      "[\"Background: In the attention economy, livestream commerce has emerged as the preferred shopping channel for young consumers.\",\"During the live sessions, sellers offer exclusive promotions and encourage host-audience and viewer interaction.\",\"Rather than establishing a permanent or cohesive community, these real-time interaction dynamics foster a temporary shopping collection centered on shared attention toward the promoted product.\"]",
+      "[{\"name\":\"OpenAlex\",\"url\":\"https://openalex.org/W7242823382\",\"role\":\"collector\"},{\"name\":\"Crossref\",\"url\":\"https://doi.org/10.25008/jkiski.v11i2.1645\",\"role\":\"independent_metadata_check\"}]",
+      "2026-12-05",
+      "metadata_verified",
+      "bibliographic_metadata_crosscheck",
+      0.95,
+      "2026-12-07T08:32:24.570Z",
+      "2026-12-07T08:32:24.570Z"
+    ],
+    [
+      "26d7351301246fc9d828c28c886cb197537c4ab7515fdce43cbfa987ee0808d0",
+      "psychology",
+      "Social Contagion Antisemitism in Healthcare: Behavioral Science Mechanisms and Source",
+      "Federal Bureau of Investigation (FBI) crime statistics have shown a dramatic rise in hate crimes directed against Jewish people in the USA following the October 7, 2023, Hamas terrorist massacre in Israel. Antisemitism appears to have become more normalized in healthcare in Western countries including the USA, Canada, UK, and Australia. Recent surveys of US physicians and medical students found that at least 50% have experienced antisemitism in the workplace or school since October 7, 2023. Moreover, the risk of exposure to antisemitism of faculty and students was four times higher at academic compared to community health settings. Spread of such hatred and hostile learning environments into healthcare is inconsistent with ethical standards in the profession. The Nazi Holocaust demonstrated how healthcare professionals can be transformed into accomplices of mass murder by manipulation of",
+      "[\"social\",\"contagion\",\"antisemitism\",\"healthcare\",\"behavioral\",\"science\",\"mechanisms\",\"source\"]",
+      "[\"Federal Bureau of Investigation (FBI) crime statistics have shown a dramatic rise in hate crimes directed against Jewish people in the USA following the October 7, 2023, Hamas terrorist massacre in Israel.\",\"Antisemitism appears to have become more normalized in healthcare in Western countries including the USA, Canada, UK, and Australia.\",\"Recent surveys of US physicians and medical students found that at least 50% have experienced antisemitism in the workplace or school since October 7, 2023.\"]",
+      "[{\"name\":\"OpenAlex\",\"url\":\"https://openalex.org/W7244262370\",\"role\":\"collector\"},{\"name\":\"Crossref\",\"url\":\"https://doi.org/10.1007/s10943-026-02826-9\",\"role\":\"independent_metadata_check\"}]",
+      "2026-12-05",
+      "metadata_verified",
+      "bibliographic_metadata_crosscheck",
+      0.95,
+      "2026-12-07T08:32:24.597Z",
+      "2026-12-07T08:32:24.597Z"
+    ],
+    [
+      "385ea37885ece260e9ca6207883a7e07fd1c42db73fd0d0784fbeb77f1ef4ede",
+      "psychology",
+      "Constructing a Human-Centric Creativity Framework for Teacher Role Transformation under AI",
+      "This study focuses on the crisis and reconstruction mechanisms of teacher creativity in AI‑deepened educational contexts, proposing the Human‑Centric Creativity (HCC) theoretical framework. Employing grounded theory, the research conducted individual interviews, focus-group interviews, and classroom observations with 18 primary and secondary school teachers experienced in AI‑supported instruction, progressing through open coding, axial coding, and selective coding to extract four core faculties: real‑time judgment, human‑centered connection, interdisciplinary integration, and technological‑ethical reflection. Findings reveal that teacher creativity in AI‑enhanced environments is simultaneously practical, personalized, reflective, and systemically constructed, not only emphasizing acute classroom responsiveness and flexibility but also valuing emotional connection between teachers and stu",
+      "[\"constructing\",\"human-centric\",\"creativity\",\"framework\",\"teacher\",\"role\",\"transformation\",\"under\"]",
+      "[\"This study focuses on the crisis and reconstruction mechanisms of teacher creativity in AI‑deepened educational contexts, proposing the Human‑Centric Creativity (HCC) theoretical framework.\",\"Employing grounded theory, the research conducted individual interviews, focus-group interviews, and classroom observations with 18 primary and secondary school teachers experienced in AI‑supported instruction, progressing through open coding, axial coding, and selective coding to extract four core faculties: real‑time judgment, human‑centered connection, interdisciplinary integration, and technological‑ethical reflection.\",\"Findings reveal that teacher creativity in AI‑enhanced environments is simultaneously practical, personalized, reflective, and systemically constructed, not only emphasizing acute classroom responsiveness and flexibility but also valuing emotional connection between teachers and stu\"]",
+      "[{\"name\":\"OpenAlex\",\"url\":\"https://openalex.org/W7216124327\",\"role\":\"collector\"},{\"name\":\"Crossref\",\"url\":\"https://doi.org/10.65514/kg5n0090\",\"role\":\"independent_metadata_check\"}]",
+      "2026-12-04",
+      "metadata_verified",
+      "bibliographic_metadata_crosscheck",
+      0.95,
+      "2026-12-07T08:32:24.651Z",
+      "2026-12-07T08:32:24.651Z"
     ]
   ],
   "courses": [
@@ -654,6 +789,96 @@
       "77366ac9c1d61481444b179effd08568952254e8968c1eafd71f3a327fb6b905",
       48,
       "2026-12-03T09:39:05.186Z"
+    ],
+    [
+      "remote-e9df7b231348b4ce",
+      "e9df7b231348b4ce1369edf1fb0068753f9511b1c6d3807660597f02ea0b1014",
+      "ai",
+      "Synthetic Triangulation Matting for Translucent Col…",
+      "{\"id\":\"remote-e9df7b231348b4ce\",\"week\":0,\"day\":0,\"track\":\"ai\",\"trackName\":\"大模型\",\"title\":\"Synthetic Triangulation Matting for Translucent Col…\",\"morning\":[\"3 分钟：只根据标题预测材料想解决什么问题\",\"15 分钟：听取来源摘要与核心概念，区分来源声称与已证实事实\",\"8 分钟：用问题—方法或观点—证据结构复述，不确定处明确说不知道\",\"4 分钟：说出一个可能的应用和一个不能越过的边界\"],\"evening\":[\"5 分钟：不看提示回忆标题、问题和三个关键词\",\"12 分钟：用自己的话解释“Synthetic Triangulation Matting for Translucent Col…”\",\"8 分钟：对照来源摘要，修正夸大、遗漏和因果倒置\",\"5 分钟：形成一句可验证的结论，并记录下次需要查证的问题\"],\"recallQuestion\":\"不看提示，你能否说明“Synthetic Triangulation Matting for Translucent Col…”讨论了什么、证据来自哪里、目前不能推出什么？\",\"takeaway\":\"Translucent structures such as veils, glassware, and thin fabrics cannot be uniquely separated from a single uniform screen because three RGB channels must specify both foreground color and alpha.\",\"summary\":\"Translucent structures such as veils, glassware, and thin fabrics cannot be uniquely separated from a single uniform screen because three RGB channels must specify both foreground color and alpha. Classical triangulation resolves this ambiguity by photographing the subject against two known backgrounds, yet pre-generated illustration assets exist on one screen and cannot be reshot. We propose Synthetic Triangulation Matting (STM), a multi-observation method that prompts an instruction-guided image editing model for two recolored-screen views rather than an alpha channel. STM measures the realized screen colors, filters geometric drift via similarity registration, gates local edits by orthogonal residuals, and solves a weighted joint objective anchored on the original screen image. On four synthetic scenes with ground-truth alpha, joint STM lowers alpha MAE from 0.2023 to 0.0022 relative \",\"verification\":{\"status\":\"metadata_verified\",\"scope\":\"bibliographic_metadata_crosscheck\",\"confidence\":0.95,\"note\":\"本课只复述来源摘要明确表达的内容。文献身份已经交叉核验，但研究结论没有在本系统中独立复现实验。\"},\"sources\":[{\"name\":\"Hugging Face Daily Papers\",\"url\":\"https://huggingface.co/papers/2612.02063\",\"role\":\"collector\"},{\"name\":\"arXiv\",\"url\":\"https://arxiv.org/abs/2612.02063\",\"role\":\"primary_record_check\"}],\"reviewOffsets\":[1,3,7,14],\"remote\":true,\"audioPath\":{\"morning\":\"audio/remote-e9df7b231348b4ce-morning.m4a\",\"evening\":\"audio/remote-e9df7b231348b4ce-evening.m4a\"},\"audioScript\":{\"morning\":[\"骑学新课程，大模型，Synthetic Triangulation Matting for Translucent Col…。先只根据标题预测：它试图解决什么问题？接下来有安静思考时间，请继续注意道路。\",\"本课只复述来源摘要明确表达的内容。文献身份已经交叉核验，但研究结论没有在本系统中独立复现实验。 信息来源是Hugging Face Daily Papers、arXiv。来源摘要如下：Translucent structures such as veils, glassware, and thin fabrics cannot be uniquely separated from a single uniform screen because three RGB channels must specify both foreground color and alpha. Classical triangulation resolves this ambiguity by photographing the subject against two known backgrounds, yet pre-generated illustration assets exist on one screen and cannot be reshot. We propose Synthetic Triangulation Matting (STM), a multi-observation method that prompts an instruction-guided image editing model for two recolored-screen views rather than an alpha channel. STM measures the realized screen colors, filters geometric drift via similarity registration, gates local edits by orthogonal residuals, and solves a weighted joint objective anchored on the original screen image. On four synthetic scenes with ground-truth alpha, joint STM lowers alpha MAE from 0.2023 to 0.0022 relative \",\"现在请用自己的话复述。先说问题，再说方法、观点或证据。不确定的地方请明确说不知道，不要补造内容。\",\"最后，请说出一个可能的应用和一个不能越过的边界。今天最值得带走的一句话是：Translucent structures such as veils, glassware, and thin fabrics cannot be uniquely separated from a single uniform screen because three RGB channels must specify both foreground color and alpha.\"],\"evening\":[\"返程主动回忆开始。课程是Synthetic Triangulation Matting for Translucent Col…。请先无提示回忆标题、研究问题和三个关键词。\",\"现在请把知识说成自己的：它讨论了什么，证据来自哪里，目前不能推出什么？请举一个真实使用场景。\",\"开始校准。来源摘要是：Translucent structures such as veils, glassware, and thin fabrics cannot be uniquely separated from a single uniform screen because three RGB channels must specify both foreground color and alpha. Classical triangulation resolves this ambiguity by photographing the subject against two known backgrounds, yet pre-generated illustration assets exist on one screen and cannot be reshot. We propose Synthetic Triangulation Matting (STM), a multi-observation method that prompts an instruction-guided image editing model for two recolored-screen views rather than an alpha channel. STM measures the realized screen colors, filters geometric drift via similarity registration, gates local edits by orthogonal residuals, and solves a weighted joint objective anchored on the original screen image. On four synthetic scenes with ground-truth alpha, joint STM lowers alpha MAE from 0.2023 to 0.0022 relative 。请检查自己刚才是否夸大了结论、遗漏了限制，或者把相关关系说成因果关系。\",\"请用一句可验证的话收束，并说出下次仍需查证的问题。本课程结束后，将按一、三、七、十四天安排复习。\"]}}",
+      "7f63864dd8b34a148acd705435e65142f470aa36b34cd542652f73eb8a528efd",
+      49,
+      "2026-12-07T08:32:23.700Z"
+    ],
+    [
+      "remote-758ebf5669966e01",
+      "758ebf5669966e010f1580db452e990e2790678e82e9f7acaea58bbe227f03c6",
+      "ai",
+      "WebRelay: Plan-First Synthesis of Verifiable Long-H…",
+      "{\"id\":\"remote-758ebf5669966e01\",\"week\":0,\"day\":0,\"track\":\"ai\",\"trackName\":\"大模型\",\"title\":\"WebRelay: Plan-First Synthesis of Verifiable Long-H…\",\"morning\":[\"3 分钟：只根据标题预测材料想解决什么问题\",\"15 分钟：听取来源摘要与核心概念，区分来源声称与已证实事实\",\"8 分钟：用问题—方法或观点—证据结构复述，不确定处明确说不知道\",\"4 分钟：说出一个可能的应用和一个不能越过的边界\"],\"evening\":[\"5 分钟：不看提示回忆标题、问题和三个关键词\",\"12 分钟：用自己的话解释“WebRelay: Plan-First Synthesis of Verifiable Long-H…”\",\"8 分钟：对照来源摘要，修正夸大、遗漏和因果倒置\",\"5 分钟：形成一句可验证的结论，并记录下次需要查证的问题\"],\"recallQuestion\":\"不看提示，你能否说明“WebRelay: Plan-First Synthesis of Verifiable Long-H…”讨论了什么、证据来自哪里、目前不能推出什么？\",\"takeaway\":\"Long-horizon browser tasks require agents to gather live evidence across websites, carry intermediate values across steps, and synthesize structured artifacts.\",\"summary\":\"Long-horizon browser tasks require agents to gather live evidence across websites, carry intermediate values across steps, and synthesize structured artifacts. However, agents may rely on parametric knowledge rather than page content, thus producing plausible yet unsupported results. Furthermore, answer-only grading misses such failures in the execution process. Therefore, we address this with WebRelay, a plan-first, phrase-last synthesis framework that locks cross-site routes, deliverables, and trajectory-checkable requirements over a 517-site typed information-flow graph before a language model chooses entities and phrases goals, yielding 3,549 tasks. From this pool, we curate LH-LiveWeb, 100 human-audited live-web tasks across 100 distinct hosts with page-grounded, drift-tolerant answer keys, evaluated across artifact, process, and answer layers from recorded trajectories and screensh\",\"verification\":{\"status\":\"metadata_verified\",\"scope\":\"bibliographic_metadata_crosscheck\",\"confidence\":0.95,\"note\":\"本课只复述来源摘要明确表达的内容。文献身份已经交叉核验，但研究结论没有在本系统中独立复现实验。\"},\"sources\":[{\"name\":\"Hugging Face Daily Papers\",\"url\":\"https://huggingface.co/papers/2612.02298\",\"role\":\"collector\"},{\"name\":\"arXiv\",\"url\":\"https://arxiv.org/abs/2612.02298\",\"role\":\"primary_record_check\"}],\"reviewOffsets\":[1,3,7,14],\"remote\":true,\"audioPath\":{\"morning\":\"audio/remote-758ebf5669966e01-morning.m4a\",\"evening\":\"audio/remote-758ebf5669966e01-evening.m4a\"},\"audioScript\":{\"morning\":[\"骑学新课程，大模型，WebRelay: Plan-First Synthesis of Verifiable Long-H…。先只根据标题预测：它试图解决什么问题？接下来有安静思考时间，请继续注意道路。\",\"本课只复述来源摘要明确表达的内容。文献身份已经交叉核验，但研究结论没有在本系统中独立复现实验。 信息来源是Hugging Face Daily Papers、arXiv。来源摘要如下：Long-horizon browser tasks require agents to gather live evidence across websites, carry intermediate values across steps, and synthesize structured artifacts. However, agents may rely on parametric knowledge rather than page content, thus producing plausible yet unsupported results. Furthermore, answer-only grading misses such failures in the execution process. Therefore, we address this with WebRelay, a plan-first, phrase-last synthesis framework that locks cross-site routes, deliverables, and trajectory-checkable requirements over a 517-site typed information-flow graph before a language model chooses entities and phrases goals, yielding 3,549 tasks. From this pool, we curate LH-LiveWeb, 100 human-audited live-web tasks across 100 distinct hosts with page-grounded, drift-tolerant answer keys, evaluated across artifact, process, and answer layers from recorded trajectories and screensh\",\"现在请用自己的话复述。先说问题，再说方法、观点或证据。不确定的地方请明确说不知道，不要补造内容。\",\"最后，请说出一个可能的应用和一个不能越过的边界。今天最值得带走的一句话是：Long-horizon browser tasks require agents to gather live evidence across websites, carry intermediate values across steps, and synthesize structured artifacts.\"],\"evening\":[\"返程主动回忆开始。课程是WebRelay: Plan-First Synthesis of Verifiable Long-H…。请先无提示回忆标题、研究问题和三个关键词。\",\"现在请把知识说成自己的：它讨论了什么，证据来自哪里，目前不能推出什么？请举一个真实使用场景。\",\"开始校准。来源摘要是：Long-horizon browser tasks require agents to gather live evidence across websites, carry intermediate values across steps, and synthesize structured artifacts. However, agents may rely on parametric knowledge rather than page content, thus producing plausible yet unsupported results. Furthermore, answer-only grading misses such failures in the execution process. Therefore, we address this with WebRelay, a plan-first, phrase-last synthesis framework that locks cross-site routes, deliverables, and trajectory-checkable requirements over a 517-site typed information-flow graph before a language model chooses entities and phrases goals, yielding 3,549 tasks. From this pool, we curate LH-LiveWeb, 100 human-audited live-web tasks across 100 distinct hosts with page-grounded, drift-tolerant answer keys, evaluated across artifact, process, and answer layers from recorded trajectories and screensh。请检查自己刚才是否夸大了结论、遗漏了限制，或者把相关关系说成因果关系。\",\"请用一句可验证的话收束，并说出下次仍需查证的问题。本课程结束后，将按一、三、七、十四天安排复习。\"]}}",
+      "0eba5e0ee2bcefcd4378c8c24bde27180e919a022678ba769d98076ea88dbcb4",
+      50,
+      "2026-12-07T08:32:23.715Z"
+    ],
+    [
+      "remote-73b939ed6e2a130d",
+      "73b939ed6e2a130d783d8a779cfcfeef9f248d81a98bd59eab744661f0a20d9e",
+      "ai",
+      "GigaWorld-Policy-0.6: Learning Dexterous Manipulati…",
+      "{\"id\":\"remote-73b939ed6e2a130d\",\"week\":0,\"day\":0,\"track\":\"ai\",\"trackName\":\"大模型\",\"title\":\"GigaWorld-Policy-0.6: Learning Dexterous Manipulati…\",\"morning\":[\"3 分钟：只根据标题预测材料想解决什么问题\",\"15 分钟：听取来源摘要与核心概念，区分来源声称与已证实事实\",\"8 分钟：用问题—方法或观点—证据结构复述，不确定处明确说不知道\",\"4 分钟：说出一个可能的应用和一个不能越过的边界\"],\"evening\":[\"5 分钟：不看提示回忆标题、问题和三个关键词\",\"12 分钟：用自己的话解释“GigaWorld-Policy-0.6: Learning Dexterous Manipulati…”\",\"8 分钟：对照来源摘要，修正夸大、遗漏和因果倒置\",\"5 分钟：形成一句可验证的结论，并记录下次需要查证的问题\"],\"recallQuestion\":\"不看提示，你能否说明“GigaWorld-Policy-0.6: Learning Dexterous Manipulati…”讨论了什么、证据来自哪里、目前不能推出什么？\",\"takeaway\":\"Dexterous manipulation is essential for many real-world tasks, yet robots still struggle to achieve human-like agility under occlusion and complex hand-object interactions.\",\"summary\":\"Dexterous manipulation is essential for many real-world tasks, yet robots still struggle to achieve human-like agility under occlusion and complex hand-object interactions. World-action models (WAMs) offer a promising approach by jointly learning action generation and visual dynamics. However, robot demonstrations are costly and limited in diversity. Compared with gripper-based manipulation, dexterous manipulation also demands more complex coordination and contact control, resulting in conservative demonstration speeds that imitation-learned policies inherit. We introduce GigaWorld-Policy-0.6, a WAM that addresses these limitations through unified human-robot action representations and temporally compressed policy learning. Our key insight is to express human arm motion and retargeted hand motion in a robot-compatible action space, enabling human videos and robot demonstrations to jointl\",\"verification\":{\"status\":\"metadata_verified\",\"scope\":\"bibliographic_metadata_crosscheck\",\"confidence\":0.95,\"note\":\"本课只复述来源摘要明确表达的内容。文献身份已经交叉核验，但研究结论没有在本系统中独立复现实验。\"},\"sources\":[{\"name\":\"Hugging Face Daily Papers\",\"url\":\"https://huggingface.co/papers/2611.40739\",\"role\":\"collector\"},{\"name\":\"arXiv\",\"url\":\"https://arxiv.org/abs/2611.40739\",\"role\":\"primary_record_check\"}],\"reviewOffsets\":[1,3,7,14],\"remote\":true,\"audioPath\":{\"morning\":\"audio/remote-73b939ed6e2a130d-morning.m4a\",\"evening\":\"audio/remote-73b939ed6e2a130d-evening.m4a\"},\"audioScript\":{\"morning\":[\"骑学新课程，大模型，GigaWorld-Policy-0.6: Learning Dexterous Manipulati…。先只根据标题预测：它试图解决什么问题？接下来有安静思考时间，请继续注意道路。\",\"本课只复述来源摘要明确表达的内容。文献身份已经交叉核验，但研究结论没有在本系统中独立复现实验。 信息来源是Hugging Face Daily Papers、arXiv。来源摘要如下：Dexterous manipulation is essential for many real-world tasks, yet robots still struggle to achieve human-like agility under occlusion and complex hand-object interactions. World-action models (WAMs) offer a promising approach by jointly learning action generation and visual dynamics. However, robot demonstrations are costly and limited in diversity. Compared with gripper-based manipulation, dexterous manipulation also demands more complex coordination and contact control, resulting in conservative demonstration speeds that imitation-learned policies inherit. We introduce GigaWorld-Policy-0.6, a WAM that addresses these limitations through unified human-robot action representations and temporally compressed policy learning. Our key insight is to express human arm motion and retargeted hand motion in a robot-compatible action space, enabling human videos and robot demonstrations to jointl\",\"现在请用自己的话复述。先说问题，再说方法、观点或证据。不确定的地方请明确说不知道，不要补造内容。\",\"最后，请说出一个可能的应用和一个不能越过的边界。今天最值得带走的一句话是：Dexterous manipulation is essential for many real-world tasks, yet robots still struggle to achieve human-like agility under occlusion and complex hand-object interactions.\"],\"evening\":[\"返程主动回忆开始。课程是GigaWorld-Policy-0.6: Learning Dexterous Manipulati…。请先无提示回忆标题、研究问题和三个关键词。\",\"现在请把知识说成自己的：它讨论了什么，证据来自哪里，目前不能推出什么？请举一个真实使用场景。\",\"开始校准。来源摘要是：Dexterous manipulation is essential for many real-world tasks, yet robots still struggle to achieve human-like agility under occlusion and complex hand-object interactions. World-action models (WAMs) offer a promising approach by jointly learning action generation and visual dynamics. However, robot demonstrations are costly and limited in diversity. Compared with gripper-based manipulation, dexterous manipulation also demands more complex coordination and contact control, resulting in conservative demonstration speeds that imitation-learned policies inherit. We introduce GigaWorld-Policy-0.6, a WAM that addresses these limitations through unified human-robot action representations and temporally compressed policy learning. Our key insight is to express human arm motion and retargeted hand motion in a robot-compatible action space, enabling human videos and robot demonstrations to jointl。请检查自己刚才是否夸大了结论、遗漏了限制，或者把相关关系说成因果关系。\",\"请用一句可验证的话收束，并说出下次仍需查证的问题。本课程结束后，将按一、三、七、十四天安排复习。\"]}}",
+      "e4b38b2354c4d95750048b27b6eef37007cfded3e45237307b30d7f2d0e0d8ab",
+      51,
+      "2026-12-07T08:32:23.728Z"
+    ],
+    [
+      "remote-028bd00d1fa085f5",
+      "028bd00d1fa085f5de853a8c8c2508ed3d997438ab4a8c8d684f8ae295912ed4",
+      "ai",
+      "BennuFork: Scaling Agent Forks at Development Time …",
+      "{\"id\":\"remote-028bd00d1fa085f5\",\"week\":0,\"day\":0,\"track\":\"ai\",\"trackName\":\"大模型\",\"title\":\"BennuFork: Scaling Agent Forks at Development Time …\",\"morning\":[\"3 分钟：只根据标题预测材料想解决什么问题\",\"15 分钟：听取来源摘要与核心概念，区分来源声称与已证实事实\",\"8 分钟：用问题—方法或观点—证据结构复述，不确定处明确说不知道\",\"4 分钟：说出一个可能的应用和一个不能越过的边界\"],\"evening\":[\"5 分钟：不看提示回忆标题、问题和三个关键词\",\"12 分钟：用自己的话解释“BennuFork: Scaling Agent Forks at Development Time …”\",\"8 分钟：对照来源摘要，修正夸大、遗漏和因果倒置\",\"5 分钟：形成一句可验证的结论，并记录下次需要查证的问题\"],\"recallQuestion\":\"不看提示，你能否说明“BennuFork: Scaling Agent Forks at Development Time …”讨论了什么、证据来自哪里、目前不能推出什么？\",\"takeaway\":\"The strongest entries on robot manipulation benchmarks spend their compute at inference, calling a large model at every step.\",\"summary\":\"The strongest entries on robot manipulation benchmarks spend their compute at inference, calling a large model at every step. We spend it at development time instead: coding agents write the robot controllers, and we scale per-task effort by forking parallel agent sessions. Under our protocol, Sprout-and-Graft, each task is owned by a long-running trunk session; when it stalls, fresh agents (sprouts) are forked from its frozen code with distinct briefs and told to treat the trunk's conclusions as testable hypotheses. Because simulator noise lets a lucky run masquerade as a better idea, a sprout is grafted back only if it clears a paired, interleaved gate pre-registered before the round begins. Over twelve rounds and about 17,000 simulator batches, 147 sprouts ran and 31 were grafted. The resulting frozen code forms BennuFork, a robot policy that makes no LLM or VLM calls at inference and\",\"verification\":{\"status\":\"metadata_verified\",\"scope\":\"bibliographic_metadata_crosscheck\",\"confidence\":0.95,\"note\":\"本课只复述来源摘要明确表达的内容。文献身份已经交叉核验，但研究结论没有在本系统中独立复现实验。\"},\"sources\":[{\"name\":\"Hugging Face Daily Papers\",\"url\":\"https://huggingface.co/papers/2612.07080\",\"role\":\"collector\"},{\"name\":\"arXiv\",\"url\":\"https://arxiv.org/abs/2612.07080\",\"role\":\"primary_record_check\"}],\"reviewOffsets\":[1,3,7,14],\"remote\":true,\"audioPath\":{\"morning\":\"audio/remote-028bd00d1fa085f5-morning.m4a\",\"evening\":\"audio/remote-028bd00d1fa085f5-evening.m4a\"},\"audioScript\":{\"morning\":[\"骑学新课程，大模型，BennuFork: Scaling Agent Forks at Development Time …。先只根据标题预测：它试图解决什么问题？接下来有安静思考时间，请继续注意道路。\",\"本课只复述来源摘要明确表达的内容。文献身份已经交叉核验，但研究结论没有在本系统中独立复现实验。 信息来源是Hugging Face Daily Papers、arXiv。来源摘要如下：The strongest entries on robot manipulation benchmarks spend their compute at inference, calling a large model at every step. We spend it at development time instead: coding agents write the robot controllers, and we scale per-task effort by forking parallel agent sessions. Under our protocol, Sprout-and-Graft, each task is owned by a long-running trunk session; when it stalls, fresh agents (sprouts) are forked from its frozen code with distinct briefs and told to treat the trunk's conclusions as testable hypotheses. Because simulator noise lets a lucky run masquerade as a better idea, a sprout is grafted back only if it clears a paired, interleaved gate pre-registered before the round begins. Over twelve rounds and about 17,000 simulator batches, 147 sprouts ran and 31 were grafted. The resulting frozen code forms BennuFork, a robot policy that makes no LLM or VLM calls at inference and\",\"现在请用自己的话复述。先说问题，再说方法、观点或证据。不确定的地方请明确说不知道，不要补造内容。\",\"最后，请说出一个可能的应用和一个不能越过的边界。今天最值得带走的一句话是：The strongest entries on robot manipulation benchmarks spend their compute at inference, calling a large model at every step.\"],\"evening\":[\"返程主动回忆开始。课程是BennuFork: Scaling Agent Forks at Development Time …。请先无提示回忆标题、研究问题和三个关键词。\",\"现在请把知识说成自己的：它讨论了什么，证据来自哪里，目前不能推出什么？请举一个真实使用场景。\",\"开始校准。来源摘要是：The strongest entries on robot manipulation benchmarks spend their compute at inference, calling a large model at every step. We spend it at development time instead: coding agents write the robot controllers, and we scale per-task effort by forking parallel agent sessions. Under our protocol, Sprout-and-Graft, each task is owned by a long-running trunk session; when it stalls, fresh agents (sprouts) are forked from its frozen code with distinct briefs and told to treat the trunk's conclusions as testable hypotheses. Because simulator noise lets a lucky run masquerade as a better idea, a sprout is grafted back only if it clears a paired, interleaved gate pre-registered before the round begins. Over twelve rounds and about 17,000 simulator batches, 147 sprouts ran and 31 were grafted. The resulting frozen code forms BennuFork, a robot policy that makes no LLM or VLM calls at inference and。请检查自己刚才是否夸大了结论、遗漏了限制，或者把相关关系说成因果关系。\",\"请用一句可验证的话收束，并说出下次仍需查证的问题。本课程结束后，将按一、三、七、十四天安排复习。\"]}}",
+      "41fdfcbb9e24237276b22c1cd2c1aaf0235cd300942e92ac74fc13d93d7ca2de",
+      52,
+      "2026-12-07T08:32:23.734Z"
+    ],
+    [
+      "remote-4eb3ff1c07437213",
+      "4eb3ff1c0743721345507c7cd26448884211c9cc428d60f1f8bb49dca60ab4c1",
+      "ai",
+      "Generate, Track, Match (GTM): Zero-Shot 3D Shape Co…",
+      "{\"id\":\"remote-4eb3ff1c07437213\",\"week\":0,\"day\":0,\"track\":\"ai\",\"trackName\":\"大模型\",\"title\":\"Generate, Track, Match (GTM): Zero-Shot 3D Shape Co…\",\"morning\":[\"3 分钟：只根据标题预测材料想解决什么问题\",\"15 分钟：听取来源摘要与核心概念，区分来源声称与已证实事实\",\"8 分钟：用问题—方法或观点—证据结构复述，不确定处明确说不知道\",\"4 分钟：说出一个可能的应用和一个不能越过的边界\"],\"evening\":[\"5 分钟：不看提示回忆标题、问题和三个关键词\",\"12 分钟：用自己的话解释“Generate, Track, Match (GTM): Zero-Shot 3D Shape Co…”\",\"8 分钟：对照来源摘要，修正夸大、遗漏和因果倒置\",\"5 分钟：形成一句可验证的结论，并记录下次需要查证的问题\"],\"recallQuestion\":\"不看提示，你能否说明“Generate, Track, Match (GTM): Zero-Shot 3D Shape Co…”讨论了什么、证据来自哪里、目前不能推出什么？\",\"takeaway\":\"Dense correspondence between non-rigid 3D shapes remains challenging under large changes in pose and geometry, irregular sampling, and topological noise.\",\"summary\":\"Dense correspondence between non-rigid 3D shapes remains challenging under large changes in pose and geometry, irregular sampling, and topological noise. In this work, we show that the spatiotemporal prior of a pretrained video model can be repurposed for this task. Our key insight is that a plausible visual transition must preserve the identity of parts as one shape morphs into the other, allowing correspondence to be treated as a by-product of temporal coherence. We introduce Generate, Track, Match (GTM), a zero-shot framework that generates transitions between multiview renderings of coarsely aligned shapes, tracks projected source points through the videos, and unprojects their final pixel locations onto the target geometry. Dense correspondence is then obtained by aggregating the results across views and generation seeds. GTM requires no correspondence-specific training or category-\",\"verification\":{\"status\":\"metadata_verified\",\"scope\":\"bibliographic_metadata_crosscheck\",\"confidence\":0.95,\"note\":\"本课只复述来源摘要明确表达的内容。文献身份已经交叉核验，但研究结论没有在本系统中独立复现实验。\"},\"sources\":[{\"name\":\"Hugging Face Daily Papers\",\"url\":\"https://huggingface.co/papers/2612.05610\",\"role\":\"collector\"},{\"name\":\"arXiv\",\"url\":\"https://arxiv.org/abs/2612.05610\",\"role\":\"primary_record_check\"}],\"reviewOffsets\":[1,3,7,14],\"remote\":true,\"audioPath\":{\"morning\":\"audio/remote-4eb3ff1c07437213-morning.m4a\",\"evening\":\"audio/remote-4eb3ff1c07437213-evening.m4a\"},\"audioScript\":{\"morning\":[\"骑学新课程，大模型，Generate, Track, Match (GTM): Zero-Shot 3D Shape Co…。先只根据标题预测：它试图解决什么问题？接下来有安静思考时间，请继续注意道路。\",\"本课只复述来源摘要明确表达的内容。文献身份已经交叉核验，但研究结论没有在本系统中独立复现实验。 信息来源是Hugging Face Daily Papers、arXiv。来源摘要如下：Dense correspondence between non-rigid 3D shapes remains challenging under large changes in pose and geometry, irregular sampling, and topological noise. In this work, we show that the spatiotemporal prior of a pretrained video model can be repurposed for this task. Our key insight is that a plausible visual transition must preserve the identity of parts as one shape morphs into the other, allowing correspondence to be treated as a by-product of temporal coherence. We introduce Generate, Track, Match (GTM), a zero-shot framework that generates transitions between multiview renderings of coarsely aligned shapes, tracks projected source points through the videos, and unprojects their final pixel locations onto the target geometry. Dense correspondence is then obtained by aggregating the results across views and generation seeds. GTM requires no correspondence-specific training or category-\",\"现在请用自己的话复述。先说问题，再说方法、观点或证据。不确定的地方请明确说不知道，不要补造内容。\",\"最后，请说出一个可能的应用和一个不能越过的边界。今天最值得带走的一句话是：Dense correspondence between non-rigid 3D shapes remains challenging under large changes in pose and geometry, irregular sampling, and topological noise.\"],\"evening\":[\"返程主动回忆开始。课程是Generate, Track, Match (GTM): Zero-Shot 3D Shape Co…。请先无提示回忆标题、研究问题和三个关键词。\",\"现在请把知识说成自己的：它讨论了什么，证据来自哪里，目前不能推出什么？请举一个真实使用场景。\",\"开始校准。来源摘要是：Dense correspondence between non-rigid 3D shapes remains challenging under large changes in pose and geometry, irregular sampling, and topological noise. In this work, we show that the spatiotemporal prior of a pretrained video model can be repurposed for this task. Our key insight is that a plausible visual transition must preserve the identity of parts as one shape morphs into the other, allowing correspondence to be treated as a by-product of temporal coherence. We introduce Generate, Track, Match (GTM), a zero-shot framework that generates transitions between multiview renderings of coarsely aligned shapes, tracks projected source points through the videos, and unprojects their final pixel locations onto the target geometry. Dense correspondence is then obtained by aggregating the results across views and generation seeds. GTM requires no correspondence-specific training or category-。请检查自己刚才是否夸大了结论、遗漏了限制，或者把相关关系说成因果关系。\",\"请用一句可验证的话收束，并说出下次仍需查证的问题。本课程结束后，将按一、三、七、十四天安排复习。\"]}}",
+      "6d63358217544a103190887cd5d6032fe7e4fe77f2776cd3632ec518a9e0dce1",
+      53,
+      "2026-12-07T08:32:23.747Z"
+    ],
+    [
+      "remote-3a48a6d25e1c3613",
+      "3a48a6d25e1c36132c0fd74c61e730fea8baca2ecaf0f4e153e52e5f55b4d4f6",
+      "ai",
+      "Projective Steering of In Situ-Identified Attention…",
+      "{\"id\":\"remote-3a48a6d25e1c3613\",\"week\":0,\"day\":0,\"track\":\"ai\",\"trackName\":\"大模型\",\"title\":\"Projective Steering of In Situ-Identified Attention…\",\"morning\":[\"3 分钟：只根据标题预测材料想解决什么问题\",\"15 分钟：听取来源摘要与核心概念，区分来源声称与已证实事实\",\"8 分钟：用问题—方法或观点—证据结构复述，不确定处明确说不知道\",\"4 分钟：说出一个可能的应用和一个不能越过的边界\"],\"evening\":[\"5 分钟：不看提示回忆标题、问题和三个关键词\",\"12 分钟：用自己的话解释“Projective Steering of In Situ-Identified Attention…”\",\"8 分钟：对照来源摘要，修正夸大、遗漏和因果倒置\",\"5 分钟：形成一句可验证的结论，并记录下次需要查证的问题\"],\"recallQuestion\":\"不看提示，你能否说明“Projective Steering of In Situ-Identified Attention…”讨论了什么、证据来自哪里、目前不能推出什么？\",\"takeaway\":\"Despite their strong general capabilities, vision-language models (VLMs) struggle to accurately predict directional relations such as left of, right of, above, below, in front of, and behind.\",\"summary\":\"Despite their strong general capabilities, vision-language models (VLMs) struggle to accurately predict directional relations such as left of, right of, above, below, in front of, and behind. Steering offers a lightweight way to improve model behavior at inference time without expensive weight optimization by shifting internal activations of selected model components (e.g., attention heads). Its effectiveness depends on finding suitable components that influence the desired behavior. Therefore, probing is commonly used to identify steering targets. However, this probing-steering pipeline has two weaknesses. First, probing establishes correlation, not causation: a concept being decodable from a representation does not necessarily influence the final answer. Second, most steering methods add a fixed vector to the activations regardless of the input, which can degrade output quality through\",\"verification\":{\"status\":\"metadata_verified\",\"scope\":\"bibliographic_metadata_crosscheck\",\"confidence\":0.95,\"note\":\"本课只复述来源摘要明确表达的内容。文献身份已经交叉核验，但研究结论没有在本系统中独立复现实验。\"},\"sources\":[{\"name\":\"Hugging Face Daily Papers\",\"url\":\"https://huggingface.co/papers/2611.38708\",\"role\":\"collector\"},{\"name\":\"arXiv\",\"url\":\"https://arxiv.org/abs/2611.38708\",\"role\":\"primary_record_check\"}],\"reviewOffsets\":[1,3,7,14],\"remote\":true,\"audioPath\":{\"morning\":\"audio/remote-3a48a6d25e1c3613-morning.m4a\",\"evening\":\"audio/remote-3a48a6d25e1c3613-evening.m4a\"},\"audioScript\":{\"morning\":[\"骑学新课程，大模型，Projective Steering of In Situ-Identified Attention…。先只根据标题预测：它试图解决什么问题？接下来有安静思考时间，请继续注意道路。\",\"本课只复述来源摘要明确表达的内容。文献身份已经交叉核验，但研究结论没有在本系统中独立复现实验。 信息来源是Hugging Face Daily Papers、arXiv。来源摘要如下：Despite their strong general capabilities, vision-language models (VLMs) struggle to accurately predict directional relations such as left of, right of, above, below, in front of, and behind. Steering offers a lightweight way to improve model behavior at inference time without expensive weight optimization by shifting internal activations of selected model components (e.g., attention heads). Its effectiveness depends on finding suitable components that influence the desired behavior. Therefore, probing is commonly used to identify steering targets. However, this probing-steering pipeline has two weaknesses. First, probing establishes correlation, not causation: a concept being decodable from a representation does not necessarily influence the final answer. Second, most steering methods add a fixed vector to the activations regardless of the input, which can degrade output quality through\",\"现在请用自己的话复述。先说问题，再说方法、观点或证据。不确定的地方请明确说不知道，不要补造内容。\",\"最后，请说出一个可能的应用和一个不能越过的边界。今天最值得带走的一句话是：Despite their strong general capabilities, vision-language models (VLMs) struggle to accurately predict directional relations such as left of, right of, above, below, in front of, and behind.\"],\"evening\":[\"返程主动回忆开始。课程是Projective Steering of In Situ-Identified Attention…。请先无提示回忆标题、研究问题和三个关键词。\",\"现在请把知识说成自己的：它讨论了什么，证据来自哪里，目前不能推出什么？请举一个真实使用场景。\",\"开始校准。来源摘要是：Despite their strong general capabilities, vision-language models (VLMs) struggle to accurately predict directional relations such as left of, right of, above, below, in front of, and behind. Steering offers a lightweight way to improve model behavior at inference time without expensive weight optimization by shifting internal activations of selected model components (e.g., attention heads). Its effectiveness depends on finding suitable components that influence the desired behavior. Therefore, probing is commonly used to identify steering targets. However, this probing-steering pipeline has two weaknesses. First, probing establishes correlation, not causation: a concept being decodable from a representation does not necessarily influence the final answer. Second, most steering methods add a fixed vector to the activations regardless of the input, which can degrade output quality through。请检查自己刚才是否夸大了结论、遗漏了限制，或者把相关关系说成因果关系。\",\"请用一句可验证的话收束，并说出下次仍需查证的问题。本课程结束后，将按一、三、七、十四天安排复习。\"]}}",
+      "f61c0ef623a42267720958c8161bd081f0385ffc2790b2f00a54a7434cfa3526",
+      54,
+      "2026-12-07T08:32:23.760Z"
+    ],
+    [
+      "remote-771e8527ae022cf3",
+      "771e8527ae022cf326d1d8990bf1fbfebe24c775ff723626bf56d35c1a1b0a10",
+      "psychology",
+      "Social Support in the Attention Economy: Examining …",
+      "{\"id\":\"remote-771e8527ae022cf3\",\"week\":0,\"day\":0,\"track\":\"psychology\",\"trackName\":\"心理学\",\"title\":\"Social Support in the Attention Economy: Examining …\",\"morning\":[\"3 分钟：只根据标题预测材料想解决什么问题\",\"15 分钟：听取来源摘要与核心概念，区分来源声称与已证实事实\",\"8 分钟：用问题—方法或观点—证据结构复述，不确定处明确说不知道\",\"4 分钟：说出一个可能的应用和一个不能越过的边界\"],\"evening\":[\"5 分钟：不看提示回忆标题、问题和三个关键词\",\"12 分钟：用自己的话解释“Social Support in the Attention Economy: Examining …”\",\"8 分钟：对照来源摘要，修正夸大、遗漏和因果倒置\",\"5 分钟：形成一句可验证的结论，并记录下次需要查证的问题\"],\"recallQuestion\":\"不看提示，你能否说明“Social Support in the Attention Economy: Examining …”讨论了什么、证据来自哪里、目前不能推出什么？\",\"takeaway\":\"Background: In the attention economy, livestream commerce has emerged as the preferred shopping channel for young consumers.\",\"summary\":\"Background: In the attention economy, livestream commerce has emerged as the preferred shopping channel for young consumers. During the live sessions, sellers offer exclusive promotions and encourage host-audience and viewer interaction. Rather than establishing a permanent or cohesive community, these real-time interaction dynamics foster a temporary shopping collection centered on shared attention toward the promoted product. This study examines how Indonesian Generation Z viewers experience perceived social support, need for community, and peer cues within livestream commerce. Methods: The survey becomes the primary methodological approach by distributing 404 online questionnaires to the Indonesian Gen Z livestream commerce viewers. Results and Discussion: The results indicate that social support influences the purchase intention of live shopping viewers. Their engagement in live shop\",\"verification\":{\"status\":\"metadata_verified\",\"scope\":\"bibliographic_metadata_crosscheck\",\"confidence\":0.95,\"note\":\"本课只复述来源摘要明确表达的内容。文献身份已经交叉核验，但研究结论没有在本系统中独立复现实验。\"},\"sources\":[{\"name\":\"OpenAlex\",\"url\":\"https://openalex.org/W7242823382\",\"role\":\"collector\"},{\"name\":\"Crossref\",\"url\":\"https://doi.org/10.25008/jkiski.v11i2.1645\",\"role\":\"independent_metadata_check\"}],\"reviewOffsets\":[1,3,7,14],\"remote\":true,\"audioPath\":{\"morning\":\"audio/remote-771e8527ae022cf3-morning.m4a\",\"evening\":\"audio/remote-771e8527ae022cf3-evening.m4a\"},\"audioScript\":{\"morning\":[\"骑学新课程，心理学，Social Support in the Attention Economy: Examining …。先只根据标题预测：它试图解决什么问题？接下来有安静思考时间，请继续注意道路。\",\"本课只复述来源摘要明确表达的内容。文献身份已经交叉核验，但研究结论没有在本系统中独立复现实验。 信息来源是OpenAlex、Crossref。来源摘要如下：Background: In the attention economy, livestream commerce has emerged as the preferred shopping channel for young consumers. During the live sessions, sellers offer exclusive promotions and encourage host-audience and viewer interaction. Rather than establishing a permanent or cohesive community, these real-time interaction dynamics foster a temporary shopping collection centered on shared attention toward the promoted product. This study examines how Indonesian Generation Z viewers experience perceived social support, need for community, and peer cues within livestream commerce. Methods: The survey becomes the primary methodological approach by distributing 404 online questionnaires to the Indonesian Gen Z livestream commerce viewers. Results and Discussion: The results indicate that social support influences the purchase intention of live shopping viewers. Their engagement in live shop\",\"现在请用自己的话复述。先说问题，再说方法、观点或证据。不确定的地方请明确说不知道，不要补造内容。\",\"最后，请说出一个可能的应用和一个不能越过的边界。今天最值得带走的一句话是：Background: In the attention economy, livestream commerce has emerged as the preferred shopping channel for young consumers.\"],\"evening\":[\"返程主动回忆开始。课程是Social Support in the Attention Economy: Examining …。请先无提示回忆标题、研究问题和三个关键词。\",\"现在请把知识说成自己的：它讨论了什么，证据来自哪里，目前不能推出什么？请举一个真实使用场景。\",\"开始校准。来源摘要是：Background: In the attention economy, livestream commerce has emerged as the preferred shopping channel for young consumers. During the live sessions, sellers offer exclusive promotions and encourage host-audience and viewer interaction. Rather than establishing a permanent or cohesive community, these real-time interaction dynamics foster a temporary shopping collection centered on shared attention toward the promoted product. This study examines how Indonesian Generation Z viewers experience perceived social support, need for community, and peer cues within livestream commerce. Methods: The survey becomes the primary methodological approach by distributing 404 online questionnaires to the Indonesian Gen Z livestream commerce viewers. Results and Discussion: The results indicate that social support influences the purchase intention of live shopping viewers. Their engagement in live shop。请检查自己刚才是否夸大了结论、遗漏了限制，或者把相关关系说成因果关系。\",\"请用一句可验证的话收束，并说出下次仍需查证的问题。本课程结束后，将按一、三、七、十四天安排复习。\"]}}",
+      "3f5cf934474606623eb0bc9f362a90bc6c3451e0fc4214a0914467805fa07738",
+      55,
+      "2026-12-07T08:32:24.570Z"
+    ],
+    [
+      "remote-26d7351301246fc9",
+      "26d7351301246fc9d828c28c886cb197537c4ab7515fdce43cbfa987ee0808d0",
+      "psychology",
+      "Social Contagion Antisemitism in Healthcare: Behavi…",
+      "{\"id\":\"remote-26d7351301246fc9\",\"week\":0,\"day\":0,\"track\":\"psychology\",\"trackName\":\"心理学\",\"title\":\"Social Contagion Antisemitism in Healthcare: Behavi…\",\"morning\":[\"3 分钟：只根据标题预测材料想解决什么问题\",\"15 分钟：听取来源摘要与核心概念，区分来源声称与已证实事实\",\"8 分钟：用问题—方法或观点—证据结构复述，不确定处明确说不知道\",\"4 分钟：说出一个可能的应用和一个不能越过的边界\"],\"evening\":[\"5 分钟：不看提示回忆标题、问题和三个关键词\",\"12 分钟：用自己的话解释“Social Contagion Antisemitism in Healthcare: Behavi…”\",\"8 分钟：对照来源摘要，修正夸大、遗漏和因果倒置\",\"5 分钟：形成一句可验证的结论，并记录下次需要查证的问题\"],\"recallQuestion\":\"不看提示，你能否说明“Social Contagion Antisemitism in Healthcare: Behavi…”讨论了什么、证据来自哪里、目前不能推出什么？\",\"takeaway\":\"Federal Bureau of Investigation (FBI) crime statistics have shown a dramatic rise in hate crimes directed against Jewish people in the USA following the October 7, 2023, Hamas terrorist massacre in Israel.\",\"summary\":\"Federal Bureau of Investigation (FBI) crime statistics have shown a dramatic rise in hate crimes directed against Jewish people in the USA following the October 7, 2023, Hamas terrorist massacre in Israel. Antisemitism appears to have become more normalized in healthcare in Western countries including the USA, Canada, UK, and Australia. Recent surveys of US physicians and medical students found that at least 50% have experienced antisemitism in the workplace or school since October 7, 2023. Moreover, the risk of exposure to antisemitism of faculty and students was four times higher at academic compared to community health settings. Spread of such hatred and hostile learning environments into healthcare is inconsistent with ethical standards in the profession. The Nazi Holocaust demonstrated how healthcare professionals can be transformed into accomplices of mass murder by manipulation of\",\"verification\":{\"status\":\"metadata_verified\",\"scope\":\"bibliographic_metadata_crosscheck\",\"confidence\":0.95,\"note\":\"本课只复述来源摘要明确表达的内容。文献身份已经交叉核验，但研究结论没有在本系统中独立复现实验。\"},\"sources\":[{\"name\":\"OpenAlex\",\"url\":\"https://openalex.org/W7244262370\",\"role\":\"collector\"},{\"name\":\"Crossref\",\"url\":\"https://doi.org/10.1007/s10943-026-02826-9\",\"role\":\"independent_metadata_check\"}],\"reviewOffsets\":[1,3,7,14],\"remote\":true,\"audioPath\":{\"morning\":\"audio/remote-26d7351301246fc9-morning.m4a\",\"evening\":\"audio/remote-26d7351301246fc9-evening.m4a\"},\"audioScript\":{\"morning\":[\"骑学新课程，心理学，Social Contagion Antisemitism in Healthcare: Behavi…。先只根据标题预测：它试图解决什么问题？接下来有安静思考时间，请继续注意道路。\",\"本课只复述来源摘要明确表达的内容。文献身份已经交叉核验，但研究结论没有在本系统中独立复现实验。 信息来源是OpenAlex、Crossref。来源摘要如下：Federal Bureau of Investigation (FBI) crime statistics have shown a dramatic rise in hate crimes directed against Jewish people in the USA following the October 7, 2023, Hamas terrorist massacre in Israel. Antisemitism appears to have become more normalized in healthcare in Western countries including the USA, Canada, UK, and Australia. Recent surveys of US physicians and medical students found that at least 50% have experienced antisemitism in the workplace or school since October 7, 2023. Moreover, the risk of exposure to antisemitism of faculty and students was four times higher at academic compared to community health settings. Spread of such hatred and hostile learning environments into healthcare is inconsistent with ethical standards in the profession. The Nazi Holocaust demonstrated how healthcare professionals can be transformed into accomplices of mass murder by manipulation of\",\"现在请用自己的话复述。先说问题，再说方法、观点或证据。不确定的地方请明确说不知道，不要补造内容。\",\"最后，请说出一个可能的应用和一个不能越过的边界。今天最值得带走的一句话是：Federal Bureau of Investigation (FBI) crime statistics have shown a dramatic rise in hate crimes directed against Jewish people in the USA following the October 7, 2023, Hamas terrorist massacre in Israel.\"],\"evening\":[\"返程主动回忆开始。课程是Social Contagion Antisemitism in Healthcare: Behavi…。请先无提示回忆标题、研究问题和三个关键词。\",\"现在请把知识说成自己的：它讨论了什么，证据来自哪里，目前不能推出什么？请举一个真实使用场景。\",\"开始校准。来源摘要是：Federal Bureau of Investigation (FBI) crime statistics have shown a dramatic rise in hate crimes directed against Jewish people in the USA following the October 7, 2023, Hamas terrorist massacre in Israel. Antisemitism appears to have become more normalized in healthcare in Western countries including the USA, Canada, UK, and Australia. Recent surveys of US physicians and medical students found that at least 50% have experienced antisemitism in the workplace or school since October 7, 2023. Moreover, the risk of exposure to antisemitism of faculty and students was four times higher at academic compared to community health settings. Spread of such hatred and hostile learning environments into healthcare is inconsistent with ethical standards in the profession. The Nazi Holocaust demonstrated how healthcare professionals can be transformed into accomplices of mass murder by manipulation of。请检查自己刚才是否夸大了结论、遗漏了限制，或者把相关关系说成因果关系。\",\"请用一句可验证的话收束，并说出下次仍需查证的问题。本课程结束后，将按一、三、七、十四天安排复习。\"]}}",
+      "92dc1052d75879162e5baae5e2c02731dab9522824eb50d083c21026dd20be5e",
+      56,
+      "2026-12-07T08:32:24.597Z"
+    ],
+    [
+      "remote-385ea37885ece260",
+      "385ea37885ece260e9ca6207883a7e07fd1c42db73fd0d0784fbeb77f1ef4ede",
+      "psychology",
+      "Constructing a Human-Centric Creativity Framework f…",
+      "{\"id\":\"remote-385ea37885ece260\",\"week\":0,\"day\":0,\"track\":\"psychology\",\"trackName\":\"心理学\",\"title\":\"Constructing a Human-Centric Creativity Framework f…\",\"morning\":[\"3 分钟：只根据标题预测材料想解决什么问题\",\"15 分钟：听取来源摘要与核心概念，区分来源声称与已证实事实\",\"8 分钟：用问题—方法或观点—证据结构复述，不确定处明确说不知道\",\"4 分钟：说出一个可能的应用和一个不能越过的边界\"],\"evening\":[\"5 分钟：不看提示回忆标题、问题和三个关键词\",\"12 分钟：用自己的话解释“Constructing a Human-Centric Creativity Framework f…”\",\"8 分钟：对照来源摘要，修正夸大、遗漏和因果倒置\",\"5 分钟：形成一句可验证的结论，并记录下次需要查证的问题\"],\"recallQuestion\":\"不看提示，你能否说明“Constructing a Human-Centric Creativity Framework f…”讨论了什么、证据来自哪里、目前不能推出什么？\",\"takeaway\":\"This study focuses on the crisis and reconstruction mechanisms of teacher creativity in AI‑deepened educational contexts, proposing the Human‑Centric Creativity (HCC) theoretical framework.\",\"summary\":\"This study focuses on the crisis and reconstruction mechanisms of teacher creativity in AI‑deepened educational contexts, proposing the Human‑Centric Creativity (HCC) theoretical framework. Employing grounded theory, the research conducted individual interviews, focus-group interviews, and classroom observations with 18 primary and secondary school teachers experienced in AI‑supported instruction, progressing through open coding, axial coding, and selective coding to extract four core faculties: real‑time judgment, human‑centered connection, interdisciplinary integration, and technological‑ethical reflection. Findings reveal that teacher creativity in AI‑enhanced environments is simultaneously practical, personalized, reflective, and systemically constructed, not only emphasizing acute classroom responsiveness and flexibility but also valuing emotional connection between teachers and stu\",\"verification\":{\"status\":\"metadata_verified\",\"scope\":\"bibliographic_metadata_crosscheck\",\"confidence\":0.95,\"note\":\"本课只复述来源摘要明确表达的内容。文献身份已经交叉核验，但研究结论没有在本系统中独立复现实验。\"},\"sources\":[{\"name\":\"OpenAlex\",\"url\":\"https://openalex.org/W7216124327\",\"role\":\"collector\"},{\"name\":\"Crossref\",\"url\":\"https://doi.org/10.65514/kg5n0090\",\"role\":\"independent_metadata_check\"}],\"reviewOffsets\":[1,3,7,14],\"remote\":true,\"audioPath\":{\"morning\":\"audio/remote-385ea37885ece260-morning.m4a\",\"evening\":\"audio/remote-385ea37885ece260-evening.m4a\"},\"audioScript\":{\"morning\":[\"骑学新课程，心理学，Constructing a Human-Centric Creativity Framework f…。先只根据标题预测：它试图解决什么问题？接下来有安静思考时间，请继续注意道路。\",\"本课只复述来源摘要明确表达的内容。文献身份已经交叉核验，但研究结论没有在本系统中独立复现实验。 信息来源是OpenAlex、Crossref。来源摘要如下：This study focuses on the crisis and reconstruction mechanisms of teacher creativity in AI‑deepened educational contexts, proposing the Human‑Centric Creativity (HCC) theoretical framework. Employing grounded theory, the research conducted individual interviews, focus-group interviews, and classroom observations with 18 primary and secondary school teachers experienced in AI‑supported instruction, progressing through open coding, axial coding, and selective coding to extract four core faculties: real‑time judgment, human‑centered connection, interdisciplinary integration, and technological‑ethical reflection. Findings reveal that teacher creativity in AI‑enhanced environments is simultaneously practical, personalized, reflective, and systemically constructed, not only emphasizing acute classroom responsiveness and flexibility but also valuing emotional connection between teachers and stu\",\"现在请用自己的话复述。先说问题，再说方法、观点或证据。不确定的地方请明确说不知道，不要补造内容。\",\"最后，请说出一个可能的应用和一个不能越过的边界。今天最值得带走的一句话是：This study focuses on the crisis and reconstruction mechanisms of teacher creativity in AI‑deepened educational contexts, proposing the Human‑Centric Creativity (HCC) theoretical framework.\"],\"evening\":[\"返程主动回忆开始。课程是Constructing a Human-Centric Creativity Framework f…。请先无提示回忆标题、研究问题和三个关键词。\",\"现在请把知识说成自己的：它讨论了什么，证据来自哪里，目前不能推出什么？请举一个真实使用场景。\",\"开始校准。来源摘要是：This study focuses on the crisis and reconstruction mechanisms of teacher creativity in AI‑deepened educational contexts, proposing the Human‑Centric Creativity (HCC) theoretical framework. Employing grounded theory, the research conducted individual interviews, focus-group interviews, and classroom observations with 18 primary and secondary school teachers experienced in AI‑supported instruction, progressing through open coding, axial coding, and selective coding to extract four core faculties: real‑time judgment, human‑centered connection, interdisciplinary integration, and technological‑ethical reflection. Findings reveal that teacher creativity in AI‑enhanced environments is simultaneously practical, personalized, reflective, and systemically constructed, not only emphasizing acute classroom responsiveness and flexibility but also valuing emotional connection between teachers and stu。请检查自己刚才是否夸大了结论、遗漏了限制，或者把相关关系说成因果关系。\",\"请用一句可验证的话收束，并说出下次仍需查证的问题。本课程结束后，将按一、三、七、十四天安排复习。\"]}}",
+      "d3dfb2f5ad7c1d311ad30bc17bb63b65bbb3e2fcf57b54e7d7983ada83f29345",
+      57,
+      "2026-12-07T08:32:24.651Z"
     ]
   ]
 }
