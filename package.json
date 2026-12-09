@@ -1,6 +1,6 @@
 {
   "name": "ride-study-companion",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "private": true,
   "description": "为每日骑行通勤设计的语音优先学习助手",
   "scripts": {
