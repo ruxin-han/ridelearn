@@ -1,4 +1,5 @@
 export type TrackKey = 'english' | 'expression' | 'psychology' | 'ai'
+export type Difficulty = 'foundation' | 'intermediate' | 'challenge'
 
 export interface Lesson {
   id: string
@@ -25,6 +26,7 @@ export interface Lesson {
   sources?: Array<{ name: string; url: string; role?: string }>
   audio?: { morning?: string; evening?: string }
   audioPath?: { morning?: string; evening?: string }
+  difficulty?: Difficulty
 }
 
 // 原创训练语料：七次英语训练始终复用同一段，避免频繁更换材料。
@@ -99,6 +101,7 @@ export const lessons: Lesson[] = Array.from({ length: 28 }, (_, index) => {
   const occurrence = Math.floor(index / 4)
   const topic = track.topics[occurrence]
   const day = index + 1
+  const difficulty: Difficulty = occurrence <= 1 ? 'foundation' : occurrence <= 4 ? 'intermediate' : 'challenge'
   const openingStep = occurrence === 0
     ? `2 分钟：说说你对“${topic[0]}”已有的印象；不知道也可以直接说“不知道”`
     : `2 分钟：不看提示，回忆上次学习的“${track.topics[occurrence - 1][0]}”`
@@ -130,7 +133,8 @@ export const lessons: Lesson[] = Array.from({ length: 28 }, (_, index) => {
     morning: track.key === 'english' ? englishMorning[occurrence] : [openingStep, `18 分钟：音频精讲「${topic[1]}」`, '7 分钟：跟读 / 心中作答', '3 分钟：口述今日一句话结论'],
     evening: track.key === 'english' ? englishEvening[occurrence] : ['5 分钟：无提示自由回忆', `12 分钟：完成任务「${topic[2]}」`, '8 分钟：对照要点，自我纠错', '5 分钟：说出明天要复习的 1 个点'],
     recallQuestion: `不看提示，你能否解释“${topic[0]}”，并举一个自己的例子？`,
-    takeaway: topic[2]
+    takeaway: topic[2],
+    difficulty
   }
 })
 

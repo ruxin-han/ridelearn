@@ -22,7 +22,13 @@ function cachedCourses(): Lesson[] {
 }
 
 function normalizeDays(courses: Lesson[]) {
-  return courses.map((course, index) => ({ ...course, day: index + 29, week: Math.ceil((index + 29) / 7) }))
+  const total = Math.max(1, courses.length)
+  return courses.map((course, index) => ({
+    ...course,
+    day: index + 29,
+    week: Math.ceil((index + 29) / 7),
+    difficulty: course.difficulty || (index < total * 0.34 ? 'foundation' : index < total * 0.72 ? 'intermediate' : 'challenge')
+  }))
 }
 
 export async function syncRemoteCourses(): Promise<CourseSyncResult> {
@@ -35,8 +41,10 @@ export async function syncRemoteCourses(): Promise<CourseSyncResult> {
     const request = (url: string) => new Promise<UniApp.RequestSuccessCallbackResult>((resolve, reject) => {
       uni.request({ url, method: 'GET', timeout: 12000, success: resolve, fail: reject })
     })
-    let response = await request(`${baseUrl}/v1/sync?after=${currentVersion}`)
-    if (response.statusCode !== 200) response = await request(`${baseUrl}/v1/sync.json`)
+    // GitHub Pages serves the static snapshot directly. Try it first to avoid
+    // a predictable 404 on every HarmonyOS/WeChat startup.
+    let response = await request(`${baseUrl}/v1/sync.json`)
+    if (response.statusCode !== 200) response = await request(`${baseUrl}/v1/sync?after=${currentVersion}`)
     if (response.statusCode !== 200) throw new Error(`sync ${response.statusCode}`)
     const data = response.data as SyncResponse
     const deleted = new Set(data.deletedIds || [])

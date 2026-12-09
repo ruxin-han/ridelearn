@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/publish-knowledge.yml'
+      - 'src/week-*/static/audio/**'
   schedule:
     - cron: '20 0 * * 1'
   workflow_dispatch:
@@ -50,6 +51,12 @@ jobs:
         env:
           KNOWLEDGE_PUBLIC_BASE_URL: https://ruxin-han.github.io/ridelearn
         run: npm run knowledge:export
+      - name: Stage built-in commute audio
+        run: |
+          for week in 1 2 3 4; do
+            mkdir -p "public/week-${week}/static/audio"
+            cp src/week-${week}/static/audio/*.m4a "public/week-${week}/static/audio/"
+          done
       - uses: actions/upload-pages-artifact@v4
         with:
           path: public

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
-import { englishListeningScript, lessons, principles, trackColors, type Lesson } from '../../data/curriculum'
+import { englishListeningScript, lessons, principles, trackColors, type Difficulty, type Lesson } from '../../data/curriculum'
 import { playBackgroundLesson, stopBackgroundLesson } from '../../services/backgroundAudio'
 import { syncRemoteCourses } from '../../services/courseSync'
 import aiBriefing from '../../data/ai-briefing.json'
@@ -15,6 +15,7 @@ const completed = ref<Record<string, boolean>>({})
 const completionDates = ref<Record<string, string>>({})
 const knowledgeVersion = ref(0)
 const syncSource = ref<'remote' | 'cache' | 'builtin'>('builtin')
+const difficultyFilter = ref<'all' | Difficulty>('all')
 const showRide = ref(false)
 const rideSession = ref<Session>('morning')
 const rideIndex = ref(0)
@@ -31,6 +32,7 @@ let timer: ReturnType<typeof setInterval> | null = null
 let coachTimer: ReturnType<typeof setInterval> | null = null
 let rideAutoTimer: ReturnType<typeof setTimeout> | null = null
 let recognition: { start: () => void; stop: () => void } | null = null
+let usingGuidedFallback = false
 
 const today = computed(() => allLessons.value[currentDay.value - 1] || allLessons.value[0])
 const completedCount = computed(() => Object.values(completed.value).filter(Boolean).length)
@@ -45,7 +47,13 @@ const dueReviews = computed(() => allLessons.value.filter(item => {
   const gap = currentDay.value - item.day
   return completed.value[`${item.id}-evening`] && gap > 0 && [1, 3, 7, 14].includes(gap)
 }).slice(-4).reverse())
-const weekNumbers = computed(() => [...new Set(allLessons.value.map(item => item.week))])
+const difficultyLabels: Record<Difficulty, string> = { foundation: '基础', intermediate: '进阶', challenge: '挑战' }
+const recommendedDifficulty = computed<Difficulty>(() => completedCount.value < 12 ? 'foundation' : completedCount.value < 36 ? 'intermediate' : 'challenge')
+const visibleLessons = computed(() => difficultyFilter.value === 'all'
+  ? allLessons.value
+  : allLessons.value.filter(item => item.difficulty === difficultyFilter.value))
+const weekNumbers = computed(() => [...new Set(visibleLessons.value.map(item => item.week))])
+const remoteCourseCount = computed(() => allLessons.value.filter(item => item.remote).length)
 const timeLabel = computed(() => `${String(Math.floor(seconds.value / 60)).padStart(2, '0')}:${String(seconds.value % 60).padStart(2, '0')}`)
 const isFirstTrackLesson = computed(() => today.value.day <= 4)
 const coachPrompts = computed(() => [
@@ -88,28 +96,49 @@ async function startRide(session: Session) {
   rideSession.value = session
   rideIndex.value = 0
   seconds.value = 0
+  usingGuidedFallback = false
   showRide.value = true
   timer = setInterval(() => seconds.value++, 1000)
   // #ifndef H5
   try {
+    const remoteAudio = today.value.audio?.[session]
     await playBackgroundLesson(today.value.day, session, today.value.title, {
-      onEnded: finishRide,
+      onEnded: () => {
+        if (remoteAudio) finishRide()
+        else startGuidedFallback()
+      },
       onError: (message) => {
         uni.showToast({ title: message, icon: 'none' })
-        playCurrentStep(`${session === 'morning' ? '早间输入' : '晚间输出'}开始。`)
+        startGuidedFallback()
       },
       onTimeUpdate: (currentTime, duration) => {
-        if (!duration) return
+        if (!remoteAudio || !duration) return
         rideIndex.value = Math.min(sessionSteps.value.length - 1, Math.floor((currentTime / duration) * sessionSteps.value.length))
       }
-    }, today.value.audio?.[session])
+    }, remoteAudio)
   } catch {
-    uni.showToast({ title: '课程音频加载失败，请检查网络后重试', icon: 'none' })
-    finishRide()
+    uni.showToast({ title: '音频暂不可用，已进入计时学习模式', icon: 'none' })
+    startGuidedFallback()
   }
   return;
   // #endif
   playCurrentStep(`${session === 'morning' ? '早间输入' : '晚间输出'}开始。`)
+}
+
+function startGuidedFallback() {
+  if (usingGuidedFallback || !showRide.value) return
+  usingGuidedFallback = true
+  rideIndex.value = 0
+  scheduleAutoAdvance()
+}
+
+function startEveningSession() {
+  // #ifdef H5
+  startCoach()
+  // #endif
+  // #ifndef H5
+  startRide('evening')
+  // #endif
 }
 
 function startCoach() {
@@ -285,6 +314,16 @@ function finishRide() {
   uni.showToast({ title: '本次学习已记录', icon: 'success' })
 }
 
+function exitRide() {
+  if (timer) clearInterval(timer)
+  if (rideAutoTimer) clearTimeout(rideAutoTimer)
+  // #ifndef H5
+  stopBackgroundLesson()
+  // #endif
+  showRide.value = false
+  uni.showToast({ title: '已退出，本次未记录完成', icon: 'none' })
+}
+
 function toggleComplete(session: Session) {
   const key = `${today.value.id}-${session}`
   recordCompletion(key, !completed.value[key])
@@ -360,7 +399,7 @@ const tabs = [
             <text class="session-title">把知识说成自己的</text>
             <text class="session-desc">回忆 → 复述 → 校准 → 明日线索</text>
           </view>
-          <button class="round-play dark" @click="startCoach">◉</button>
+          <button class="round-play dark" @click="startEveningSession">◉</button>
         </view>
 
         <view class="recall-card">
@@ -375,15 +414,21 @@ const tabs = [
       </view>
 
       <view v-else-if="activeTab === 'plan'" class="page">
-        <view class="page-intro"><text class="micro">28 DAY CURRICULUM</text><text class="page-title">四周能力跃迁</text><text class="page-desc">四类主题交错学习。每一天都由输入、提取、输出和校准构成。</text></view>
+        <view class="page-intro"><text class="micro">COURSE LIBRARY</text><text class="page-title">我的课程库</text><text class="page-desc">内置 {{ lessons.length }} 门 · 自动更新 {{ remoteCourseCount }} 门 · 知识库 v{{ knowledgeVersion }}。当前建议从“{{ difficultyLabels[recommendedDifficulty] }}”难度学习。</text></view>
+        <view class="difficulty-filter">
+          <button :class="{ active: difficultyFilter === 'all' }" @click="difficultyFilter = 'all'">全部</button>
+          <button :class="{ active: difficultyFilter === 'foundation' }" @click="difficultyFilter = 'foundation'">基础</button>
+          <button :class="{ active: difficultyFilter === 'intermediate' }" @click="difficultyFilter = 'intermediate'">进阶</button>
+          <button :class="{ active: difficultyFilter === 'challenge' }" @click="difficultyFilter = 'challenge'">挑战</button>
+        </view>
         <view class="legend">
           <view v-for="(color, key) in trackColors" :key="key"><view class="legend-dot" :style="{ background: color }"></view><text>{{ { english: '英语', expression: '表达', psychology: '心理', ai: '大模型' }[key] }}</text></view>
         </view>
         <view v-for="week in weekNumbers" :key="week" class="week-block">
           <view class="week-title"><text>WEEK {{ week }}</text><text>{{ ['建立系统', '加深理解', '迁移应用', '综合输出'][week - 1] || '持续更新课程' }}</text></view>
-          <view class="lesson-row" v-for="lesson in allLessons.filter(x => x.week === week)" :key="lesson.id" @click="openLesson(lesson)">
+          <view class="lesson-row" v-for="lesson in visibleLessons.filter(x => x.week === week)" :key="lesson.id" @click="openLesson(lesson)">
             <view class="day-dot" :style="{ borderColor: trackColors[lesson.track] }"><text>{{ lesson.day }}</text></view>
-            <view class="lesson-copy"><text class="lesson-track">{{ lesson.trackName }}</text><text class="lesson-title">{{ lesson.title }}</text></view>
+            <view class="lesson-copy"><text class="lesson-track">{{ lesson.trackName }} · {{ difficultyLabels[lesson.difficulty || 'foundation'] }}<template v-if="lesson.remote"> · 自动更新</template></text><text class="lesson-title">{{ lesson.title }}</text></view>
             <text v-if="completed[`${lesson.id}-evening`]" class="done">✓</text><text v-else class="chevron">›</text>
           </view>
         </view>
@@ -423,7 +468,7 @@ const tabs = [
       <text class="ride-title">{{ sessionSteps[rideIndex] }}</text>
       <text class="ride-hint">无需触碰屏幕，阶段结束后会自动继续 · 耳机音量请勿遮蔽环境声</text>
       <button class="ride-next" @click="nextStep">{{ rideIndex === sessionSteps.length - 1 ? '停车后可提前结束' : '停车后可手动跳到下一步' }}</button>
-      <button class="ride-exit" @click="finishRide">提前结束</button>
+      <button class="ride-exit" @click="exitRide">提前结束（不计完成）</button>
     </view>
 
     <view v-if="showCoach" class="coach-overlay">

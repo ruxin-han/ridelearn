@@ -14,9 +14,12 @@ export function generateCourse(candidate, knowledge) {
   const shortTitle = candidate.title.length > 52 ? `${candidate.title.slice(0, 51)}…` : candidate.title
   const sourceNames = candidate.sources.map(source => source.name).join('、')
   const verificationNote = '本课只复述来源摘要明确表达的内容。文献身份已经交叉核验，但研究结论没有在本系统中独立复现实验。'
+  const difficulty = knowledge.concepts.length <= 4 ? 'foundation'
+    : knowledge.claims.length >= 3 && knowledge.summary.length >= 650 ? 'challenge'
+      : 'intermediate'
   const payload = {
     id: `remote-${candidate.fingerprint.slice(0, 16)}`, week: 0, day: 0,
-    track: candidate.track, trackName: trackNames[candidate.track], title: shortTitle,
+    track: candidate.track, trackName: trackNames[candidate.track], title: shortTitle, difficulty,
     morning: ['3 分钟：只根据标题预测材料想解决什么问题', '15 分钟：听取来源摘要与核心概念，区分来源声称与已证实事实', '8 分钟：用问题—方法或观点—证据结构复述，不确定处明确说不知道', '4 分钟：说出一个可能的应用和一个不能越过的边界'],
     evening: ['5 分钟：不看提示回忆标题、问题和三个关键词', `12 分钟：用自己的话解释“${shortTitle}”`, '8 分钟：对照来源摘要，修正夸大、遗漏和因果倒置', '5 分钟：形成一句可验证的结论，并记录下次需要查证的问题'],
     recallQuestion: `不看提示，你能否说明“${shortTitle}”讨论了什么、证据来自哪里、目前不能推出什么？`,
