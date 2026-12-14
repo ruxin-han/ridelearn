@@ -1,110 +1,110 @@
 {
-  "updatedAt": "2026-12-07T04:45:36.466Z",
+  "updatedAt": "2026-12-14T11:06:55.507Z",
   "sourceNote": "自动采集自 Hugging Face Daily Papers 与公开 Model Hub；热度只用于发现候选，课程讲解仍需核对论文、代码和模型卡。",
   "papers": [
     {
-      "id": "2612.03336",
-      "title": "ProgramGen: Scalable Environment Construction for Long-Horizon Coding Agents",
-      "summary": "ProgramGen turns real repositories into scalable training environments where coding agents learn forward and reverse engineering, improving their performance on several software engineering benchmarks.",
-      "publishedAt": "2026-12-02T00:00:00.000Z",
-      "upvotes": 5,
-      "url": "https://huggingface.co/papers/2612.03336",
-      "codeUrl": "https://github.com/LegoX/ProgramGen"
+      "id": "2612.12697",
+      "title": "Loxi-Edit: Real-Time Reference-Guided Character Replacement for Live Video Streams",
+      "summary": "We present Loxi-Edit, a 1.3B four-step autoregressive diffusion model that replaces a performer in live video with the character in a single reference image while preserving the motion and scene. A key challenge is to faithfully follow the…",
+      "publishedAt": "2026-12-09T00:00:00.000Z",
+      "upvotes": 1,
+      "url": "https://huggingface.co/papers/2612.12697",
+      "codeUrl": "https://github.com/Soul-AILab/Loxi-Edit"
     },
     {
-      "id": "2611.35062",
-      "title": "Toward Social World Models: Emergent Stories and Playable Cinematic Worlds",
-      "summary": "We envision social world models that sustain persistent, evolving virtual societies, where autonomous characters accumulate experiences, develop relationships, and create stories that people can watch, enter, and influence. Realizing this …",
-      "publishedAt": "2026-11-25T00:00:00.000Z",
-      "upvotes": 10,
-      "url": "https://huggingface.co/papers/2611.35062",
+      "id": "2612.18922",
+      "title": "TRACER: Dual Evidence Modeling for Generalizable Image Forgery Detection",
+      "summary": "TRACER detects diverse image forgeries by jointly modeling fine-grained and logical deviations from real-image distributions, achieving strong generalization to unseen synthetic images and videos.",
+      "publishedAt": "2026-12-11T00:00:00.000Z",
+      "upvotes": 0,
+      "url": "https://huggingface.co/papers/2612.18922",
+      "codeUrl": "https://github.com/LangShiyun/TRACER"
+    },
+    {
+      "id": "2612.03355",
+      "title": "LatentCommBench: Benchmarking and Diagnosing Latent Communication in Multi-Agent LLM Systems",
+      "summary": "While latent communication allows agents built on large language models to exchange hidden states or key-value caches instead of decoded text, its advantage over single-model inference and text communication remains unclear. Although exist…",
+      "publishedAt": "2026-12-02T00:00:00.000Z",
+      "upvotes": 4,
+      "url": "https://huggingface.co/papers/2612.03355",
+      "codeUrl": "https://github.com/timechess/LatentCommBench"
+    },
+    {
+      "id": "2612.17323",
+      "title": "Thinking with Spatial Evidence: 3D-Grounded Evidence Learning for Video Spatial Understanding",
+      "summary": "A framework supervises vision-language models to ground task-driven 3D evidence and reason over it for video spatial question answering, improving accuracy over answer-only training.",
+      "publishedAt": "2026-12-10T00:00:00.000Z",
+      "upvotes": 2,
+      "url": "https://huggingface.co/papers/2612.17323",
       "codeUrl": null
     },
     {
-      "id": "2612.07628",
-      "title": "PokéWorld: Training Video World Models for an Hours-Long Role-Playing Game",
-      "summary": "Video world models show plausible generation following interactive inputs, yet their outcomes can disagree with distant history. To our knowledge, we are the first to study this gap over hours of play: in Pokémon Emerald, choices made minu…",
-      "publishedAt": "2026-12-04T00:00:00.000Z",
-      "upvotes": 17,
-      "url": "https://huggingface.co/papers/2612.07628",
-      "codeUrl": "https://github.com/SNU-VGILab/pokeworld"
-    },
-    {
-      "id": "2612.05284",
-      "title": "Robots Should Not Start Over",
-      "summary": "A new task episode is not always a new problem. Past attempts may already hold the key to the robot's next success. Successes offer strategies to build on; failures, lessons to carry forward. Carrying these experiences into similar tasks l…",
-      "publishedAt": "2026-12-03T00:00:00.000Z",
-      "upvotes": 6,
-      "url": "https://huggingface.co/papers/2612.05284",
-      "codeUrl": "https://github.com/robbyant-research/Agentic-SnowBall"
-    },
-    {
-      "id": "2612.06455",
-      "title": "NatureSwarm: Nature-Inspired Coordination for Large-Scale LLM Multi-Agent Systems",
-      "summary": "As LLM multi-agent teams scale, central coordinators become slower and less effective, whereas adaptive leaderless mechanisms such as NatureSwarm preserve coordination and lower cost, especially under communication constraints.",
-      "publishedAt": "2026-12-03T00:00:00.000Z",
-      "upvotes": 4,
-      "url": "https://huggingface.co/papers/2612.06455",
-      "codeUrl": "https://github.com/NatureSwarm/NatureSwarm"
-    },
-    {
-      "id": "2612.07890",
-      "title": "CodeV: Taming Video Generation via Agentic Coding",
-      "summary": "Recent advances in video generation are shifting the paradigm from coarse-grained synthesis toward fine-grained directorial control. However, existing models still struggle to satisfy complex, compositional constraints, particularly in ach…",
-      "publishedAt": "2026-12-04T00:00:00.000Z",
+      "id": "2612.18769",
+      "title": "RSI-Compass: An Extensible Framework for Evaluating Autonomous Research, Self-Improvement, and Recursive Self-Improvement",
+      "summary": "RSI-Compass is an open evaluation framework and benchmark suite that measures autonomous research, self-improvement, and recursive self-improvement under leakage-free controls, revealing that outer-loop self-improvement can boost long-hori…",
+      "publishedAt": "2026-12-11T00:00:00.000Z",
       "upvotes": 15,
-      "url": "https://huggingface.co/papers/2612.07890",
-      "codeUrl": "https://github.com/robingg1/CodeV"
+      "url": "https://huggingface.co/papers/2612.18769",
+      "codeUrl": "https://github.com/hypervolve-ai/rsi-compass"
+    },
+    {
+      "id": "2612.17741",
+      "title": "SwingState: Benchmarking How AI Forecasters Search, Revise and Commit to Decisions",
+      "summary": "SwingState evaluates AI forecasting agents on 2026 U.S. midterm elections, showing that prediction market prices outperform all language models and that agent forecasts can be improved by additional search and model pairing.",
+      "publishedAt": "2026-12-10T00:00:00.000Z",
+      "upvotes": 1,
+      "url": "https://huggingface.co/papers/2612.17741",
+      "codeUrl": "https://github.com/nextBillyonair/SwingState"
     }
   ],
   "models": [
     {
+      "id": "Nanbeige/Nanbeige4.3-3B",
+      "updatedAt": "2026-12-11T05:36:43.000Z",
+      "likes": 1495,
+      "downloads": 10420,
+      "license": "apache-2.0",
+      "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B"
+    },
+    {
       "id": "Amazon-FMR/Ergo",
       "updatedAt": "2026-12-04T03:30:35.000Z",
-      "likes": 2536,
-      "downloads": 22534,
+      "likes": 3152,
+      "downloads": 51784,
       "license": "other",
       "url": "https://huggingface.co/Amazon-FMR/Ergo"
     },
     {
-      "id": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
-      "updatedAt": "2026-12-06T22:47:06.000Z",
-      "likes": 612,
-      "downloads": 0,
-      "license": "apache-2.0",
-      "url": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF"
-    },
-    {
-      "id": "google/cellgemma-e4b",
-      "updatedAt": "2026-12-01T13:21:17.000Z",
-      "likes": 658,
-      "downloads": 14517,
-      "license": "apache-2.0",
-      "url": "https://huggingface.co/google/cellgemma-e4b"
+      "id": "BILGEM-AI/Bilge-9B-base",
+      "updatedAt": "2026-12-11T07:30:51.000Z",
+      "likes": 426,
+      "downloads": 4594,
+      "license": "other",
+      "url": "https://huggingface.co/BILGEM-AI/Bilge-9B-base"
     },
     {
       "id": "strata-engine/Qwen4-35B-A3B-Strata",
-      "updatedAt": "2026-12-04T13:14:28.000Z",
-      "likes": 332,
-      "downloads": 593545,
+      "updatedAt": "2026-12-10T09:05:17.000Z",
+      "likes": 995,
+      "downloads": 1772063,
       "license": "apache-2.0",
       "url": "https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata"
     },
     {
-      "id": "openbmb/MiniCPM5-15B-A2.5B",
-      "updatedAt": "2026-12-03T14:02:41.000Z",
-      "likes": 909,
-      "downloads": 11332,
+      "id": "orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
+      "updatedAt": "2026-12-09T05:04:08.000Z",
+      "likes": 1660,
+      "downloads": 428154,
       "license": "apache-2.0",
-      "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B"
+      "url": "https://huggingface.co/orcarouter/Qwen4-35B-A3B-abliterated-GGUF"
     },
     {
-      "id": "black-forest-labs/flung-8b",
-      "updatedAt": "2026-12-04T10:24:28.000Z",
-      "likes": 292,
-      "downloads": 1456,
-      "license": "cc-by-nc-4.0",
-      "url": "https://huggingface.co/black-forest-labs/flung-8b"
+      "id": "shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB",
+      "updatedAt": "2026-12-05T15:13:57.000Z",
+      "likes": 298,
+      "downloads": 87206,
+      "license": "待核实",
+      "url": "https://huggingface.co/shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB"
     }
   ],
   "recommendations": [
