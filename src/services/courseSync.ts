@@ -31,6 +31,10 @@ function normalizeDays(courses: Lesson[]) {
   }))
 }
 
+export function cachedRemoteCourses() {
+  return normalizeDays(cachedCourses())
+}
+
 export async function syncRemoteCourses(): Promise<CourseSyncResult> {
   const baseUrl = String(import.meta.env.VITE_KNOWLEDGE_API_BASE || '').replace(/\/$/, '')
   const cached = cachedCourses()

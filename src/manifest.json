@@ -24,7 +24,9 @@
     "appid": "wx8cb2bf5947ae4ec6",
     "requiredBackgroundModes": ["audio"],
     "setting": {
-      "urlCheck": false
+      "urlCheck": true,
+      "ignoreUploadUnusedFiles": false,
+      "ignoreDevUnusedFiles": false
     },
     "usingComponents": true
   },

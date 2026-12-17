@@ -1,8 +1,12 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { onHide, onShow } from '@dcloudio/uni-app'
 import { englishListeningScript, lessons, principles, trackColors, type Difficulty, type Lesson } from '../../data/curriculum'
-import { playBackgroundLesson, stopBackgroundLesson } from '../../services/backgroundAudio'
-import { syncRemoteCourses } from '../../services/courseSync'
+import {
+  playBackgroundLesson, resumeBackgroundLesson, seekBackgroundLesson,
+  setPlaybackHidden, stopBackgroundLesson, type PlaybackState
+} from '../../services/backgroundAudio'
+import { cachedRemoteCourses, syncRemoteCourses } from '../../services/courseSync'
 import aiBriefing from '../../data/ai-briefing.json'
 
 type Tab = 'today' | 'plan' | 'review' | 'profile'
@@ -32,12 +36,26 @@ let timer: ReturnType<typeof setInterval> | null = null
 let coachTimer: ReturnType<typeof setInterval> | null = null
 let rideAutoTimer: ReturnType<typeof setTimeout> | null = null
 let recognition: { start: () => void; stop: () => void } | null = null
-let usingGuidedFallback = false
+const rideLesson = ref<Lesson | null>(null)
+const playback = ref<PlaybackState>('loading')
+const playbackError = ref('')
+const foregroundOnly = ref(false)
+const playbackLabels: Record<PlaybackState, string> = {
+  loading: '正在加载音频', playing: '播放中', practice: '练习中', paused: '已暂停', error: '未能播放'
+}
 
 const today = computed(() => allLessons.value[currentDay.value - 1] || allLessons.value[0])
 const completedCount = computed(() => Object.values(completed.value).filter(Boolean).length)
 const progress = computed(() => Math.round((completedCount.value / Math.max(2, allLessons.value.length * 2)) * 100))
-const sessionSteps = computed(() => rideSession.value === 'morning' ? today.value.morning : today.value.evening)
+const sessionSteps = computed(() => (rideLesson.value || today.value)[rideSession.value])
+const stageOffsets = computed(() => {
+  let elapsed = 0
+  return sessionSteps.value.map(step => {
+    const start = elapsed
+    elapsed += Number(step.match(/(\d+)\s*分钟/)?.[1] || 2) * 60
+    return start
+  })
+})
 const dueReviews = computed(() => allLessons.value.filter(item => {
   const completedAt = completionDates.value[`${item.id}-evening`] || completionDates.value[`${item.id}-morning`]
   if (completedAt) {
@@ -71,13 +89,35 @@ onMounted(async () => {
   if (saved) completed.value = saved
   const savedDates = uni.getStorageSync('ridelearn-completion-dates')
   if (savedDates) completionDates.value = savedDates
+  const cached = cachedRemoteCourses()
+  if (cached.length) {
+    allLessons.value = [...lessons, ...cached]
+    syncSource.value = 'cache'
+    knowledgeVersion.value = Number(uni.getStorageSync('ridelearn-knowledge-version') || 0)
+  }
   const day = Number(uni.getStorageSync('ridelearn-day'))
-  if (day >= 1) currentDay.value = day
+  if (Number.isInteger(day) && day >= 1) currentDay.value = day
   const sync = await syncRemoteCourses()
+  // A rolling catalog can renumber lessons. Keep the selected lesson, even
+  // if it changed while the request was pending.
+  const selected = allLessons.value[currentDay.value - 1]
   knowledgeVersion.value = sync.version
   syncSource.value = sync.source
   allLessons.value = [...lessons, ...sync.courses]
-  if (currentDay.value > allLessons.value.length) currentDay.value = allLessons.value.length
+  if (selected?.remote) {
+    const next = sync.courses.find(item => item.id === selected.id)
+    if (next && next.day !== currentDay.value) {
+      currentDay.value = next.day
+      uni.setStorageSync('ridelearn-day', next.day)
+    } else if (!next) {
+      currentDay.value = 1
+      uni.setStorageSync('ridelearn-day', 1)
+      uni.showToast({ title: '上次所选课程已更新，请重新选课', icon: 'none' })
+    }
+  } else if (currentDay.value > allLessons.value.length) {
+    currentDay.value = 1
+    uni.showToast({ title: '未找到所选课程，已显示内置课程', icon: 'none' })
+  }
 })
 
 function persist() {
@@ -92,44 +132,43 @@ function recordCompletion(key: string, value: boolean) {
   else delete completionDates.value[key]
 }
 
-async function startRide(session: Session) {
+onHide(() => setPlaybackHidden(true))
+onShow(() => setPlaybackHidden(false))
+onUnmounted(() => {
+  stopBackgroundLesson()
+  if (timer) clearInterval(timer)
+  if (rideAutoTimer) clearTimeout(rideAutoTimer)
+  if (coachTimer) clearInterval(coachTimer)
+})
+
+function startRide(session: Session) {
+  if (currentDay.value > allLessons.value.length) {
+    uni.showToast({ title: '正在同步所选课程，请稍候', icon: 'none' })
+    return
+  }
+  const lesson = rideLesson.value = today.value
   rideSession.value = session
   rideIndex.value = 0
   seconds.value = 0
-  usingGuidedFallback = false
   showRide.value = true
-  timer = setInterval(() => seconds.value++, 1000)
   // #ifndef H5
-  try {
-    const remoteAudio = today.value.audio?.[session]
-    await playBackgroundLesson(today.value.day, session, today.value.title, {
-      onEnded: () => {
-        if (remoteAudio) finishRide()
-        else startGuidedFallback()
-      },
-      onError: (message) => {
-        uni.showToast({ title: message, icon: 'none' })
-        startGuidedFallback()
-      },
-      onTimeUpdate: (currentTime, duration) => {
-        if (!remoteAudio || !duration) return
-        rideIndex.value = Math.min(sessionSteps.value.length - 1, Math.floor((currentTime / duration) * sessionSteps.value.length))
-      }
-    }, remoteAudio)
-  } catch {
-    uni.showToast({ title: '音频暂不可用，已进入计时学习模式', icon: 'none' })
-    startGuidedFallback()
-  }
-  return;
+  playBackgroundLesson(lesson.day, session, lesson.title, {
+    onState(state, mode, message) {
+      playback.value = state
+      foregroundOnly.value = mode !== 'background'
+      playbackError.value = message || ''
+    },
+    onTimeUpdate(position) {
+      seconds.value = Math.floor(position)
+      rideIndex.value = Math.max(0, stageOffsets.value.filter(start => start <= position).length - 1)
+    },
+    onEnded: finishRide
+  }, lesson.audio?.[session], !!lesson.remote)
   // #endif
+  // #ifdef H5
+  timer = setInterval(() => seconds.value++, 1000)
   playCurrentStep(`${session === 'morning' ? '早间输入' : '晚间输出'}开始。`)
-}
-
-function startGuidedFallback() {
-  if (usingGuidedFallback || !showRide.value) return
-  usingGuidedFallback = true
-  rideIndex.value = 0
-  scheduleAutoAdvance()
+  // #endif
 }
 
 function startEveningSession() {
@@ -297,20 +336,28 @@ function advanceRideStep() {
 }
 
 function nextStep() {
+  // #ifndef H5
+  const target = stageOffsets.value[rideIndex.value + 1]
+  if (target !== undefined) seekBackgroundLesson(target)
+  // #endif
+  // #ifdef H5
   if (rideAutoTimer) clearTimeout(rideAutoTimer)
   advanceRideStep()
+  // #endif
 }
 
 function finishRide() {
+  if (!showRide.value || !rideLesson.value) return
   if (timer) clearInterval(timer)
   if (rideAutoTimer) clearTimeout(rideAutoTimer)
   // #ifndef H5
   stopBackgroundLesson()
   // #endif
-  const key = `${today.value.id}-${rideSession.value}`
+  const key = `${rideLesson.value.id}-${rideSession.value}`
   recordCompletion(key, true)
   persist()
   showRide.value = false
+  rideLesson.value = null
   uni.showToast({ title: '本次学习已记录', icon: 'success' })
 }
 
@@ -321,10 +368,12 @@ function exitRide() {
   stopBackgroundLesson()
   // #endif
   showRide.value = false
+  rideLesson.value = null
   uni.showToast({ title: '已退出，本次未记录完成', icon: 'none' })
 }
 
 function toggleComplete(session: Session) {
+  if (currentDay.value > allLessons.value.length) return
   const key = `${today.value.id}-${session}`
   recordCompletion(key, !completed.value[key])
   persist()
@@ -368,7 +417,10 @@ const tabs = [
     </view>
 
     <scroll-view scroll-y class="content">
-      <view v-if="activeTab === 'today'" class="page">
+      <view v-if="activeTab === 'today' && currentDay > allLessons.length" class="page">
+        <text class="page-desc">正在同步所选课程…</text>
+      </view>
+      <view v-else-if="activeTab === 'today'" class="page">
         <view class="hero-card">
           <view class="hero-copy">
             <text class="micro">第 {{ today.week }} 周 · DAY {{ today.day }}</text>
@@ -462,12 +514,23 @@ const tabs = [
     </view>
 
     <view v-if="showRide" class="ride-overlay">
-      <view class="ride-top"><text>{{ rideSession === 'morning' ? '去程 · 输入' : '返程 · 输出' }}</text><text>{{ timeLabel }}</text></view>
+      <view class="ride-top"><text>{{ rideSession === 'morning' ? '去程 · 输入' : '返程 · 输出' }}</text><text class="ride-elapsed">{{ timeLabel }}</text></view>
       <view class="pulse-wrap"><view class="pulse p1"></view><view class="pulse p2"></view><view class="voice-core">◖</view></view>
+      <!-- #ifdef H5 -->
       <text class="ride-kicker">自动进行中 · {{ rideIndex + 1 }} / {{ sessionSteps.length }}</text>
       <text class="ride-title">{{ sessionSteps[rideIndex] }}</text>
       <text class="ride-hint">无需触碰屏幕，阶段结束后会自动继续 · 耳机音量请勿遮蔽环境声</text>
       <button class="ride-next" @click="nextStep">{{ rideIndex === sessionSteps.length - 1 ? '停车后可提前结束' : '停车后可手动跳到下一步' }}</button>
+      <!-- #endif -->
+      <!-- #ifndef H5 -->
+      <text class="ride-kicker">{{ playbackLabels[playback] }} · {{ rideIndex + 1 }} / {{ sessionSteps.length }}</text>
+      <text class="ride-title">{{ sessionSteps[rideIndex] }}</text>
+      <text v-if="playbackError" class="ride-error">{{ playbackError }}</text>
+      <text v-else class="ride-hint">{{ foregroundOnly ? '已切换到前台播放，请保持小程序打开。' : '语音提示之间留有练习时间，会自动继续。' }}请停车后再操作。</text>
+      <button v-if="playback === 'error'" class="ride-next" @click="startRide(rideSession)">重新播放</button>
+      <button v-else-if="playback === 'paused'" class="ride-next" @click="resumeBackgroundLesson()">继续播放</button>
+      <button v-else-if="playback !== 'loading' && rideIndex < sessionSteps.length - 1" class="ride-next" @click="nextStep">停车后可跳到下一步</button>
+      <!-- #endif -->
       <button class="ride-exit" @click="exitRide">提前结束（不计完成）</button>
     </view>
 
