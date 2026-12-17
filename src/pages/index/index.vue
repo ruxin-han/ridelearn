@@ -6,7 +6,7 @@ import {
   playBackgroundLesson, resumeBackgroundLesson, seekBackgroundLesson,
   setPlaybackHidden, stopBackgroundLesson, type PlaybackState
 } from '../../services/backgroundAudio'
-import { cachedRemoteCourses, syncRemoteCourses } from '../../services/courseSync'
+import { localCatalog, syncRemoteCourses, type CourseSyncResult } from '../../services/courseSync'
 import aiBriefing from '../../data/ai-briefing.json'
 
 type Tab = 'today' | 'plan' | 'review' | 'profile'
@@ -18,7 +18,14 @@ const allLessons = ref<Lesson[]>([...lessons])
 const completed = ref<Record<string, boolean>>({})
 const completionDates = ref<Record<string, string>>({})
 const knowledgeVersion = ref(0)
-const syncSource = ref<'remote' | 'cache' | 'builtin'>('builtin')
+const syncSource = ref<CourseSyncResult['source']>('builtin')
+const syncLabels = {
+  remote: '已获取最新课程', 'cloud-cache': '正在使用微信云端缓存', cache: '正在使用本地缓存',
+  snapshot: '正在使用随版本提供的课程', builtin: '正在使用内置课程'
+}
+const courseSourceLabel = computed(() => ({
+  remote: '自动更新', 'cloud-cache': '云端缓存', cache: '本地缓存', snapshot: '随版本提供', builtin: '云端课程'
+})[syncSource.value])
 const difficultyFilter = ref<'all' | Difficulty>('all')
 const showRide = ref(false)
 const rideSession = ref<Session>('morning')
@@ -89,12 +96,10 @@ onMounted(async () => {
   if (saved) completed.value = saved
   const savedDates = uni.getStorageSync('ridelearn-completion-dates')
   if (savedDates) completionDates.value = savedDates
-  const cached = cachedRemoteCourses()
-  if (cached.length) {
-    allLessons.value = [...lessons, ...cached]
-    syncSource.value = 'cache'
-    knowledgeVersion.value = Number(uni.getStorageSync('ridelearn-knowledge-version') || 0)
-  }
+  const local = localCatalog()
+  allLessons.value = [...lessons, ...local.courses]
+  syncSource.value = local.source
+  knowledgeVersion.value = local.version
   const day = Number(uni.getStorageSync('ridelearn-day'))
   if (Number.isInteger(day) && day >= 1) currentDay.value = day
   const sync = await syncRemoteCourses()
@@ -466,7 +471,7 @@ const tabs = [
       </view>
 
       <view v-else-if="activeTab === 'plan'" class="page">
-        <view class="page-intro"><text class="micro">COURSE LIBRARY</text><text class="page-title">我的课程库</text><text class="page-desc">内置 {{ lessons.length }} 门 · 自动更新 {{ remoteCourseCount }} 门 · 知识库 v{{ knowledgeVersion }}。当前建议从“{{ difficultyLabels[recommendedDifficulty] }}”难度学习。</text></view>
+        <view class="page-intro"><text class="micro">COURSE LIBRARY</text><text class="page-title">我的课程库</text><text class="page-desc">内置 {{ lessons.length }} 门 · {{ courseSourceLabel }} {{ remoteCourseCount }} 门 · 知识库 v{{ knowledgeVersion }}。当前建议从“{{ difficultyLabels[recommendedDifficulty] }}”难度学习。</text></view>
         <view class="difficulty-filter">
           <button :class="{ active: difficultyFilter === 'all' }" @click="difficultyFilter = 'all'">全部</button>
           <button :class="{ active: difficultyFilter === 'foundation' }" @click="difficultyFilter = 'foundation'">基础</button>
@@ -480,7 +485,7 @@ const tabs = [
           <view class="week-title"><text>WEEK {{ week }}</text><text>{{ ['建立系统', '加深理解', '迁移应用', '综合输出'][week - 1] || '持续更新课程' }}</text></view>
           <view class="lesson-row" v-for="lesson in visibleLessons.filter(x => x.week === week)" :key="lesson.id" @click="openLesson(lesson)">
             <view class="day-dot" :style="{ borderColor: trackColors[lesson.track] }"><text>{{ lesson.day }}</text></view>
-            <view class="lesson-copy"><text class="lesson-track">{{ lesson.trackName }} · {{ difficultyLabels[lesson.difficulty || 'foundation'] }}<template v-if="lesson.remote"> · 自动更新</template></text><text class="lesson-title">{{ lesson.title }}</text></view>
+            <view class="lesson-copy"><text class="lesson-track">{{ lesson.trackName }} · {{ difficultyLabels[lesson.difficulty || 'foundation'] }}<template v-if="lesson.remote"> · {{ courseSourceLabel }}</template></text><text class="lesson-title">{{ lesson.title }}</text></view>
             <text v-if="completed[`${lesson.id}-evening`]" class="done">✓</text><text v-else class="chevron">›</text>
           </view>
         </view>
@@ -499,7 +504,7 @@ const tabs = [
       </view>
 
       <view v-else class="page">
-        <view class="profile-card"><text class="micro">YOUR LEARNING SYSTEM</text><text class="page-title">不是更用力，而是更会学。</text><view class="stats"><view><text class="stat-value">{{ completedCount }}</text><text class="stat-label">完成航段</text></view><view><text class="stat-value">{{ completedCount * 30 }}</text><text class="stat-label">学习分钟</text></view><view><text class="stat-value">{{ progress }}%</text><text class="stat-label">课程进度</text></view></view><text class="page-desc">知识库 v{{ knowledgeVersion }} · {{ syncSource === 'remote' ? '已获取最新课程' : syncSource === 'cache' ? '正在使用本地缓存' : '正在使用内置课程' }}</text></view>
+        <view class="profile-card"><text class="micro">YOUR LEARNING SYSTEM</text><text class="page-title">不是更用力，而是更会学。</text><view class="stats"><view><text class="stat-value">{{ completedCount }}</text><text class="stat-label">完成航段</text></view><view><text class="stat-value">{{ completedCount * 30 }}</text><text class="stat-label">学习分钟</text></view><view><text class="stat-value">{{ progress }}%</text><text class="stat-label">课程进度</text></view></view><text class="page-desc">知识库 v{{ knowledgeVersion }} · {{ syncLabels[syncSource] }}</text></view>
         <view class="section-head"><text>高手共同使用的方法</text></view>
         <view class="principle-grid">
           <view v-for="(item, index) in principles" :key="item.name" class="principle-card"><text class="principle-num">0{{ index + 1 }}</text><text class="principle-name">{{ item.name }}</text><text class="principle-desc">{{ item.desc }}</text></view>

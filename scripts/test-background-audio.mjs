@@ -81,7 +81,9 @@ function harness(t, testBase = 'https://audio.example.test/') {
   const manager = new Audio()
   const clips = [], packages = [], downloads = [], states = [], times = []
   const api = {}
+  const cloud = { cloudEnabled: () => false }
   const require = name => {
+    if (name === './wechatCloud') return cloud
     assert.equal(name, '../data/builtinAudioPlan')
     return plan
   }
@@ -97,7 +99,7 @@ function harness(t, testBase = 'https://audio.example.test/') {
   player.runInNewContext({ exports: api, uni, wx: uni, testBase, require, ...timers })
   t.after(() => api.stopBackgroundLesson())
   const run = {
-    api, uni, require, manager, packages, downloads, clips, states, times, tick, completed: 0,
+    api, uni, cloud, require, manager, packages, downloads, clips, states, times, tick, completed: 0,
     get status() { return states.at(-1)?.[0] },
     start(day = 1, session = 'morning', url) {
       api.playBackgroundLesson(day, session, '练习', {
@@ -424,6 +426,54 @@ test('switching and exiting cancel pending work; late callbacks cannot restart p
   h.tick(1800000)
   assert.equal(h.clips.length, 0)
   assert.equal(h.states.length, count)
+  assert.equal(h.completed, 0)
+})
+
+test('WeChat fallback obtains this lesson from CloudBase, resumes and removes the file', async t => {
+  const h = harness(t)
+  let removed = 0
+  h.cloud.cloudEnabled = () => true
+  h.cloud.fetchCloudAudio = async (url, session) => {
+    assert.equal(url, remote)
+    assert.equal(session, 'evening')
+    return { path: downloaded, remove() { removed++ } }
+  }
+  h.start(29, 'evening', remote)
+  h.manager.advance(87)
+  h.manager.Error()
+  await flush()
+  assert.equal(h.downloads.length, 0)
+  assert.equal(h.clips[0].src, downloaded)
+  assert.equal(h.clips[0].startTime, 87)
+  h.clips[0].advance(88)
+  h.api.stopBackgroundLesson()
+  assert.equal(removed, 1)
+  assert.equal(h.completed, 0)
+})
+
+test('late cloud audio cannot start after exit and is discarded', async t => {
+  const h = harness(t)
+  let removed = 0
+  h.cloud.cloudEnabled = () => true
+  h.cloud.fetchCloudAudio = async () => ({ path: downloaded, remove() { removed++ } })
+  h.start(29, 'morning', remote)
+  h.manager.Error()
+  h.api.stopBackgroundLesson()
+  await flush()
+  assert.equal(h.clips.length, 0)
+  assert.equal(removed, 1)
+  assert.equal(h.completed, 0)
+})
+
+test('a cloud error leaves the lesson incomplete without a blocked HTTP retry', async t => {
+  const h = harness(t)
+  h.cloud.cloudEnabled = () => true
+  h.cloud.fetchCloudAudio = async () => { throw Error('offline') }
+  h.start(29, 'morning', remote)
+  h.manager.Error()
+  await flush()
+  assert.equal(h.downloads.length, 0)
+  assert.equal(h.status, 'error')
   assert.equal(h.completed, 0)
 })
 

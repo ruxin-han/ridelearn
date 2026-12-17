@@ -34,14 +34,25 @@ pnpm build:app
 
 网络播放失败或卡住时，内置课程会尝试加载对应周的分包，云端课程会尝试下载本课再播放。两种备用方式都需要保持前台。播放器只在收到音频进度后显示播放中，失败或提前退出不会自动记录完成。H5 使用浏览器语音接口，无法用来验证微信锁屏播放。
 
-微信预览保留合法域名检查。核对微信公众平台的 request 和 downloadFile 域名是否包含 `https://ruxin-han.github.io`，并核对小程序后台音频能力。首次获取分包需要联网。
+微信预览保留合法域名检查。1.4.1 起，微信端通过云函数同步课程、获取更新课的备用音频，避免直接调用 `wx.request` 和 `wx.downloadFile` 访问未配置的域名。后台音频仍由微信原生播放器直接播放。首次加载分包和获取更新课音频需要联网。
+
+### 发布微信课程服务
+
+在小程序关联的云开发环境中部署 `ridelearnCourses`。生产构建的 `VITE_WECHAT_CLOUD_ENV` 应与部署的环境 ID 一致。使用已登录的微信开发者工具 CLI，在项目根目录执行以下命令。将 `WX_ENV` 和 `WX_APPID` 设为目标环境 ID 和小程序 AppID。
+
+```bash
+node scripts/stage-wechat-cloud.mjs
+cli cloud functions deploy --env "$WX_ENV" --paths "$PWD/dist/cloudfunctions/ridelearnCourses" --appid "$WX_APPID"
+```
+
+部署目录包含本次发布的课程目录和早晚音频。重新生成同一批音频后，可在第一条命令后加 `--refresh` 强制重新下载。云函数在收到同步请求时检查缓存，正常每 5 分钟重新获取一次课程清单，超时则返回上次可用版本，1 分钟后再试。更新随包备份时需重新打包部署。小程序启动时先展示本地缓存和随包目录中较新的版本，成功同步后再刷新。课程库和「我的」会标明来源。
 
 ### 播放回归检查
 
 使用 Node.js 24 执行以下检查。第一条模拟播放器事件，最后一条核对微信构建包中的实际音频与课程时间表。
 
 ```bash
-node --test scripts/test-background-audio.mjs server/tests/*.test.mjs
+node --test scripts/test-*.mjs server/tests/*.test.mjs
 pnpm build:weapp
 node scripts/build-builtin-audio.mjs dist/build/mp-weixin
 ```
@@ -90,4 +101,4 @@ npm run knowledge:serve
 
 详细配置、接口和生产部署边界见 `server/README.md`。远端课程采用 1、3、7、14 天复习间隔；完成时间保存在设备本地，不上传个人学习记录。
 
-远端活动课程会生成早晚各30分钟的 M4A 后台音频，包含来源摘要、阶段提示与主动回忆时间。GitHub Actions 每周更新知识快照、复用既有音频缓存并发布静态同步接口；客户端生产构建默认从 `https://ruxin-han.github.io/ridelearn` 获取新课程，失败时自动回退。
+远端活动课程会生成早晚各约 30 分钟的 M4A 后台音频，包含来源摘要、阶段提示和主动回忆时间。GitHub Actions 每周更新知识快照、复用既有音频缓存并发布静态同步接口。微信云函数、H5 和 App 默认从 `https://ruxin-han.github.io/ridelearn` 获取新课程，失败时自动回退。

@@ -1,4 +1,5 @@
 import { builtinAudioPlan, BUILTIN_DURATION } from '../data/builtinAudioPlan'
+import { cloudEnabled, fetchCloudAudio } from './wechatCloud'
 
 type Session = 'morning' | 'evening'
 type Manager = ReturnType<typeof uni.getBackgroundAudioManager>
@@ -68,6 +69,7 @@ class LessonPlayer {
   private source = ''
   private inner?: Inner
   private download?: { abort(): void }
+  private cloudFile?: { remove(): void }
   private watchdog?: ReturnType<typeof setTimeout>
   private gap?: ReturnType<typeof setInterval>
   private position = 0
@@ -211,6 +213,17 @@ class LessonPlayer {
     this.guard(20000)
     this.stopStream()
     if (this.remote) {
+      if (cloudEnabled()) {
+        fetchCloudAudio(this.source, this.session).then(file => {
+          if (active !== this || this.state === 'error') {
+            file.remove()
+            return
+          }
+          this.cloudFile = file
+          this.playInner(file.path, resumeAt)
+        }).catch(() => this.fallback('云端音频加载失败'))
+        return
+      }
       try {
         this.download = uni.downloadFile({
           url: this.source, timeout: 18000,
@@ -311,6 +324,8 @@ class LessonPlayer {
     clearTimeout(this.watchdog)
     this.releaseInner()
     this.download?.abort()
+    this.cloudFile?.remove()
+    this.cloudFile = undefined
     if (this.mode === 'background') this.stopStream()
   }
 }

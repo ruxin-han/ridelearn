@@ -104,16 +104,21 @@ async function play(session, name) {
       }, 10000))
     }
     await capture(name)
-    console.log(`✓ ${name} 播放中 ${samples.map(s => s.clock).join(' → ')}`)
+    const mode = (await read('.ride-hint')).includes('前台播放') ? '前台备用' : '原生播放器'
+    console.log(`✓ ${name} ${mode} 播放中 ${samples.map(s => s.clock).join(' → ')}`)
     const previousTitle = await read('.ride-title')
     await tap('.ride-next')
     const nextStatus = await until('跳到下一阶段', async () => {
-      const status = await rideStatus()
-      if (!/播放中|练习中/.test(status)) return
+      const next = await sampleAudio()
+      if (!next || next.seconds <= samples[2].seconds + 10) return
       const title = await read('.ride-title')
-      return title && title !== previousTitle && status
+      return title && title !== previousTitle && next
     }, 15000)
-    console.log(`✓ ${name} 跳转后 · ${nextStatus}`)
+    const resumed = await until('跳转后音频继续播放', async () => {
+      const next = await sampleAudio()
+      return next && next.seconds > nextStatus.seconds && next
+    }, 10000)
+    console.log(`✓ ${name} 跳转后 · ${nextStatus.clock} → ${resumed.clock}`)
   } catch (error) {
     await capture(`${name}-failed`).catch(() => {})
     throw error
@@ -157,9 +162,10 @@ try {
   const remoteIndex = await until('远程课程可用', async () => {
     const tracks = await page.$$('.lesson-track')
     const labels = await Promise.all(tracks.map(track => track.text()))
-    const index = labels.findIndex(label => label.includes('自动更新'))
-    return index >= 0 && { index }
+    const index = labels.findIndex(label => /自动更新|云端缓存|随版本提供|本地缓存/.test(label))
+    return index >= 0 && { index, label: labels[index] }
   }, 25000)
+  console.log(`更新课来源 · ${remoteIndex.label}`)
   await selectLesson(remoteIndex.index, true)
   await play('morning', 'remote-morning')
   await play('evening', 'remote-evening')
