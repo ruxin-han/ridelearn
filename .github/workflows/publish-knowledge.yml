@@ -6,6 +6,9 @@ on:
     paths:
       - '.github/workflows/publish-knowledge.yml'
       - 'src/week-*/static/audio/**'
+      - 'src/static/audio/**'
+      - 'src/data/builtinAudioPlan.ts'
+      - 'scripts/build-builtin-audio.mjs'
   schedule:
     - cron: '20 0 * * 1'
   workflow_dispatch:
@@ -32,6 +35,8 @@ jobs:
           node-version: '24'
       - name: Install speech tools
         run: sudo apt-get update && sudo apt-get install -y espeak-ng ffmpeg
+      - name: Check packaged narration and stage timings
+        run: node scripts/build-builtin-audio.mjs
       - name: Refresh verified knowledge
         env:
           KNOWLEDGE_CONTACT_EMAIL: ${{ secrets.KNOWLEDGE_CONTACT_EMAIL }}
@@ -51,12 +56,8 @@ jobs:
         env:
           KNOWLEDGE_PUBLIC_BASE_URL: https://ruxin-han.github.io/ridelearn
         run: npm run knowledge:export
-      - name: Stage built-in commute audio
-        run: |
-          for week in 1 2 3 4; do
-            mkdir -p "public/week-${week}/static/audio"
-            cp src/week-${week}/static/audio/*.m4a "public/week-${week}/static/audio/"
-          done
+      - name: Render and verify built-in 30-minute background tracks
+        run: node scripts/build-builtin-audio.mjs --render
       - uses: actions/upload-pages-artifact@v4
         with:
           path: public
@@ -84,8 +85,8 @@ jobs:
       - name: Record publication status
         if: always()
         run: |
-          if [ "${{ steps.pages.outcome }}" = "success" ]; then
+          if [ "${{ steps.deployment.outcome }}" = "success" ]; then
             echo "Knowledge courses and audio were published to GitHub Pages." >> "$GITHUB_STEP_SUMMARY"
           else
-            echo "Courses and audio were generated and saved as the github-pages artifact. Enable Pages with GitHub Actions, or add PAGES_ADMIN_TOKEN, to make them public." >> "$GITHUB_STEP_SUMMARY"
+            echo "GitHub Pages deployment did not complete. See the failed or skipped steps above." >> "$GITHUB_STEP_SUMMARY"
           fi

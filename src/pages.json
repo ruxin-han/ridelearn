@@ -7,6 +7,12 @@
       }
     }
   ],
+  "subPackages": [
+    { "root": "week-1", "name": "week-1", "pages": [{ "path": "pages/audio/index" }] },
+    { "root": "week-2", "name": "week-2", "pages": [{ "path": "pages/audio/index" }] },
+    { "root": "week-3", "name": "week-3", "pages": [{ "path": "pages/audio/index" }] },
+    { "root": "week-4", "name": "week-4", "pages": [{ "path": "pages/audio/index" }] }
+  ],
   "globalStyle": {
     "backgroundColor": "#f4f1e8",
     "navigationBarTextStyle": "black"
