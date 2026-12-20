@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "version": 102,
-  "generatedAt": "2026-12-17T03:51:54.639Z",
+  "version": 111,
+  "generatedAt": "2026-12-20T09:45:09.347Z",
   "knowledge": [
     [
       "d5a8b79ad539e2999f2d65d05bb4f9a5a06997081269e7a3075c75982d4aecc0",
@@ -106,7 +106,7 @@
       "bibliographic_metadata_crosscheck",
       0.95,
       "2026-12-03T08:33:21.695Z",
-      "2026-12-17T03:51:53.977Z"
+      "2026-12-20T09:45:07.560Z"
     ],
     [
       "3d0b9a6f469b895c9eaa686fd4f5d25ea0518f2035f34147049377d2e62b3a87",
@@ -121,7 +121,7 @@
       "bibliographic_metadata_crosscheck",
       0.95,
       "2026-12-03T08:33:22.019Z",
-      "2026-12-17T03:51:54.004Z"
+      "2026-12-20T09:45:07.629Z"
     ],
     [
       "c784d6c77c96ace4570bd6fa28cd4a26148a6f3ae0278535dace49d936bcc9fe",
@@ -136,7 +136,7 @@
       "bibliographic_metadata_crosscheck",
       0.95,
       "2026-12-03T08:33:22.331Z",
-      "2026-12-17T03:51:54.056Z"
+      "2026-12-20T09:45:07.876Z"
     ],
     [
       "1b5d7c416d006a4829596f40cb4cdde5325d33d986056612be68045dab34a27d",
@@ -151,7 +151,7 @@
       "bibliographic_metadata_crosscheck",
       0.8833333333333333,
       "2026-12-03T08:33:22.629Z",
-      "2026-12-17T03:51:54.074Z"
+      "2026-12-20T09:45:07.946Z"
     ],
     [
       "b0b61a90553d3a969c621fc8feae1cff49e977c9c48fa4a4eb58b6a3171f23d4",
@@ -166,7 +166,7 @@
       "bibliographic_metadata_crosscheck",
       0.95,
       "2026-12-03T08:33:22.896Z",
-      "2026-12-17T03:51:54.133Z"
+      "2026-12-20T09:45:08.034Z"
     ],
     [
       "b4bcf9647a03972f7cc33200593210be7793b2f640fc7daa84c4fc90a910e70c",
@@ -181,7 +181,7 @@
       "bibliographic_metadata_crosscheck",
       0.95,
       "2026-12-03T08:33:24.793Z",
-      "2026-12-17T03:51:54.272Z"
+      "2026-12-20T09:45:08.331Z"
     ],
     [
       "18e0c1e882eea65aa1a0f452efce67caa588069c4e84667ff2baa2d7df31c2db",
@@ -196,7 +196,7 @@
       "bibliographic_metadata_crosscheck",
       0.95,
       "2026-12-03T08:33:25.457Z",
-      "2026-12-17T03:51:54.193Z"
+      "2026-12-20T09:45:08.169Z"
     ],
     [
       "9b52d45c35edc8ca4b6029054f2506c4d3b4492b5a39f7b950e8d22722bdcba8",
@@ -211,7 +211,7 @@
       "bibliographic_metadata_crosscheck",
       0.95,
       "2026-12-03T08:33:26.061Z",
-      "2026-12-17T03:51:54.345Z"
+      "2026-12-20T09:45:08.533Z"
     ],
     [
       "e861aad99edeb680464f0cb5d16a008c08772ea9bce6109d5a104d7beaf714e0",
@@ -241,7 +241,7 @@
       "bibliographic_metadata_crosscheck",
       0.95,
       "2026-12-03T08:33:27.604Z",
-      "2026-12-17T03:51:54.528Z"
+      "2026-12-20T09:45:08.912Z"
     ],
     [
       "6d0e5651e5bd4df7c5be9caaf614f8e51cfc24eb6914b1bd878584a5a51dd08c",
@@ -256,7 +256,7 @@
       "bibliographic_metadata_crosscheck",
       0.95,
       "2026-12-03T08:33:28.412Z",
-      "2026-12-17T03:51:54.400Z"
+      "2026-12-20T09:45:08.668Z"
     ],
     [
       "cb921a765c6c2bf39d7cbe778a4bc93f05cb338747406904b0bdec37f681984a",
@@ -271,7 +271,7 @@
       "bibliographic_metadata_crosscheck",
       0.95,
       "2026-12-03T08:33:30.113Z",
-      "2026-12-17T03:51:54.547Z"
+      "2026-12-20T09:45:08.980Z"
     ],
     [
       "7d545ab6d1e650d196708c6e49234a74a2ebbcd75807d3f2231ff2a3b64d22cc",
@@ -376,7 +376,7 @@
       "bibliographic_metadata_crosscheck",
       0.95,
       "2026-12-03T08:45:26.300Z",
-      "2026-12-17T03:51:54.455Z"
+      "2026-12-20T09:45:08.787Z"
     ],
     [
       "7edbca71ae27d169b0b1615ee415c0e89aeee3ae43f4ef950a985d3833a7cff2",
@@ -631,7 +631,7 @@
       "bibliographic_metadata_crosscheck",
       0.95,
       "2026-12-17T03:51:54.563Z",
-      "2026-12-17T03:51:54.563Z"
+      "2026-12-20T09:45:09.126Z"
     ],
     [
       "3d33fb5f557af5c6bf16dd2d8db41a7447cec4d10febdce33bd80e3a6e06f2d3",
@@ -677,6 +677,141 @@
       0.95,
       "2026-12-17T03:51:54.624Z",
       "2026-12-17T03:51:54.624Z"
+    ],
+    [
+      "3c70e0aed869e86282f6bb89aace8f470b7a075f46a3b4683ef747b74d397c22",
+      "ai",
+      "Playing the Long Game: Adversarial Self-Play for Multi-Turn Safety",
+      "Language models may refuse a harmful request when asked outright, but will often respond when an adversary decomposes the goal across multiple turns and adapts each follow-up to the model's prior replies. Static multi-turn safety datasets become off-policy as the defender updates. Online self-play eliminates this distribution shift by generating attacks against the current model throughout training, yet existing safety self-play methods are restricted to single-turn interactions and often share weights across roles, allowing attacker updates to directly modify the defender. We introduce PARRY, the first framework to apply online self-play to multi-turn safety alignment, in which an attacker and a defender derived from the same language model are co-trained with multi-agent reinforcement learning (RL) on multi-turn games. In our default variant, PARRY-Shared, the attacker is a low-rank ad",
+      "[\"playing\",\"long\",\"game\",\"adversarial\",\"self-play\",\"multi-turn\",\"safety\"]",
+      "[\"Language models may refuse a harmful request when asked outright, but will often respond when an adversary decomposes the goal across multiple turns and adapts each follow-up to the model's prior replies.\",\"Static multi-turn safety datasets become off-policy as the defender updates.\",\"Online self-play eliminates this distribution shift by generating attacks against the current model throughout training, yet existing safety self-play methods are restricted to single-turn interactions and often share weights across roles, allowing attacker updates to directly modify the defender.\"]",
+      "[{\"name\":\"Hugging Face Daily Papers\",\"url\":\"https://huggingface.co/papers/2612.23707\",\"role\":\"collector\"},{\"name\":\"arXiv\",\"url\":\"https://arxiv.org/abs/2612.23707\",\"role\":\"primary_record_check\"}]",
+      "2026-12-15T00:00:00.000Z",
+      "metadata_verified",
+      "bibliographic_metadata_crosscheck",
+      0.95,
+      "2026-12-20T09:45:06.600Z",
+      "2026-12-20T09:45:06.600Z"
+    ],
+    [
+      "533c3e017baf2eef24e4c73e21d838c6c359d0fde1e4881bfd5053aa986f4da4",
+      "ai",
+      "Surround: Camera-Controllable 360° Video Generation from Sparse Views via Persistent 3D Conditioning",
+      "Generating camera-controllable 360° video from a few perspective images enables immersive exploration of real-world scenes. Existing novel-view synthesis (NVS) methods often combine 3D reconstruction with video diffusion priors, but generate perspective videos with a narrow field of view. Current 360° generative models either perform only panoramic outpainting or require a panorama as input, so they cannot use multiple unordered perspective images. We propose Surround, which generates camera-controllable 360° video from a variable number of unordered perspective images by fine-tuning a pretrained video diffusion model with minimal changes. Like recent perspective methods, Surround conditions on point-cloud renders instead of Plucker rays for more accurate camera control with less post-training. Perspective renders become empty when the camera leaves the input field of view, but 360° rend",
+      "[\"surround\",\"camera-controllable\",\"video\",\"generation\",\"from\",\"sparse\",\"views\",\"persistent\"]",
+      "[\"Generating camera-controllable 360° video from a few perspective images enables immersive exploration of real-world scenes.\",\"Existing novel-view synthesis (NVS) methods often combine 3D reconstruction with video diffusion priors, but generate perspective videos with a narrow field of view.\",\"Current 360° generative models either perform only panoramic outpainting or require a panorama as input, so they cannot use multiple unordered perspective images.\"]",
+      "[{\"name\":\"Hugging Face Daily Papers\",\"url\":\"https://huggingface.co/papers/2612.22924\",\"role\":\"collector\"},{\"name\":\"arXiv\",\"url\":\"https://arxiv.org/abs/2612.22924\",\"role\":\"primary_record_check\"}]",
+      "2026-12-14T18:55:40.000Z",
+      "metadata_verified",
+      "bibliographic_metadata_crosscheck",
+      0.95,
+      "2026-12-20T09:45:06.858Z",
+      "2026-12-20T09:45:06.858Z"
+    ],
+    [
+      "f9906e84c27e6d77ad72cb938aa6d59e37f91a23526031516404063e1eee2bf8",
+      "ai",
+      "BSM Atlas: Forces and Matter Beyond the Standard Model",
+      "Forces and matter are the defining ingredients of the Standard Model and serve as a starting point for classifying its extensions in the BSM Atlas: bsm-atlas.org. Each entry records a theory's gauge algebra, the Lorentz and gauge representations of its matter fields, and their multiplicities, together with references to the papers that study it. To build the atlas, we used AI agents to extract field inventories from all 146,066 papers whose primary arXiv category was hep-ph as of November 2026. The resulting catalogue contains 11,688 distinct theories across 258 gauge algebras. We find that scientific attention is highly concentrated, with the ten most studied theories collectively appearing in two thirds of the 31,307 linked papers. A keyword search of the linked papers' titles and abstracts associates 53.5% of theories with at most one problem and 90.0% with at most one mechanism. The ",
+      "[\"atlas\",\"forces\",\"matter\",\"beyond\",\"standard\",\"model\"]",
+      "[\"Forces and matter are the defining ingredients of the Standard Model and serve as a starting point for classifying its extensions in the BSM Atlas: bsm-atlas.org.\",\"Each entry records a theory's gauge algebra, the Lorentz and gauge representations of its matter fields, and their multiplicities, together with references to the papers that study it.\",\"To build the atlas, we used AI agents to extract field inventories from all 146,066 papers whose primary arXiv category was hep-ph as of November 2026.\"]",
+      "[{\"name\":\"Hugging Face Daily Papers\",\"url\":\"https://huggingface.co/papers/2612.27739\",\"role\":\"collector\"},{\"name\":\"arXiv\",\"url\":\"https://arxiv.org/abs/2612.27739\",\"role\":\"primary_record_check\"}]",
+      "2026-12-17T01:36:40.000Z",
+      "metadata_verified",
+      "bibliographic_metadata_crosscheck",
+      0.95,
+      "2026-12-20T09:45:07.092Z",
+      "2026-12-20T09:45:07.092Z"
+    ],
+    [
+      "7228ea2de5a0e560b9af69715d4125a968d1bd68ea4746dc8372afac2b976f6a",
+      "ai",
+      "Training at the Capability Frontier: Self-Improving Search Agents via Policy-Guided Task Synthesis",
+      "Search lets agents investigate questions beyond their training data by combining evidence across pages. Post-training can teach agents to retain findings over long searches, judge when the evidence supports an answer, and choose tools and queries to fill gaps. Developing these skills, however, requires repeated, potentially costly searches and questions that remain challenging as the agent improves. We therefore train Cirrus-Search-35B from Qwen3.5-35B-A3B, using its own searches to refine the questions it trains on next. To reduce costs, we build a local environment that approximates live web search over 645 million documents so the agent can generalize to live search. During question synthesis, evidence graphs from hyperlinked Wikipedia articles supply clues, and local searches gauge question difficulty. We propose two synthesis loops for different training stages. A high-throughput lo",
+      "[\"training\",\"capability\",\"frontier\",\"self-improving\",\"search\",\"agents\",\"policy-guided\",\"task\"]",
+      "[\"Search lets agents investigate questions beyond their training data by combining evidence across pages.\",\"Post-training can teach agents to retain findings over long searches, judge when the evidence supports an answer, and choose tools and queries to fill gaps.\",\"Developing these skills, however, requires repeated, potentially costly searches and questions that remain challenging as the agent improves.\"]",
+      "[{\"name\":\"Hugging Face Daily Papers\",\"url\":\"https://huggingface.co/papers/2612.28290\",\"role\":\"collector\"},{\"name\":\"arXiv\",\"url\":\"https://arxiv.org/abs/2612.28290\",\"role\":\"primary_record_check\"}]",
+      "2026-12-17T09:52:55.000Z",
+      "metadata_verified",
+      "bibliographic_metadata_crosscheck",
+      0.95,
+      "2026-12-20T09:45:07.178Z",
+      "2026-12-20T09:45:07.178Z"
+    ],
+    [
+      "fc5a9ed98f80a47ba9868633ccf550a8587adcde97abbe538a4966f4569fa7c8",
+      "ai",
+      "Benchmarking Embodied Fluid Intelligence",
+      "We study embodied fluid intelligence, the capacity to efficiently infer and exploit the actionable structure of an unfamiliar environment from first-person perspective in immersive three-dimensional environments. We present Flint, a benchmark of 283 physical puzzles staged in immersive environments. The agent perceives each environment from first-person perspective, using vision, with no privileged information. The agent must infer the environment's objective from the layout and appearance of the environment itself -- and then achieve the objective by physically manipulating the environment's mechanisms. Our experimental results indicate that embodied fluid intelligence in frontier models has undergone a dramatic transformation. The success rate of frontier models on Flint went from 25.6% for Claude Opus 4.8 (released in late May 2026) to 98.1% for Gemini 4 Neon (released in November 202",
+      "[\"benchmarking\",\"embodied\",\"fluid\",\"intelligence\"]",
+      "[\"We study embodied fluid intelligence, the capacity to efficiently infer and exploit the actionable structure of an unfamiliar environment from first-person perspective in immersive three-dimensional environments.\",\"We present Flint, a benchmark of 283 physical puzzles staged in immersive environments.\",\"The agent perceives each environment from first-person perspective, using vision, with no privileged information.\"]",
+      "[{\"name\":\"Hugging Face Daily Papers\",\"url\":\"https://huggingface.co/papers/2612.29393\",\"role\":\"collector\"},{\"name\":\"arXiv\",\"url\":\"https://arxiv.org/abs/2612.29393\",\"role\":\"primary_record_check\"}]",
+      "2026-12-17T18:51:00.000Z",
+      "metadata_verified",
+      "bibliographic_metadata_crosscheck",
+      0.95,
+      "2026-12-20T09:45:07.402Z",
+      "2026-12-20T09:45:07.402Z"
+    ],
+    [
+      "5e365f0bf97d7ba155206fe40f812f667336984051eac3971e10640b5c241769",
+      "ai",
+      "FEAL: The First Exam for Agentic Laboratories",
+      "AI agents are reshaping scientific discovery by helping scientists generate hypotheses, design experiments, and interpret data. In some laboratories, agents now operate equipment and decide what to measure next. That autonomy requires agents to recognize when a measurement has failed. An agent counting cells, for example, might report zero from a blank microscope image without checking whether the stain worked. To evaluate how reliably and safely agents can conduct laboratory experiments on their own, we introduce the First Exam for Agentic Laboratories (FEAL). FEAL tests general scientific and safety competence rather than skill with a specific instrument interface. It evaluates whether agents maintain an evidence-grounded experimental state by selecting informative measurements, detecting compromised data, and stopping safely. We built FEAL's virtual experiments from recorded measureme",
+      "[\"feal\",\"first\",\"exam\",\"agentic\",\"laboratories\"]",
+      "[\"AI agents are reshaping scientific discovery by helping scientists generate hypotheses, design experiments, and interpret data.\",\"In some laboratories, agents now operate equipment and decide what to measure next.\",\"That autonomy requires agents to recognize when a measurement has failed.\"]",
+      "[{\"name\":\"Hugging Face Daily Papers\",\"url\":\"https://huggingface.co/papers/2612.25628\",\"role\":\"collector\"},{\"name\":\"arXiv\",\"url\":\"https://arxiv.org/abs/2612.25628\",\"role\":\"primary_record_check\"}]",
+      "2026-12-15T00:00:00.000Z",
+      "metadata_verified",
+      "bibliographic_metadata_crosscheck",
+      0.95,
+      "2026-12-20T09:45:07.488Z",
+      "2026-12-20T09:45:07.488Z"
+    ],
+    [
+      "a17021f6797042bbac7e6556300f37e0f5bd5bd4226adc00a079bff2fb38fc37",
+      "psychology",
+      "Mental Accounting and Herding Behavior in Household’s Investment Decisions: A Systematic Literature Review and Conceptual Framework for India",
+      "Household financial decisions often deviate from the assumptions of fully rational and fungible resource allocation. Such deviation could be especially relevant to developing nations like India, as financial decisions are influenced by cognitive biases, social factors, and variations in financial skills among households. This study employed a systematic literature review to explore the joint role of mental accounting (MA) and herding behaviour (HB) in household savings, debt management, and investment decisions. The study is based on the approach of synthesizing the empirical, experimental, and theoretical literature to determine the mechanisms through which MA and HB affect household's financial decisions and to explore the conditioning effect of financial literacy and socio-demographic factors according to PRISMA 2020 guidelines. The synthesis suggests that mental accounting may serve ",
+      "[\"mental\",\"accounting\",\"herding\",\"behavior\",\"household\",\"investment\",\"decisions\",\"systematic\"]",
+      "[\"Household financial decisions often deviate from the assumptions of fully rational and fungible resource allocation.\",\"Such deviation could be especially relevant to developing nations like India, as financial decisions are influenced by cognitive biases, social factors, and variations in financial skills among households.\",\"This study employed a systematic literature review to explore the joint role of mental accounting (MA) and herding behaviour (HB) in household savings, debt management, and investment decisions.\"]",
+      "[{\"name\":\"OpenAlex\",\"url\":\"https://openalex.org/W7252934637\",\"role\":\"collector\"},{\"name\":\"Crossref\",\"url\":\"https://doi.org/10.66348/jefa.26.a134\",\"role\":\"independent_metadata_check\"}]",
+      "2026-12-31",
+      "metadata_verified",
+      "bibliographic_metadata_crosscheck",
+      0.95,
+      "2026-12-20T09:45:09.048Z",
+      "2026-12-20T09:45:09.048Z"
+    ],
+    [
+      "8a091f08ec4ef485070942849b592abe23ae580b6a646d91c475176fe2892dd7",
+      "psychology",
+      "Positive Attitude and Positive Thinking as Predictors of Social Adjustment Among Persons with Adventitious Disabilities in Lagos State, Nigeria",
+      "The study examined the correlation of positive attitudes (PA) and positive thinking (PT) as two positive psychology constructs with the social adjustment (SA) of persons with adventitious disabilities (PwADs) in Lagos State, Nigeria. The study adopted a correlational research design. Seventy-two PwADs from five divisions of Lagos State participated in the study using a purposive sampling technique, 61.11% of whom were male and aged between 25 and 65 years. The Life Attitude Scale (adapted), PT Assessment Scale, and Work and Social Adjustment Scale were three instruments used for data collection; alongside, a demographic questionnaire captured age, gender, onset, and nature of disabilities. The data were analysed using Pearson’s product-moment correlation and multiple regression analysis. The results showed a significant positive correlation between PA and SA (r = 0.604, P 0.05). Jointly,",
+      "[\"positive\",\"attitude\",\"thinking\",\"predictors\",\"social\",\"adjustment\",\"among\",\"persons\"]",
+      "[\"The study examined the correlation of positive attitudes (PA) and positive thinking (PT) as two positive psychology constructs with the social adjustment (SA) of persons with adventitious disabilities (PwADs) in Lagos State, Nigeria.\",\"The study adopted a correlational research design.\",\"Seventy-two PwADs from five divisions of Lagos State participated in the study using a purposive sampling technique, 61.11% of whom were male and aged between 25 and 65 years.\"]",
+      "[{\"name\":\"OpenAlex\",\"url\":\"https://openalex.org/W7253008468\",\"role\":\"collector\"},{\"name\":\"Crossref\",\"url\":\"https://doi.org/10.57197/jdr-2026-1057\",\"role\":\"independent_metadata_check\"}]",
+      "2026-12-23",
+      "metadata_verified",
+      "bibliographic_metadata_crosscheck",
+      0.95,
+      "2026-12-20T09:45:09.262Z",
+      "2026-12-20T09:45:09.262Z"
+    ],
+    [
+      "1471b8727800cd4ed46cee4456d97acc995d02749a78ed038afdc29a1ba9dbd0",
+      "psychology",
+      "Impulsivity management capability: a longitudinal case of opportunity belief actualization by a neurodivergent entrepreneur",
+      "Purpose This paper investigates how the impulsive behavior of a neurodivergent entrepreneur can influence the actualization of key entrepreneurial opportunity beliefs over time. Prior literature often frames actualization as a strategic and calculated process. However, research highlights that this process may differ for entrepreneurs with neurodivergent traits who may be excluded due to perceived differences between them and other entrepreneurs. Design/methodology/approach This study uses a unique longitudinal dataset encompassing the 31-year history of an entrepreneur (Ben), with Attention-Deficit Hyperactivity Disorder (ADHD) tendencies, and the evolution of his information technology (IT) ventures. The case study comprised semi-structured interviews, client contracts, ownership documentation and onsite observation. Process theorizing was used to examine the nature of the entrepreneur",
+      "[\"impulsivity\",\"management\",\"capability\",\"longitudinal\",\"case\",\"opportunity\",\"belief\",\"actualization\"]",
+      "[\"Purpose This paper investigates how the impulsive behavior of a neurodivergent entrepreneur can influence the actualization of key entrepreneurial opportunity beliefs over time.\",\"Prior literature often frames actualization as a strategic and calculated process.\",\"However, research highlights that this process may differ for entrepreneurs with neurodivergent traits who may be excluded due to perceived differences between them and other entrepreneurs.\"]",
+      "[{\"name\":\"OpenAlex\",\"url\":\"https://openalex.org/W7252669368\",\"role\":\"collector\"},{\"name\":\"Crossref\",\"url\":\"https://doi.org/10.1108/ijebr-10-2025-1554\",\"role\":\"independent_metadata_check\"}]",
+      "2026-12-18",
+      "metadata_verified",
+      "bibliographic_metadata_crosscheck",
+      0.95,
+      "2026-12-20T09:45:09.341Z",
+      "2026-12-20T09:45:09.341Z"
     ]
   ],
   "courses": [
@@ -1129,6 +1264,96 @@
       "0d8fc6cb28e5fdc5204fa8619e86857ae9840ae4fe4dedf984d8acc342c9a202",
       102,
       "2026-12-17T03:51:54.637Z"
+    ],
+    [
+      "remote-3c70e0aed869e862",
+      "3c70e0aed869e86282f6bb89aace8f470b7a075f46a3b4683ef747b74d397c22",
+      "ai",
+      "Playing the Long Game: Adversarial Self-Play for Mu…",
+      "{\"id\":\"remote-3c70e0aed869e862\",\"week\":0,\"day\":0,\"track\":\"ai\",\"trackName\":\"大模型\",\"title\":\"Playing the Long Game: Adversarial Self-Play for Mu…\",\"difficulty\":\"challenge\",\"morning\":[\"3 分钟：只根据标题预测材料想解决什么问题\",\"15 分钟：听取来源摘要与核心概念，区分来源声称与已证实事实\",\"8 分钟：用问题—方法或观点—证据结构复述，不确定处明确说不知道\",\"4 分钟：说出一个可能的应用和一个不能越过的边界\"],\"evening\":[\"5 分钟：不看提示回忆标题、问题和三个关键词\",\"12 分钟：用自己的话解释“Playing the Long Game: Adversarial Self-Play for Mu…”\",\"8 分钟：对照来源摘要，修正夸大、遗漏和因果倒置\",\"5 分钟：形成一句可验证的结论，并记录下次需要查证的问题\"],\"recallQuestion\":\"不看提示，你能否说明“Playing the Long Game: Adversarial Self-Play for Mu…”讨论了什么、证据来自哪里、目前不能推出什么？\",\"takeaway\":\"Language models may refuse a harmful request when asked outright, but will often respond when an adversary decomposes the goal across multiple turns and adapts each follow-up to the model's prior replies.\",\"summary\":\"Language models may refuse a harmful request when asked outright, but will often respond when an adversary decomposes the goal across multiple turns and adapts each follow-up to the model's prior replies. Static multi-turn safety datasets become off-policy as the defender updates. Online self-play eliminates this distribution shift by generating attacks against the current model throughout training, yet existing safety self-play methods are restricted to single-turn interactions and often share weights across roles, allowing attacker updates to directly modify the defender. We introduce PARRY, the first framework to apply online self-play to multi-turn safety alignment, in which an attacker and a defender derived from the same language model are co-trained with multi-agent reinforcement learning (RL) on multi-turn games. In our default variant, PARRY-Shared, the attacker is a low-rank ad\",\"verification\":{\"status\":\"metadata_verified\",\"scope\":\"bibliographic_metadata_crosscheck\",\"confidence\":0.95,\"note\":\"本课只复述来源摘要明确表达的内容。文献身份已经交叉核验，但研究结论没有在本系统中独立复现实验。\"},\"sources\":[{\"name\":\"Hugging Face Daily Papers\",\"url\":\"https://huggingface.co/papers/2612.23707\",\"role\":\"collector\"},{\"name\":\"arXiv\",\"url\":\"https://arxiv.org/abs/2612.23707\",\"role\":\"primary_record_check\"}],\"reviewOffsets\":[1,3,7,14],\"remote\":true,\"audioPath\":{\"morning\":\"audio/remote-3c70e0aed869e862-morning.m4a\",\"evening\":\"audio/remote-3c70e0aed869e862-evening.m4a\"},\"audioScript\":{\"morning\":[\"骑学新课程，大模型，Playing the Long Game: Adversarial Self-Play for Mu…。先只根据标题预测：它试图解决什么问题？接下来有安静思考时间，请继续注意道路。\",\"本课只复述来源摘要明确表达的内容。文献身份已经交叉核验，但研究结论没有在本系统中独立复现实验。 信息来源是Hugging Face Daily Papers、arXiv。来源摘要如下：Language models may refuse a harmful request when asked outright, but will often respond when an adversary decomposes the goal across multiple turns and adapts each follow-up to the model's prior replies. Static multi-turn safety datasets become off-policy as the defender updates. Online self-play eliminates this distribution shift by generating attacks against the current model throughout training, yet existing safety self-play methods are restricted to single-turn interactions and often share weights across roles, allowing attacker updates to directly modify the defender. We introduce PARRY, the first framework to apply online self-play to multi-turn safety alignment, in which an attacker and a defender derived from the same language model are co-trained with multi-agent reinforcement learning (RL) on multi-turn games. In our default variant, PARRY-Shared, the attacker is a low-rank ad\",\"现在请用自己的话复述。先说问题，再说方法、观点或证据。不确定的地方请明确说不知道，不要补造内容。\",\"最后，请说出一个可能的应用和一个不能越过的边界。今天最值得带走的一句话是：Language models may refuse a harmful request when asked outright, but will often respond when an adversary decomposes the goal across multiple turns and adapts each follow-up to the model's prior replies.\"],\"evening\":[\"返程主动回忆开始。课程是Playing the Long Game: Adversarial Self-Play for Mu…。请先无提示回忆标题、研究问题和三个关键词。\",\"现在请把知识说成自己的：它讨论了什么，证据来自哪里，目前不能推出什么？请举一个真实使用场景。\",\"开始校准。来源摘要是：Language models may refuse a harmful request when asked outright, but will often respond when an adversary decomposes the goal across multiple turns and adapts each follow-up to the model's prior replies. Static multi-turn safety datasets become off-policy as the defender updates. Online self-play eliminates this distribution shift by generating attacks against the current model throughout training, yet existing safety self-play methods are restricted to single-turn interactions and often share weights across roles, allowing attacker updates to directly modify the defender. We introduce PARRY, the first framework to apply online self-play to multi-turn safety alignment, in which an attacker and a defender derived from the same language model are co-trained with multi-agent reinforcement learning (RL) on multi-turn games. In our default variant, PARRY-Shared, the attacker is a low-rank ad。请检查自己刚才是否夸大了结论、遗漏了限制，或者把相关关系说成因果关系。\",\"请用一句可验证的话收束，并说出下次仍需查证的问题。本课程结束后，将按一、三、七、十四天安排复习。\"]}}",
+      "c2e87b4949ce6bed4e71563488144b22a6b8723c15217689463e139e766700ed",
+      103,
+      "2026-12-20T09:45:06.600Z"
+    ],
+    [
+      "remote-533c3e017baf2eef",
+      "533c3e017baf2eef24e4c73e21d838c6c359d0fde1e4881bfd5053aa986f4da4",
+      "ai",
+      "Surround: Camera-Controllable 360° Video Generation…",
+      "{\"id\":\"remote-533c3e017baf2eef\",\"week\":0,\"day\":0,\"track\":\"ai\",\"trackName\":\"大模型\",\"title\":\"Surround: Camera-Controllable 360° Video Generation…\",\"difficulty\":\"challenge\",\"morning\":[\"3 分钟：只根据标题预测材料想解决什么问题\",\"15 分钟：听取来源摘要与核心概念，区分来源声称与已证实事实\",\"8 分钟：用问题—方法或观点—证据结构复述，不确定处明确说不知道\",\"4 分钟：说出一个可能的应用和一个不能越过的边界\"],\"evening\":[\"5 分钟：不看提示回忆标题、问题和三个关键词\",\"12 分钟：用自己的话解释“Surround: Camera-Controllable 360° Video Generation…”\",\"8 分钟：对照来源摘要，修正夸大、遗漏和因果倒置\",\"5 分钟：形成一句可验证的结论，并记录下次需要查证的问题\"],\"recallQuestion\":\"不看提示，你能否说明“Surround: Camera-Controllable 360° Video Generation…”讨论了什么、证据来自哪里、目前不能推出什么？\",\"takeaway\":\"Generating camera-controllable 360° video from a few perspective images enables immersive exploration of real-world scenes.\",\"summary\":\"Generating camera-controllable 360° video from a few perspective images enables immersive exploration of real-world scenes. Existing novel-view synthesis (NVS) methods often combine 3D reconstruction with video diffusion priors, but generate perspective videos with a narrow field of view. Current 360° generative models either perform only panoramic outpainting or require a panorama as input, so they cannot use multiple unordered perspective images. We propose Surround, which generates camera-controllable 360° video from a variable number of unordered perspective images by fine-tuning a pretrained video diffusion model with minimal changes. Like recent perspective methods, Surround conditions on point-cloud renders instead of Plucker rays for more accurate camera control with less post-training. Perspective renders become empty when the camera leaves the input field of view, but 360° rend\",\"verification\":{\"status\":\"metadata_verified\",\"scope\":\"bibliographic_metadata_crosscheck\",\"confidence\":0.95,\"note\":\"本课只复述来源摘要明确表达的内容。文献身份已经交叉核验，但研究结论没有在本系统中独立复现实验。\"},\"sources\":[{\"name\":\"Hugging Face Daily Papers\",\"url\":\"https://huggingface.co/papers/2612.22924\",\"role\":\"collector\"},{\"name\":\"arXiv\",\"url\":\"https://arxiv.org/abs/2612.22924\",\"role\":\"primary_record_check\"}],\"reviewOffsets\":[1,3,7,14],\"remote\":true,\"audioPath\":{\"morning\":\"audio/remote-533c3e017baf2eef-morning.m4a\",\"evening\":\"audio/remote-533c3e017baf2eef-evening.m4a\"},\"audioScript\":{\"morning\":[\"骑学新课程，大模型，Surround: Camera-Controllable 360° Video Generation…。先只根据标题预测：它试图解决什么问题？接下来有安静思考时间，请继续注意道路。\",\"本课只复述来源摘要明确表达的内容。文献身份已经交叉核验，但研究结论没有在本系统中独立复现实验。 信息来源是Hugging Face Daily Papers、arXiv。来源摘要如下：Generating camera-controllable 360° video from a few perspective images enables immersive exploration of real-world scenes. Existing novel-view synthesis (NVS) methods often combine 3D reconstruction with video diffusion priors, but generate perspective videos with a narrow field of view. Current 360° generative models either perform only panoramic outpainting or require a panorama as input, so they cannot use multiple unordered perspective images. We propose Surround, which generates camera-controllable 360° video from a variable number of unordered perspective images by fine-tuning a pretrained video diffusion model with minimal changes. Like recent perspective methods, Surround conditions on point-cloud renders instead of Plucker rays for more accurate camera control with less post-training. Perspective renders become empty when the camera leaves the input field of view, but 360° rend\",\"现在请用自己的话复述。先说问题，再说方法、观点或证据。不确定的地方请明确说不知道，不要补造内容。\",\"最后，请说出一个可能的应用和一个不能越过的边界。今天最值得带走的一句话是：Generating camera-controllable 360° video from a few perspective images enables immersive exploration of real-world scenes.\"],\"evening\":[\"返程主动回忆开始。课程是Surround: Camera-Controllable 360° Video Generation…。请先无提示回忆标题、研究问题和三个关键词。\",\"现在请把知识说成自己的：它讨论了什么，证据来自哪里，目前不能推出什么？请举一个真实使用场景。\",\"开始校准。来源摘要是：Generating camera-controllable 360° video from a few perspective images enables immersive exploration of real-world scenes. Existing novel-view synthesis (NVS) methods often combine 3D reconstruction with video diffusion priors, but generate perspective videos with a narrow field of view. Current 360° generative models either perform only panoramic outpainting or require a panorama as input, so they cannot use multiple unordered perspective images. We propose Surround, which generates camera-controllable 360° video from a variable number of unordered perspective images by fine-tuning a pretrained video diffusion model with minimal changes. Like recent perspective methods, Surround conditions on point-cloud renders instead of Plucker rays for more accurate camera control with less post-training. Perspective renders become empty when the camera leaves the input field of view, but 360° rend。请检查自己刚才是否夸大了结论、遗漏了限制，或者把相关关系说成因果关系。\",\"请用一句可验证的话收束，并说出下次仍需查证的问题。本课程结束后，将按一、三、七、十四天安排复习。\"]}}",
+      "1290a5030aa671b4b6ac052e5b76fd821337a519d4df38ee04830e232ad66366",
+      104,
+      "2026-12-20T09:45:06.858Z"
+    ],
+    [
+      "remote-f9906e84c27e6d77",
+      "f9906e84c27e6d77ad72cb938aa6d59e37f91a23526031516404063e1eee2bf8",
+      "ai",
+      "BSM Atlas: Forces and Matter Beyond the Standard Mo…",
+      "{\"id\":\"remote-f9906e84c27e6d77\",\"week\":0,\"day\":0,\"track\":\"ai\",\"trackName\":\"大模型\",\"title\":\"BSM Atlas: Forces and Matter Beyond the Standard Mo…\",\"difficulty\":\"challenge\",\"morning\":[\"3 分钟：只根据标题预测材料想解决什么问题\",\"15 分钟：听取来源摘要与核心概念，区分来源声称与已证实事实\",\"8 分钟：用问题—方法或观点—证据结构复述，不确定处明确说不知道\",\"4 分钟：说出一个可能的应用和一个不能越过的边界\"],\"evening\":[\"5 分钟：不看提示回忆标题、问题和三个关键词\",\"12 分钟：用自己的话解释“BSM Atlas: Forces and Matter Beyond the Standard Mo…”\",\"8 分钟：对照来源摘要，修正夸大、遗漏和因果倒置\",\"5 分钟：形成一句可验证的结论，并记录下次需要查证的问题\"],\"recallQuestion\":\"不看提示，你能否说明“BSM Atlas: Forces and Matter Beyond the Standard Mo…”讨论了什么、证据来自哪里、目前不能推出什么？\",\"takeaway\":\"Forces and matter are the defining ingredients of the Standard Model and serve as a starting point for classifying its extensions in the BSM Atlas: bsm-atlas.org.\",\"summary\":\"Forces and matter are the defining ingredients of the Standard Model and serve as a starting point for classifying its extensions in the BSM Atlas: bsm-atlas.org. Each entry records a theory's gauge algebra, the Lorentz and gauge representations of its matter fields, and their multiplicities, together with references to the papers that study it. To build the atlas, we used AI agents to extract field inventories from all 146,066 papers whose primary arXiv category was hep-ph as of November 2026. The resulting catalogue contains 11,688 distinct theories across 258 gauge algebras. We find that scientific attention is highly concentrated, with the ten most studied theories collectively appearing in two thirds of the 31,307 linked papers. A keyword search of the linked papers' titles and abstracts associates 53.5% of theories with at most one problem and 90.0% with at most one mechanism. The \",\"verification\":{\"status\":\"metadata_verified\",\"scope\":\"bibliographic_metadata_crosscheck\",\"confidence\":0.95,\"note\":\"本课只复述来源摘要明确表达的内容。文献身份已经交叉核验，但研究结论没有在本系统中独立复现实验。\"},\"sources\":[{\"name\":\"Hugging Face Daily Papers\",\"url\":\"https://huggingface.co/papers/2612.27739\",\"role\":\"collector\"},{\"name\":\"arXiv\",\"url\":\"https://arxiv.org/abs/2612.27739\",\"role\":\"primary_record_check\"}],\"reviewOffsets\":[1,3,7,14],\"remote\":true,\"audioPath\":{\"morning\":\"audio/remote-f9906e84c27e6d77-morning.m4a\",\"evening\":\"audio/remote-f9906e84c27e6d77-evening.m4a\"},\"audioScript\":{\"morning\":[\"骑学新课程，大模型，BSM Atlas: Forces and Matter Beyond the Standard Mo…。先只根据标题预测：它试图解决什么问题？接下来有安静思考时间，请继续注意道路。\",\"本课只复述来源摘要明确表达的内容。文献身份已经交叉核验，但研究结论没有在本系统中独立复现实验。 信息来源是Hugging Face Daily Papers、arXiv。来源摘要如下：Forces and matter are the defining ingredients of the Standard Model and serve as a starting point for classifying its extensions in the BSM Atlas: bsm-atlas.org. Each entry records a theory's gauge algebra, the Lorentz and gauge representations of its matter fields, and their multiplicities, together with references to the papers that study it. To build the atlas, we used AI agents to extract field inventories from all 146,066 papers whose primary arXiv category was hep-ph as of November 2026. The resulting catalogue contains 11,688 distinct theories across 258 gauge algebras. We find that scientific attention is highly concentrated, with the ten most studied theories collectively appearing in two thirds of the 31,307 linked papers. A keyword search of the linked papers' titles and abstracts associates 53.5% of theories with at most one problem and 90.0% with at most one mechanism. The \",\"现在请用自己的话复述。先说问题，再说方法、观点或证据。不确定的地方请明确说不知道，不要补造内容。\",\"最后，请说出一个可能的应用和一个不能越过的边界。今天最值得带走的一句话是：Forces and matter are the defining ingredients of the Standard Model and serve as a starting point for classifying its extensions in the BSM Atlas: bsm-atlas.org.\"],\"evening\":[\"返程主动回忆开始。课程是BSM Atlas: Forces and Matter Beyond the Standard Mo…。请先无提示回忆标题、研究问题和三个关键词。\",\"现在请把知识说成自己的：它讨论了什么，证据来自哪里，目前不能推出什么？请举一个真实使用场景。\",\"开始校准。来源摘要是：Forces and matter are the defining ingredients of the Standard Model and serve as a starting point for classifying its extensions in the BSM Atlas: bsm-atlas.org. Each entry records a theory's gauge algebra, the Lorentz and gauge representations of its matter fields, and their multiplicities, together with references to the papers that study it. To build the atlas, we used AI agents to extract field inventories from all 146,066 papers whose primary arXiv category was hep-ph as of November 2026. The resulting catalogue contains 11,688 distinct theories across 258 gauge algebras. We find that scientific attention is highly concentrated, with the ten most studied theories collectively appearing in two thirds of the 31,307 linked papers. A keyword search of the linked papers' titles and abstracts associates 53.5% of theories with at most one problem and 90.0% with at most one mechanism. The 。请检查自己刚才是否夸大了结论、遗漏了限制，或者把相关关系说成因果关系。\",\"请用一句可验证的话收束，并说出下次仍需查证的问题。本课程结束后，将按一、三、七、十四天安排复习。\"]}}",
+      "e33918123c347a3ae7a3b0a468550314ec6542091bd8bacc652b897eb5733cac",
+      105,
+      "2026-12-20T09:45:07.092Z"
+    ],
+    [
+      "remote-7228ea2de5a0e560",
+      "7228ea2de5a0e560b9af69715d4125a968d1bd68ea4746dc8372afac2b976f6a",
+      "ai",
+      "Training at the Capability Frontier: Self-Improving…",
+      "{\"id\":\"remote-7228ea2de5a0e560\",\"week\":0,\"day\":0,\"track\":\"ai\",\"trackName\":\"大模型\",\"title\":\"Training at the Capability Frontier: Self-Improving…\",\"difficulty\":\"challenge\",\"morning\":[\"3 分钟：只根据标题预测材料想解决什么问题\",\"15 分钟：听取来源摘要与核心概念，区分来源声称与已证实事实\",\"8 分钟：用问题—方法或观点—证据结构复述，不确定处明确说不知道\",\"4 分钟：说出一个可能的应用和一个不能越过的边界\"],\"evening\":[\"5 分钟：不看提示回忆标题、问题和三个关键词\",\"12 分钟：用自己的话解释“Training at the Capability Frontier: Self-Improving…”\",\"8 分钟：对照来源摘要，修正夸大、遗漏和因果倒置\",\"5 分钟：形成一句可验证的结论，并记录下次需要查证的问题\"],\"recallQuestion\":\"不看提示，你能否说明“Training at the Capability Frontier: Self-Improving…”讨论了什么、证据来自哪里、目前不能推出什么？\",\"takeaway\":\"Search lets agents investigate questions beyond their training data by combining evidence across pages.\",\"summary\":\"Search lets agents investigate questions beyond their training data by combining evidence across pages. Post-training can teach agents to retain findings over long searches, judge when the evidence supports an answer, and choose tools and queries to fill gaps. Developing these skills, however, requires repeated, potentially costly searches and questions that remain challenging as the agent improves. We therefore train Cirrus-Search-35B from Qwen3.5-35B-A3B, using its own searches to refine the questions it trains on next. To reduce costs, we build a local environment that approximates live web search over 645 million documents so the agent can generalize to live search. During question synthesis, evidence graphs from hyperlinked Wikipedia articles supply clues, and local searches gauge question difficulty. We propose two synthesis loops for different training stages. A high-throughput lo\",\"verification\":{\"status\":\"metadata_verified\",\"scope\":\"bibliographic_metadata_crosscheck\",\"confidence\":0.95,\"note\":\"本课只复述来源摘要明确表达的内容。文献身份已经交叉核验，但研究结论没有在本系统中独立复现实验。\"},\"sources\":[{\"name\":\"Hugging Face Daily Papers\",\"url\":\"https://huggingface.co/papers/2612.28290\",\"role\":\"collector\"},{\"name\":\"arXiv\",\"url\":\"https://arxiv.org/abs/2612.28290\",\"role\":\"primary_record_check\"}],\"reviewOffsets\":[1,3,7,14],\"remote\":true,\"audioPath\":{\"morning\":\"audio/remote-7228ea2de5a0e560-morning.m4a\",\"evening\":\"audio/remote-7228ea2de5a0e560-evening.m4a\"},\"audioScript\":{\"morning\":[\"骑学新课程，大模型，Training at the Capability Frontier: Self-Improving…。先只根据标题预测：它试图解决什么问题？接下来有安静思考时间，请继续注意道路。\",\"本课只复述来源摘要明确表达的内容。文献身份已经交叉核验，但研究结论没有在本系统中独立复现实验。 信息来源是Hugging Face Daily Papers、arXiv。来源摘要如下：Search lets agents investigate questions beyond their training data by combining evidence across pages. Post-training can teach agents to retain findings over long searches, judge when the evidence supports an answer, and choose tools and queries to fill gaps. Developing these skills, however, requires repeated, potentially costly searches and questions that remain challenging as the agent improves. We therefore train Cirrus-Search-35B from Qwen3.5-35B-A3B, using its own searches to refine the questions it trains on next. To reduce costs, we build a local environment that approximates live web search over 645 million documents so the agent can generalize to live search. During question synthesis, evidence graphs from hyperlinked Wikipedia articles supply clues, and local searches gauge question difficulty. We propose two synthesis loops for different training stages. A high-throughput lo\",\"现在请用自己的话复述。先说问题，再说方法、观点或证据。不确定的地方请明确说不知道，不要补造内容。\",\"最后，请说出一个可能的应用和一个不能越过的边界。今天最值得带走的一句话是：Search lets agents investigate questions beyond their training data by combining evidence across pages.\"],\"evening\":[\"返程主动回忆开始。课程是Training at the Capability Frontier: Self-Improving…。请先无提示回忆标题、研究问题和三个关键词。\",\"现在请把知识说成自己的：它讨论了什么，证据来自哪里，目前不能推出什么？请举一个真实使用场景。\",\"开始校准。来源摘要是：Search lets agents investigate questions beyond their training data by combining evidence across pages. Post-training can teach agents to retain findings over long searches, judge when the evidence supports an answer, and choose tools and queries to fill gaps. Developing these skills, however, requires repeated, potentially costly searches and questions that remain challenging as the agent improves. We therefore train Cirrus-Search-35B from Qwen3.5-35B-A3B, using its own searches to refine the questions it trains on next. To reduce costs, we build a local environment that approximates live web search over 645 million documents so the agent can generalize to live search. During question synthesis, evidence graphs from hyperlinked Wikipedia articles supply clues, and local searches gauge question difficulty. We propose two synthesis loops for different training stages. A high-throughput lo。请检查自己刚才是否夸大了结论、遗漏了限制，或者把相关关系说成因果关系。\",\"请用一句可验证的话收束，并说出下次仍需查证的问题。本课程结束后，将按一、三、七、十四天安排复习。\"]}}",
+      "19b17fffdbd096d6f9c6955cf6fa5afce50aad25df13bc95afbb4f3a50acf1ac",
+      106,
+      "2026-12-20T09:45:07.178Z"
+    ],
+    [
+      "remote-fc5a9ed98f80a47b",
+      "fc5a9ed98f80a47ba9868633ccf550a8587adcde97abbe538a4966f4569fa7c8",
+      "ai",
+      "Benchmarking Embodied Fluid Intelligence",
+      "{\"id\":\"remote-fc5a9ed98f80a47b\",\"week\":0,\"day\":0,\"track\":\"ai\",\"trackName\":\"大模型\",\"title\":\"Benchmarking Embodied Fluid Intelligence\",\"difficulty\":\"foundation\",\"morning\":[\"3 分钟：只根据标题预测材料想解决什么问题\",\"15 分钟：听取来源摘要与核心概念，区分来源声称与已证实事实\",\"8 分钟：用问题—方法或观点—证据结构复述，不确定处明确说不知道\",\"4 分钟：说出一个可能的应用和一个不能越过的边界\"],\"evening\":[\"5 分钟：不看提示回忆标题、问题和三个关键词\",\"12 分钟：用自己的话解释“Benchmarking Embodied Fluid Intelligence”\",\"8 分钟：对照来源摘要，修正夸大、遗漏和因果倒置\",\"5 分钟：形成一句可验证的结论，并记录下次需要查证的问题\"],\"recallQuestion\":\"不看提示，你能否说明“Benchmarking Embodied Fluid Intelligence”讨论了什么、证据来自哪里、目前不能推出什么？\",\"takeaway\":\"We study embodied fluid intelligence, the capacity to efficiently infer and exploit the actionable structure of an unfamiliar environment from first-person perspective in immersive three-dimensional environments.\",\"summary\":\"We study embodied fluid intelligence, the capacity to efficiently infer and exploit the actionable structure of an unfamiliar environment from first-person perspective in immersive three-dimensional environments. We present Flint, a benchmark of 283 physical puzzles staged in immersive environments. The agent perceives each environment from first-person perspective, using vision, with no privileged information. The agent must infer the environment's objective from the layout and appearance of the environment itself -- and then achieve the objective by physically manipulating the environment's mechanisms. Our experimental results indicate that embodied fluid intelligence in frontier models has undergone a dramatic transformation. The success rate of frontier models on Flint went from 25.6% for Claude Opus 4.8 (released in late May 2026) to 98.1% for Gemini 4 Neon (released in November 202\",\"verification\":{\"status\":\"metadata_verified\",\"scope\":\"bibliographic_metadata_crosscheck\",\"confidence\":0.95,\"note\":\"本课只复述来源摘要明确表达的内容。文献身份已经交叉核验，但研究结论没有在本系统中独立复现实验。\"},\"sources\":[{\"name\":\"Hugging Face Daily Papers\",\"url\":\"https://huggingface.co/papers/2612.29393\",\"role\":\"collector\"},{\"name\":\"arXiv\",\"url\":\"https://arxiv.org/abs/2612.29393\",\"role\":\"primary_record_check\"}],\"reviewOffsets\":[1,3,7,14],\"remote\":true,\"audioPath\":{\"morning\":\"audio/remote-fc5a9ed98f80a47b-morning.m4a\",\"evening\":\"audio/remote-fc5a9ed98f80a47b-evening.m4a\"},\"audioScript\":{\"morning\":[\"骑学新课程，大模型，Benchmarking Embodied Fluid Intelligence。先只根据标题预测：它试图解决什么问题？接下来有安静思考时间，请继续注意道路。\",\"本课只复述来源摘要明确表达的内容。文献身份已经交叉核验，但研究结论没有在本系统中独立复现实验。 信息来源是Hugging Face Daily Papers、arXiv。来源摘要如下：We study embodied fluid intelligence, the capacity to efficiently infer and exploit the actionable structure of an unfamiliar environment from first-person perspective in immersive three-dimensional environments. We present Flint, a benchmark of 283 physical puzzles staged in immersive environments. The agent perceives each environment from first-person perspective, using vision, with no privileged information. The agent must infer the environment's objective from the layout and appearance of the environment itself -- and then achieve the objective by physically manipulating the environment's mechanisms. Our experimental results indicate that embodied fluid intelligence in frontier models has undergone a dramatic transformation. The success rate of frontier models on Flint went from 25.6% for Claude Opus 4.8 (released in late May 2026) to 98.1% for Gemini 4 Neon (released in November 202\",\"现在请用自己的话复述。先说问题，再说方法、观点或证据。不确定的地方请明确说不知道，不要补造内容。\",\"最后，请说出一个可能的应用和一个不能越过的边界。今天最值得带走的一句话是：We study embodied fluid intelligence, the capacity to efficiently infer and exploit the actionable structure of an unfamiliar environment from first-person perspective in immersive three-dimensional environments.\"],\"evening\":[\"返程主动回忆开始。课程是Benchmarking Embodied Fluid Intelligence。请先无提示回忆标题、研究问题和三个关键词。\",\"现在请把知识说成自己的：它讨论了什么，证据来自哪里，目前不能推出什么？请举一个真实使用场景。\",\"开始校准。来源摘要是：We study embodied fluid intelligence, the capacity to efficiently infer and exploit the actionable structure of an unfamiliar environment from first-person perspective in immersive three-dimensional environments. We present Flint, a benchmark of 283 physical puzzles staged in immersive environments. The agent perceives each environment from first-person perspective, using vision, with no privileged information. The agent must infer the environment's objective from the layout and appearance of the environment itself -- and then achieve the objective by physically manipulating the environment's mechanisms. Our experimental results indicate that embodied fluid intelligence in frontier models has undergone a dramatic transformation. The success rate of frontier models on Flint went from 25.6% for Claude Opus 4.8 (released in late May 2026) to 98.1% for Gemini 4 Neon (released in November 202。请检查自己刚才是否夸大了结论、遗漏了限制，或者把相关关系说成因果关系。\",\"请用一句可验证的话收束，并说出下次仍需查证的问题。本课程结束后，将按一、三、七、十四天安排复习。\"]}}",
+      "ec8ccf248427c8bf1eb8d623ffca2aa60b03253fe4b9ee73ec4286a3e52212fa",
+      107,
+      "2026-12-20T09:45:07.402Z"
+    ],
+    [
+      "remote-5e365f0bf97d7ba1",
+      "5e365f0bf97d7ba155206fe40f812f667336984051eac3971e10640b5c241769",
+      "ai",
+      "FEAL: The First Exam for Agentic Laboratories",
+      "{\"id\":\"remote-5e365f0bf97d7ba1\",\"week\":0,\"day\":0,\"track\":\"ai\",\"trackName\":\"大模型\",\"title\":\"FEAL: The First Exam for Agentic Laboratories\",\"difficulty\":\"challenge\",\"morning\":[\"3 分钟：只根据标题预测材料想解决什么问题\",\"15 分钟：听取来源摘要与核心概念，区分来源声称与已证实事实\",\"8 分钟：用问题—方法或观点—证据结构复述，不确定处明确说不知道\",\"4 分钟：说出一个可能的应用和一个不能越过的边界\"],\"evening\":[\"5 分钟：不看提示回忆标题、问题和三个关键词\",\"12 分钟：用自己的话解释“FEAL: The First Exam for Agentic Laboratories”\",\"8 分钟：对照来源摘要，修正夸大、遗漏和因果倒置\",\"5 分钟：形成一句可验证的结论，并记录下次需要查证的问题\"],\"recallQuestion\":\"不看提示，你能否说明“FEAL: The First Exam for Agentic Laboratories”讨论了什么、证据来自哪里、目前不能推出什么？\",\"takeaway\":\"AI agents are reshaping scientific discovery by helping scientists generate hypotheses, design experiments, and interpret data.\",\"summary\":\"AI agents are reshaping scientific discovery by helping scientists generate hypotheses, design experiments, and interpret data. In some laboratories, agents now operate equipment and decide what to measure next. That autonomy requires agents to recognize when a measurement has failed. An agent counting cells, for example, might report zero from a blank microscope image without checking whether the stain worked. To evaluate how reliably and safely agents can conduct laboratory experiments on their own, we introduce the First Exam for Agentic Laboratories (FEAL). FEAL tests general scientific and safety competence rather than skill with a specific instrument interface. It evaluates whether agents maintain an evidence-grounded experimental state by selecting informative measurements, detecting compromised data, and stopping safely. We built FEAL's virtual experiments from recorded measureme\",\"verification\":{\"status\":\"metadata_verified\",\"scope\":\"bibliographic_metadata_crosscheck\",\"confidence\":0.95,\"note\":\"本课只复述来源摘要明确表达的内容。文献身份已经交叉核验，但研究结论没有在本系统中独立复现实验。\"},\"sources\":[{\"name\":\"Hugging Face Daily Papers\",\"url\":\"https://huggingface.co/papers/2612.25628\",\"role\":\"collector\"},{\"name\":\"arXiv\",\"url\":\"https://arxiv.org/abs/2612.25628\",\"role\":\"primary_record_check\"}],\"reviewOffsets\":[1,3,7,14],\"remote\":true,\"audioPath\":{\"morning\":\"audio/remote-5e365f0bf97d7ba1-morning.m4a\",\"evening\":\"audio/remote-5e365f0bf97d7ba1-evening.m4a\"},\"audioScript\":{\"morning\":[\"骑学新课程，大模型，FEAL: The First Exam for Agentic Laboratories。先只根据标题预测：它试图解决什么问题？接下来有安静思考时间，请继续注意道路。\",\"本课只复述来源摘要明确表达的内容。文献身份已经交叉核验，但研究结论没有在本系统中独立复现实验。 信息来源是Hugging Face Daily Papers、arXiv。来源摘要如下：AI agents are reshaping scientific discovery by helping scientists generate hypotheses, design experiments, and interpret data. In some laboratories, agents now operate equipment and decide what to measure next. That autonomy requires agents to recognize when a measurement has failed. An agent counting cells, for example, might report zero from a blank microscope image without checking whether the stain worked. To evaluate how reliably and safely agents can conduct laboratory experiments on their own, we introduce the First Exam for Agentic Laboratories (FEAL). FEAL tests general scientific and safety competence rather than skill with a specific instrument interface. It evaluates whether agents maintain an evidence-grounded experimental state by selecting informative measurements, detecting compromised data, and stopping safely. We built FEAL's virtual experiments from recorded measureme\",\"现在请用自己的话复述。先说问题，再说方法、观点或证据。不确定的地方请明确说不知道，不要补造内容。\",\"最后，请说出一个可能的应用和一个不能越过的边界。今天最值得带走的一句话是：AI agents are reshaping scientific discovery by helping scientists generate hypotheses, design experiments, and interpret data.\"],\"evening\":[\"返程主动回忆开始。课程是FEAL: The First Exam for Agentic Laboratories。请先无提示回忆标题、研究问题和三个关键词。\",\"现在请把知识说成自己的：它讨论了什么，证据来自哪里，目前不能推出什么？请举一个真实使用场景。\",\"开始校准。来源摘要是：AI agents are reshaping scientific discovery by helping scientists generate hypotheses, design experiments, and interpret data. In some laboratories, agents now operate equipment and decide what to measure next. That autonomy requires agents to recognize when a measurement has failed. An agent counting cells, for example, might report zero from a blank microscope image without checking whether the stain worked. To evaluate how reliably and safely agents can conduct laboratory experiments on their own, we introduce the First Exam for Agentic Laboratories (FEAL). FEAL tests general scientific and safety competence rather than skill with a specific instrument interface. It evaluates whether agents maintain an evidence-grounded experimental state by selecting informative measurements, detecting compromised data, and stopping safely. We built FEAL's virtual experiments from recorded measureme。请检查自己刚才是否夸大了结论、遗漏了限制，或者把相关关系说成因果关系。\",\"请用一句可验证的话收束，并说出下次仍需查证的问题。本课程结束后，将按一、三、七、十四天安排复习。\"]}}",
+      "de35fc4cedad3664f849e4b0d5023e33cf6950ac1e8aee2be1ba7d8db28803c3",
+      108,
+      "2026-12-20T09:45:07.488Z"
+    ],
+    [
+      "remote-a17021f6797042bb",
+      "a17021f6797042bbac7e6556300f37e0f5bd5bd4226adc00a079bff2fb38fc37",
+      "psychology",
+      "Mental Accounting and Herding Behavior in Household…",
+      "{\"id\":\"remote-a17021f6797042bb\",\"week\":0,\"day\":0,\"track\":\"psychology\",\"trackName\":\"心理学\",\"title\":\"Mental Accounting and Herding Behavior in Household…\",\"difficulty\":\"challenge\",\"morning\":[\"3 分钟：只根据标题预测材料想解决什么问题\",\"15 分钟：听取来源摘要与核心概念，区分来源声称与已证实事实\",\"8 分钟：用问题—方法或观点—证据结构复述，不确定处明确说不知道\",\"4 分钟：说出一个可能的应用和一个不能越过的边界\"],\"evening\":[\"5 分钟：不看提示回忆标题、问题和三个关键词\",\"12 分钟：用自己的话解释“Mental Accounting and Herding Behavior in Household…”\",\"8 分钟：对照来源摘要，修正夸大、遗漏和因果倒置\",\"5 分钟：形成一句可验证的结论，并记录下次需要查证的问题\"],\"recallQuestion\":\"不看提示，你能否说明“Mental Accounting and Herding Behavior in Household…”讨论了什么、证据来自哪里、目前不能推出什么？\",\"takeaway\":\"Household financial decisions often deviate from the assumptions of fully rational and fungible resource allocation.\",\"summary\":\"Household financial decisions often deviate from the assumptions of fully rational and fungible resource allocation. Such deviation could be especially relevant to developing nations like India, as financial decisions are influenced by cognitive biases, social factors, and variations in financial skills among households. This study employed a systematic literature review to explore the joint role of mental accounting (MA) and herding behaviour (HB) in household savings, debt management, and investment decisions. The study is based on the approach of synthesizing the empirical, experimental, and theoretical literature to determine the mechanisms through which MA and HB affect household's financial decisions and to explore the conditioning effect of financial literacy and socio-demographic factors according to PRISMA 2020 guidelines. The synthesis suggests that mental accounting may serve \",\"verification\":{\"status\":\"metadata_verified\",\"scope\":\"bibliographic_metadata_crosscheck\",\"confidence\":0.95,\"note\":\"本课只复述来源摘要明确表达的内容。文献身份已经交叉核验，但研究结论没有在本系统中独立复现实验。\"},\"sources\":[{\"name\":\"OpenAlex\",\"url\":\"https://openalex.org/W7252934637\",\"role\":\"collector\"},{\"name\":\"Crossref\",\"url\":\"https://doi.org/10.66348/jefa.26.a134\",\"role\":\"independent_metadata_check\"}],\"reviewOffsets\":[1,3,7,14],\"remote\":true,\"audioPath\":{\"morning\":\"audio/remote-a17021f6797042bb-morning.m4a\",\"evening\":\"audio/remote-a17021f6797042bb-evening.m4a\"},\"audioScript\":{\"morning\":[\"骑学新课程，心理学，Mental Accounting and Herding Behavior in Household…。先只根据标题预测：它试图解决什么问题？接下来有安静思考时间，请继续注意道路。\",\"本课只复述来源摘要明确表达的内容。文献身份已经交叉核验，但研究结论没有在本系统中独立复现实验。 信息来源是OpenAlex、Crossref。来源摘要如下：Household financial decisions often deviate from the assumptions of fully rational and fungible resource allocation. Such deviation could be especially relevant to developing nations like India, as financial decisions are influenced by cognitive biases, social factors, and variations in financial skills among households. This study employed a systematic literature review to explore the joint role of mental accounting (MA) and herding behaviour (HB) in household savings, debt management, and investment decisions. The study is based on the approach of synthesizing the empirical, experimental, and theoretical literature to determine the mechanisms through which MA and HB affect household's financial decisions and to explore the conditioning effect of financial literacy and socio-demographic factors according to PRISMA 2020 guidelines. The synthesis suggests that mental accounting may serve \",\"现在请用自己的话复述。先说问题，再说方法、观点或证据。不确定的地方请明确说不知道，不要补造内容。\",\"最后，请说出一个可能的应用和一个不能越过的边界。今天最值得带走的一句话是：Household financial decisions often deviate from the assumptions of fully rational and fungible resource allocation.\"],\"evening\":[\"返程主动回忆开始。课程是Mental Accounting and Herding Behavior in Household…。请先无提示回忆标题、研究问题和三个关键词。\",\"现在请把知识说成自己的：它讨论了什么，证据来自哪里，目前不能推出什么？请举一个真实使用场景。\",\"开始校准。来源摘要是：Household financial decisions often deviate from the assumptions of fully rational and fungible resource allocation. Such deviation could be especially relevant to developing nations like India, as financial decisions are influenced by cognitive biases, social factors, and variations in financial skills among households. This study employed a systematic literature review to explore the joint role of mental accounting (MA) and herding behaviour (HB) in household savings, debt management, and investment decisions. The study is based on the approach of synthesizing the empirical, experimental, and theoretical literature to determine the mechanisms through which MA and HB affect household's financial decisions and to explore the conditioning effect of financial literacy and socio-demographic factors according to PRISMA 2020 guidelines. The synthesis suggests that mental accounting may serve 。请检查自己刚才是否夸大了结论、遗漏了限制，或者把相关关系说成因果关系。\",\"请用一句可验证的话收束，并说出下次仍需查证的问题。本课程结束后，将按一、三、七、十四天安排复习。\"]}}",
+      "8790a921e33ad2441da6c60ea7fb9c7e963fb79be65692f8dce7ac49d62fa412",
+      109,
+      "2026-12-20T09:45:09.048Z"
+    ],
+    [
+      "remote-8a091f08ec4ef485",
+      "8a091f08ec4ef485070942849b592abe23ae580b6a646d91c475176fe2892dd7",
+      "psychology",
+      "Positive Attitude and Positive Thinking as Predicto…",
+      "{\"id\":\"remote-8a091f08ec4ef485\",\"week\":0,\"day\":0,\"track\":\"psychology\",\"trackName\":\"心理学\",\"title\":\"Positive Attitude and Positive Thinking as Predicto…\",\"difficulty\":\"challenge\",\"morning\":[\"3 分钟：只根据标题预测材料想解决什么问题\",\"15 分钟：听取来源摘要与核心概念，区分来源声称与已证实事实\",\"8 分钟：用问题—方法或观点—证据结构复述，不确定处明确说不知道\",\"4 分钟：说出一个可能的应用和一个不能越过的边界\"],\"evening\":[\"5 分钟：不看提示回忆标题、问题和三个关键词\",\"12 分钟：用自己的话解释“Positive Attitude and Positive Thinking as Predicto…”\",\"8 分钟：对照来源摘要，修正夸大、遗漏和因果倒置\",\"5 分钟：形成一句可验证的结论，并记录下次需要查证的问题\"],\"recallQuestion\":\"不看提示，你能否说明“Positive Attitude and Positive Thinking as Predicto…”讨论了什么、证据来自哪里、目前不能推出什么？\",\"takeaway\":\"The study examined the correlation of positive attitudes (PA) and positive thinking (PT) as two positive psychology constructs with the social adjustment (SA) of persons with adventitious disabilities (PwADs) in Lagos State, Nigeria.\",\"summary\":\"The study examined the correlation of positive attitudes (PA) and positive thinking (PT) as two positive psychology constructs with the social adjustment (SA) of persons with adventitious disabilities (PwADs) in Lagos State, Nigeria. The study adopted a correlational research design. Seventy-two PwADs from five divisions of Lagos State participated in the study using a purposive sampling technique, 61.11% of whom were male and aged between 25 and 65 years. The Life Attitude Scale (adapted), PT Assessment Scale, and Work and Social Adjustment Scale were three instruments used for data collection; alongside, a demographic questionnaire captured age, gender, onset, and nature of disabilities. The data were analysed using Pearson’s product-moment correlation and multiple regression analysis. The results showed a significant positive correlation between PA and SA (r = 0.604, P 0.05). Jointly,\",\"verification\":{\"status\":\"metadata_verified\",\"scope\":\"bibliographic_metadata_crosscheck\",\"confidence\":0.95,\"note\":\"本课只复述来源摘要明确表达的内容。文献身份已经交叉核验，但研究结论没有在本系统中独立复现实验。\"},\"sources\":[{\"name\":\"OpenAlex\",\"url\":\"https://openalex.org/W7253008468\",\"role\":\"collector\"},{\"name\":\"Crossref\",\"url\":\"https://doi.org/10.57197/jdr-2026-1057\",\"role\":\"independent_metadata_check\"}],\"reviewOffsets\":[1,3,7,14],\"remote\":true,\"audioPath\":{\"morning\":\"audio/remote-8a091f08ec4ef485-morning.m4a\",\"evening\":\"audio/remote-8a091f08ec4ef485-evening.m4a\"},\"audioScript\":{\"morning\":[\"骑学新课程，心理学，Positive Attitude and Positive Thinking as Predicto…。先只根据标题预测：它试图解决什么问题？接下来有安静思考时间，请继续注意道路。\",\"本课只复述来源摘要明确表达的内容。文献身份已经交叉核验，但研究结论没有在本系统中独立复现实验。 信息来源是OpenAlex、Crossref。来源摘要如下：The study examined the correlation of positive attitudes (PA) and positive thinking (PT) as two positive psychology constructs with the social adjustment (SA) of persons with adventitious disabilities (PwADs) in Lagos State, Nigeria. The study adopted a correlational research design. Seventy-two PwADs from five divisions of Lagos State participated in the study using a purposive sampling technique, 61.11% of whom were male and aged between 25 and 65 years. The Life Attitude Scale (adapted), PT Assessment Scale, and Work and Social Adjustment Scale were three instruments used for data collection; alongside, a demographic questionnaire captured age, gender, onset, and nature of disabilities. The data were analysed using Pearson’s product-moment correlation and multiple regression analysis. The results showed a significant positive correlation between PA and SA (r = 0.604, P 0.05). Jointly,\",\"现在请用自己的话复述。先说问题，再说方法、观点或证据。不确定的地方请明确说不知道，不要补造内容。\",\"最后，请说出一个可能的应用和一个不能越过的边界。今天最值得带走的一句话是：The study examined the correlation of positive attitudes (PA) and positive thinking (PT) as two positive psychology constructs with the social adjustment (SA) of persons with adventitious disabilities (PwADs) in Lagos State, Nigeria.\"],\"evening\":[\"返程主动回忆开始。课程是Positive Attitude and Positive Thinking as Predicto…。请先无提示回忆标题、研究问题和三个关键词。\",\"现在请把知识说成自己的：它讨论了什么，证据来自哪里，目前不能推出什么？请举一个真实使用场景。\",\"开始校准。来源摘要是：The study examined the correlation of positive attitudes (PA) and positive thinking (PT) as two positive psychology constructs with the social adjustment (SA) of persons with adventitious disabilities (PwADs) in Lagos State, Nigeria. The study adopted a correlational research design. Seventy-two PwADs from five divisions of Lagos State participated in the study using a purposive sampling technique, 61.11% of whom were male and aged between 25 and 65 years. The Life Attitude Scale (adapted), PT Assessment Scale, and Work and Social Adjustment Scale were three instruments used for data collection; alongside, a demographic questionnaire captured age, gender, onset, and nature of disabilities. The data were analysed using Pearson’s product-moment correlation and multiple regression analysis. The results showed a significant positive correlation between PA and SA (r = 0.604, P 0.05). Jointly,。请检查自己刚才是否夸大了结论、遗漏了限制，或者把相关关系说成因果关系。\",\"请用一句可验证的话收束，并说出下次仍需查证的问题。本课程结束后，将按一、三、七、十四天安排复习。\"]}}",
+      "bdb168f2ae1d25ea242bf1014bcdc35f6d4c4d067176f7729898cf3db5fa7410",
+      110,
+      "2026-12-20T09:45:09.262Z"
+    ],
+    [
+      "remote-1471b8727800cd4e",
+      "1471b8727800cd4ed46cee4456d97acc995d02749a78ed038afdc29a1ba9dbd0",
+      "psychology",
+      "Impulsivity management capability: a longitudinal c…",
+      "{\"id\":\"remote-1471b8727800cd4e\",\"week\":0,\"day\":0,\"track\":\"psychology\",\"trackName\":\"心理学\",\"title\":\"Impulsivity management capability: a longitudinal c…\",\"difficulty\":\"challenge\",\"morning\":[\"3 分钟：只根据标题预测材料想解决什么问题\",\"15 分钟：听取来源摘要与核心概念，区分来源声称与已证实事实\",\"8 分钟：用问题—方法或观点—证据结构复述，不确定处明确说不知道\",\"4 分钟：说出一个可能的应用和一个不能越过的边界\"],\"evening\":[\"5 分钟：不看提示回忆标题、问题和三个关键词\",\"12 分钟：用自己的话解释“Impulsivity management capability: a longitudinal c…”\",\"8 分钟：对照来源摘要，修正夸大、遗漏和因果倒置\",\"5 分钟：形成一句可验证的结论，并记录下次需要查证的问题\"],\"recallQuestion\":\"不看提示，你能否说明“Impulsivity management capability: a longitudinal c…”讨论了什么、证据来自哪里、目前不能推出什么？\",\"takeaway\":\"Purpose This paper investigates how the impulsive behavior of a neurodivergent entrepreneur can influence the actualization of key entrepreneurial opportunity beliefs over time.\",\"summary\":\"Purpose This paper investigates how the impulsive behavior of a neurodivergent entrepreneur can influence the actualization of key entrepreneurial opportunity beliefs over time. Prior literature often frames actualization as a strategic and calculated process. However, research highlights that this process may differ for entrepreneurs with neurodivergent traits who may be excluded due to perceived differences between them and other entrepreneurs. Design/methodology/approach This study uses a unique longitudinal dataset encompassing the 31-year history of an entrepreneur (Ben), with Attention-Deficit Hyperactivity Disorder (ADHD) tendencies, and the evolution of his information technology (IT) ventures. The case study comprised semi-structured interviews, client contracts, ownership documentation and onsite observation. Process theorizing was used to examine the nature of the entrepreneur\",\"verification\":{\"status\":\"metadata_verified\",\"scope\":\"bibliographic_metadata_crosscheck\",\"confidence\":0.95,\"note\":\"本课只复述来源摘要明确表达的内容。文献身份已经交叉核验，但研究结论没有在本系统中独立复现实验。\"},\"sources\":[{\"name\":\"OpenAlex\",\"url\":\"https://openalex.org/W7252669368\",\"role\":\"collector\"},{\"name\":\"Crossref\",\"url\":\"https://doi.org/10.1108/ijebr-10-2025-1554\",\"role\":\"independent_metadata_check\"}],\"reviewOffsets\":[1,3,7,14],\"remote\":true,\"audioPath\":{\"morning\":\"audio/remote-1471b8727800cd4e-morning.m4a\",\"evening\":\"audio/remote-1471b8727800cd4e-evening.m4a\"},\"audioScript\":{\"morning\":[\"骑学新课程，心理学，Impulsivity management capability: a longitudinal c…。先只根据标题预测：它试图解决什么问题？接下来有安静思考时间，请继续注意道路。\",\"本课只复述来源摘要明确表达的内容。文献身份已经交叉核验，但研究结论没有在本系统中独立复现实验。 信息来源是OpenAlex、Crossref。来源摘要如下：Purpose This paper investigates how the impulsive behavior of a neurodivergent entrepreneur can influence the actualization of key entrepreneurial opportunity beliefs over time. Prior literature often frames actualization as a strategic and calculated process. However, research highlights that this process may differ for entrepreneurs with neurodivergent traits who may be excluded due to perceived differences between them and other entrepreneurs. Design/methodology/approach This study uses a unique longitudinal dataset encompassing the 31-year history of an entrepreneur (Ben), with Attention-Deficit Hyperactivity Disorder (ADHD) tendencies, and the evolution of his information technology (IT) ventures. The case study comprised semi-structured interviews, client contracts, ownership documentation and onsite observation. Process theorizing was used to examine the nature of the entrepreneur\",\"现在请用自己的话复述。先说问题，再说方法、观点或证据。不确定的地方请明确说不知道，不要补造内容。\",\"最后，请说出一个可能的应用和一个不能越过的边界。今天最值得带走的一句话是：Purpose This paper investigates how the impulsive behavior of a neurodivergent entrepreneur can influence the actualization of key entrepreneurial opportunity beliefs over time.\"],\"evening\":[\"返程主动回忆开始。课程是Impulsivity management capability: a longitudinal c…。请先无提示回忆标题、研究问题和三个关键词。\",\"现在请把知识说成自己的：它讨论了什么，证据来自哪里，目前不能推出什么？请举一个真实使用场景。\",\"开始校准。来源摘要是：Purpose This paper investigates how the impulsive behavior of a neurodivergent entrepreneur can influence the actualization of key entrepreneurial opportunity beliefs over time. Prior literature often frames actualization as a strategic and calculated process. However, research highlights that this process may differ for entrepreneurs with neurodivergent traits who may be excluded due to perceived differences between them and other entrepreneurs. Design/methodology/approach This study uses a unique longitudinal dataset encompassing the 31-year history of an entrepreneur (Ben), with Attention-Deficit Hyperactivity Disorder (ADHD) tendencies, and the evolution of his information technology (IT) ventures. The case study comprised semi-structured interviews, client contracts, ownership documentation and onsite observation. Process theorizing was used to examine the nature of the entrepreneur。请检查自己刚才是否夸大了结论、遗漏了限制，或者把相关关系说成因果关系。\",\"请用一句可验证的话收束，并说出下次仍需查证的问题。本课程结束后，将按一、三、七、十四天安排复习。\"]}}",
+      "5af6c66f2d9469808ef768ea932fdc7f518622c6cea11ad6585b8fb24ae4bf5d",
+      111,
+      "2026-12-20T09:45:09.341Z"
     ]
   ]
 }
