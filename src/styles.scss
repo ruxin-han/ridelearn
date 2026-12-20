@@ -32,6 +32,7 @@ button::after { border: 0; }
 .session-time { width: 52px; flex: 0 0 52px; text-align: center; color: $orange; }.session-time text { display: block; font-size: 10px; font-weight: 700; }.time-large { font-family: Georgia, serif; font-size: 30px !important; line-height: 1; }
 .session-main { flex: 1; min-width: 0; }.session-main text { display: block; }.session-tag { color: $orange; font-size: 10px; font-weight: 800; letter-spacing: 1px; }.session-title { margin: 7px 0 5px; font-weight: 800; font-size: 16px; }.session-desc { font-size: 11px; line-height: 1.5; color: #697069; }
 .round-play { width: 44px; height: 44px; flex: 0 0 44px; border-radius: 50%; background: $orange; color: white; font-size: 15px; padding-left: 3px; }.round-play.dark { background: $green; }
+.play-mark { width: 0; height: 0; border-style: solid; border-width: 7px 0 7px 12px; border-color: transparent transparent transparent currentColor; }
 .recall-card { position: relative; margin-top: 26px; padding: 26px 20px 20px; border: 1px solid $ink; border-radius: 20px; background: #faf7f0; }
 .quote-mark { position: absolute; top: -18px; right: 20px; font-family: Georgia, serif; font-size: 70px; color: #dbcbb7; }.recall-label { display: block; font-size: 10px; color: $orange; font-weight: 900; letter-spacing: 1px; }.recall-question { display: block; margin: 13px 0 18px; padding-right: 20px; font-family: Georgia, "STSong", serif; font-size: 18px; line-height: 1.55; font-weight: 700; }.recall-actions { display: flex; align-items: stretch; justify-content: center; gap: 8px; }.recall-actions button { flex: 1; min-height: 38px; border-radius: 10px; background: #e9e3d7; font-size: 11px; font-weight: 700; }
 .page-intro { padding: 14px 4px 20px; }.page-title { display: block; margin: 12px 0 10px; font-family: Georgia, "STSong", serif; font-size: 31px; line-height: 1.25; font-weight: 700; }.page-desc { display: block; max-width: 520px; color: #667068; font-size: 13px; line-height: 1.7; }
@@ -82,3 +83,97 @@ button::after { border: 0; }
 .briefing-panel { padding: 17px; border-radius: 18px; background: #e3e9e4; }.briefing-head { display: flex; justify-content: space-between; align-items: baseline; }.briefing-head text:first-child { font-family: Georgia, "STSong", serif; font-size: 18px; font-weight: 700; }.briefing-head text:last-child { color: #718078; font-size: 9px; }.briefing-note { display: block; margin: 9px 0 12px; color: #637068; font-size: 10px; line-height: 1.55; }.briefing-item { width: 100%; margin-top: 7px; padding: 12px; text-align: left; border-radius: 12px; background: #f8f6ef; }.briefing-item.model { background: #d6e0da; }.briefing-item text { display: block; }.briefing-kind { color: $orange; font-size: 8px; font-weight: 900; letter-spacing: 1px; }.briefing-title { margin-top: 5px; font-size: 12px; font-weight: 800; line-height: 1.4; }.briefing-summary { margin-top: 5px; color: #68716b; font-size: 9px; line-height: 1.45; }.briefing-advice { display: block; margin-top: 7px; font-size: 10px; line-height: 1.5; }
 .briefing-item { flex-direction: column; align-items: flex-start; justify-content: flex-start; }
 @media (min-width: 650px) { .page { padding-left: 28px; padding-right: 28px; }.hero-card { min-height: 260px; }.principle-grid { grid-template-columns: repeat(3, 1fr); } }
+
+.ride-heading { align-items: center; gap: 9px; flex-wrap: wrap; }
+.ride-heading .section-meta { margin-right: auto; }
+.voice-shortcut, .voice-entry, .voice-option, .voice-apply, .voice-sheet .modal-close {
+  display: flex; align-items: center; justify-content: center; margin: 0;
+  padding: 0; line-height: 1.4;
+}
+.voice-shortcut {
+  min-height: 38px; padding: 0 13px; gap: 6px; border-radius: 20px;
+  background: #dfe7df; color: #345845; font: 700 13px/1.4 sans-serif;
+}
+.voice-shortcut text { font-size: 19px; }
+.voice-entry {
+  width: 100%; min-height: 76px; margin-bottom: 16px; gap: 12px; padding: 12px 16px;
+  color: $ink; background: #faf8f1; border: 1px solid rgba(23,35,29,.12); border-radius: 18px;
+}
+.voice-bars, .sample-play {
+  flex: none; width: 38px; height: 38px; border-radius: 50%; background: $green;
+  display: flex; align-items: center; justify-content: center; gap: 2px; color: white;
+}
+.voice-bars view { background: white; width: 2px; height: 6px; border-radius: 2px; }
+.voice-bars view:nth-child(2) { height: 14px; }
+.voice-bars view:nth-child(3) { height: 20px; }
+.voice-bars view:nth-child(4) { height: 11px; }
+.voice-entry-title { flex: 1; text-align: left; }
+.voice-entry-title text { display: block; font-size: 16px; font-weight: 700; }
+.voice-entry-title text + text { font-size: 12px; font-weight: 400; color: #616b63; margin-top: 4px; }
+.voice-current { font-size: 13px; color: $green; font-weight: 700; }
+.voice-heading { color: $ink; font: 700 24px/1.4 Georgia, "STSong", serif; }
+.voice-note, .voice-warning { display: block; font-size: 13px; line-height: 1.65; color: #566158; margin: 16px 0; }
+.voice-warning { color: #a13e21; }
+.voice-option {
+  width: 100%; min-height: 68px; padding: 12px 14px; gap: 10px; margin-top: 10px;
+  border: 1px solid #dcd9cf; border-radius: 16px; color: $ink; background: #fffdf7;
+}
+.voice-option.chosen { border-color: $green; background: #e6ede5; }
+.sample-play .play-mark { margin-left: 3px; border-width: 6px 0 6px 10px; }
+.sample-stop { width: 11px; height: 11px; border-radius: 2px; background: white; }
+.voice-name { font-size: 16px; font-weight: 700; }
+.voice-badge { font-size: 11px; padding: 3px 7px; border-radius: 6px; color: white; background: $green; }
+.sample-action { margin-left: auto; font-size: 13px; color: #345845; font-weight: 700; }
+.primary-button.voice-apply { font-size: 16px; }
+.primary-button.voice-apply[disabled] { color: #626b62; background: #e6e5dd; }
+@media (max-width: 360px) {
+  .voice-entry, .voice-option { gap: 7px; padding: 10px; }
+  .voice-sheet { padding-left: 16px; padding-right: 16px; }
+  .voice-name { font-size: 15px; }
+}
+
+/* #ifdef MP-WEIXIN */
+/* Let the two bars take their measured space outside the scrolling area. */
+.app-shell {
+  --bottom-inset: max(var(--wx-bottom, 0px), env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+.topbar, .tabbar { position: static; flex: none; height: auto; transform: none; }
+.topbar {
+  min-height: var(--wx-clear, 96px);
+  padding: var(--wx-nav-top, 96px) var(--wx-nav-right, 18px) 8px 18px;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.eyebrow { font-size: 9px; letter-spacing: 1.2px; line-height: 12px; }
+.brand { margin-top: 0; font-size: 24px; line-height: 30px; }
+.streak { flex: none; white-space: nowrap; padding: 6px 10px; min-height: 32px; }
+.content { height: 0; min-height: 0; flex: 1; }
+.page { padding-top: 16px; }
+.bottom-spacer { height: 24px; }
+.tabbar { align-items: center; padding: 9px 12px calc(9px + var(--bottom-inset)); }
+.tab { flex: 1; min-height: 44px; justify-content: center; }
+.hero-copy { max-width: 100%; }
+.hero-title { max-width: 8em; font-size: 26px; }
+.hero-sub { display: block; margin-right: 80px; overflow-wrap: anywhere; }
+.progress-ring { z-index: 1; }
+@media (max-width: 350px) {
+  .topbar { padding-left: 14px; gap: 6px; }
+  .eyebrow { letter-spacing: .5px; }
+  .streak { gap: 4px; padding: 6px 8px; font-size: 12px; }
+  .session-card { gap: 10px; padding-inline: 12px; }
+  .session-title { font-size: 15px; }
+  .safety-icon { flex-shrink: 0; }
+}
+.ride-overlay {
+  border-top: var(--wx-clear, 96px) solid $ink;
+  padding-top: 0;
+  padding-bottom: var(--bottom-inset);
+}
+.coach-overlay { padding-top: var(--wx-clear, 96px); padding-bottom: calc(18px + var(--bottom-inset)); }
+.modal-mask { padding-top: var(--wx-clear, 96px); }
+.lesson-modal { max-height: min(82vh, 100%); padding-bottom: calc(28px + var(--bottom-inset)); }
+/* #endif */

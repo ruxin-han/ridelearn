@@ -1,4 +1,4 @@
-import { builtinAudioPlan, BUILTIN_DURATION } from '../data/builtinAudioPlan'
+import { audioPackage, builtinAudioPlan, BUILTIN_DURATION, type Narrator } from '../data/builtinAudioPlan'
 import { cloudEnabled, fetchCloudAudio } from './wechatCloud'
 
 type Session = 'morning' | 'evening'
@@ -7,6 +7,7 @@ type Inner = ReturnType<typeof uni.createInnerAudioContext>
 type Mode = 'background' | 'packaged' | 'download'
 export type PlaybackState = 'loading' | 'playing' | 'practice' | 'paused' | 'error'
 export interface BackgroundAudioCallbacks {
+  onOriginalFallback?: () => void
   onState?: (state: PlaybackState, mode: Mode, message?: string) => void
   onTimeUpdate?: (seconds: number, duration: number) => void
   onEnded?: () => void
@@ -36,17 +37,19 @@ function getManager() {
 // preDownloadSubpackage is for worker packages, not ordinary page packages.
 declare const require: { async?: (path: string) => Promise<unknown> }
 // #endif
-async function loadWeek(day: number): Promise<void> {
+async function loadAudioPackage(day: number, voice: Narrator): Promise<void> {
   // #ifdef MP-WEIXIN
-  const week = Math.ceil(day / 7)
+  const name = audioPackage(day, voice)
   const platform = uni as unknown as { loadSubPackage?: (options: object) => void }
   if (typeof require !== 'undefined' && typeof require.async === 'function') {
     try {
-      switch (week) {
-        case 1: await require.async('../week-1/static/ready.js'); break
-        case 2: await require.async('../week-2/static/ready.js'); break
-        case 3: await require.async('../week-3/static/ready.js'); break
-        case 4: await require.async('../week-4/static/ready.js'); break
+      switch (name) {
+        case 'week-1': await require.async('../week-1/static/ready.js'); break
+        case 'week-2': await require.async('../week-2/static/ready.js'); break
+        case 'week-3': await require.async('../week-3/static/ready.js'); break
+        case 'week-4': await require.async('../week-4/static/ready.js'); break
+        case 'voice-1': await require.async('../voice-1/static/ready.js'); break
+        case 'voice-2': await require.async('../voice-2/static/ready.js'); break
       }
       return
     } catch (error) {
@@ -55,7 +58,7 @@ async function loadWeek(day: number): Promise<void> {
   }
   return new Promise((resolve, reject) => {
     if (!platform.loadSubPackage) return resolve()
-    platform.loadSubPackage({ name: 'week-' + week, success: () => resolve(), fail: reject })
+    platform.loadSubPackage({ name, success: () => resolve(), fail: reject })
   })
   // #endif
   // #ifndef MP-WEIXIN
@@ -81,7 +84,7 @@ class LessonPlayer {
   private plan: ReturnType<typeof builtinAudioPlan> = []
 
   constructor(private day: number, private session: Session, private title: string,
-    private callbacks: BackgroundAudioCallbacks, private remote: boolean) {}
+    private callbacks: BackgroundAudioCallbacks, private remote: boolean, private voice: Narrator) {}
 
   private status(state: PlaybackState, message?: string) {
     this.state = state
@@ -220,6 +223,7 @@ class LessonPlayer {
             return
           }
           this.cloudFile = file
+          if (this.voice === 'deep' && file.voice !== 'deep') this.callbacks.onOriginalFallback?.()
           this.playInner(file.path, resumeAt)
         }).catch(() => this.fallback('云端音频加载失败'))
         return
@@ -237,8 +241,8 @@ class LessonPlayer {
       } catch { this.fallback('下载不可用') }
       return
     }
-    this.plan = builtinAudioPlan(this.day, this.session)
-    loadWeek(this.day).then(() => {
+    this.plan = builtinAudioPlan(this.day, this.session, this.voice)
+    loadAudioPackage(this.day, this.voice).then(() => {
       if (active !== this || this.state === 'error') return
       this.playClip(this.plan.filter(c => c.at <= resumeAt).length - 1)
     }).catch(() => this.fallback('分包加载失败'))
@@ -331,12 +335,11 @@ class LessonPlayer {
 }
 
 export function playBackgroundLesson(day: number, session: Session, title: string,
-  callbacks: BackgroundAudioCallbacks, remoteUrl?: string, remote = day > 28) {
+  callbacks: BackgroundAudioCallbacks, remoteUrl?: string, remote = day > 28, voice: Narrator = 'original') {
   stopBackgroundLesson()
   const base = String(import.meta.env.VITE_KNOWLEDGE_API_BASE || '').replace(/\/$/, '')
-  const path = '/week-' + Math.ceil(day / 7) + '/static/audio/day-' + day + '-' + session + '.m4a'
-  const url = remote ? remoteUrl : base && base + path
-  active = new LessonPlayer(day, session, title, callbacks, remote)
+  const url = remote ? remoteUrl : base && base + builtinAudioPlan(day, session, voice)[0].path
+  active = new LessonPlayer(day, session, title, callbacks, remote, voice)
   active.start(url && /^https:\/\//i.test(url) ? url : '')
 }
 

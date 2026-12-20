@@ -101,28 +101,68 @@ function harness(t, testBase = 'https://audio.example.test/') {
   const run = {
     api, uni, cloud, require, manager, packages, downloads, clips, states, times, tick, completed: 0,
     get status() { return states.at(-1)?.[0] },
-    start(day = 1, session = 'morning', url) {
+    start(day = 1, session = 'morning', url, voice) {
       api.playBackgroundLesson(day, session, '练习', {
+        onOriginalFallback: () => { run.usedOriginal = true },
         onState: (...values) => states.push(values),
         onTimeUpdate: (...values) => times.push(values),
         onEnded: () => { run.completed++ }
-      }, url)
+      }, url, undefined, voice)
     },
     async load() { packages.at(-1).success(); await flush(); return clips.at(-1) }
   }
   return run
 }
 
-test('all 56 built-in plans are ordered and reference nonempty packaged audio', () => {
+test('both narrators use the same 56 schedules and switch all but the English recordings', () => {
   for (let day = 1; day <= 28; day++) {
     for (const session of ['morning', 'evening']) {
       const clips = plan.builtinAudioPlan(day, session)
+      const alternate = plan.builtinAudioPlan(day, session, 'deep')
+      assert.equal(alternate.length, clips.length)
       assert.equal(clips[0].at, 0)
       for (const [i, clip] of clips.entries()) {
         assert(clip.at < 1800 && (i === 0 || clip.at > clips[i - 1].at))
         assert(statSync(new URL('../src' + clip.path, import.meta.url)).size > 0)
+        const other = alternate[i]
+        assert.equal(other.at, clip.at)
+        assert.equal(other.path === clip.path, clip.path === '/static/audio/english.m4a')
+        assert.equal(other.path.split('/').pop(), clip.path.split('/').pop())
+        assert(statSync(new URL('../src' + other.path, import.meta.url)).size > 0)
       }
     }
+  }
+})
+
+test('male narration uses matching network and packaged tracks across the day 14/15 boundary', async t => {
+  const h = harness(t)
+  for (const day of [1, 14, 15, 28]) {
+    const name = day <= 14 ? 'voice-1' : 'voice-2'
+    const path = '/' + name + '/static/audio/day-' + day + '-evening.m4a'
+    h.start(day, 'evening', undefined, 'deep')
+    assert.equal(h.manager.src, 'https://audio.example.test' + path)
+    h.manager.Error()
+    assert.equal(h.packages.at(-1).name, name)
+    const intro = await h.load()
+    assert.equal(intro.src, path)
+    intro.advance(10, 10)
+    intro.Ended()
+    h.tick(18000)
+    assert.equal(h.clips.at(-1).src, '/static/deep/ready.m4a')
+  }
+  assert.equal(h.completed, 0)
+})
+
+test('a legacy cloud recording reports original narration without changing the selected voice', async t => {
+  const h = harness(t)
+  h.cloud.cloudEnabled = () => true
+  for (const voice of ['deep', undefined]) {
+    h.cloud.fetchCloudAudio = async () => ({ path: downloaded, remove() {}, voice })
+    h.start(29, 'morning', remote, 'deep')
+    h.manager.Error()
+    await flush()
+    assert.equal(h.clips.at(-1).src, downloaded)
+    assert.equal(!!h.usedOriginal, !voice)
   }
 })
 

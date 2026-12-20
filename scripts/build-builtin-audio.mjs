@@ -23,10 +23,11 @@ function duration(file) {
 
 const tracks = []
 const files = new Set()
-for (let day = 1; day <= 28; day++) {
+function checkDay(day, voice) {
   for (const session of ['morning', 'evening']) {
-    const clips = builtinAudioPlan(day, session)
-    const intro = `/week-${Math.ceil(day / 7)}/static/audio/day-${day}-${session}.m4a`
+    const clips = builtinAudioPlan(day, session, voice)
+    const folder = voice === 'deep' ? 'voice-' + Math.ceil(day / 14) : 'week-' + Math.ceil(day / 7)
+    const intro = `/${folder}/static/audio/day-${day}-${session}.m4a`
     assert.deepEqual(clips[0], { at: 0, path: intro })
     const stages = session === 'morning' ? [120, 1200, 1620] : [300, 1020, 1500]
     for (const start of stages) assert(clips.some(clip => clip.at === start), `Missing stage at ${start}: ${intro}`)
@@ -45,10 +46,14 @@ for (let day = 1; day <= 28; day++) {
     tracks.push({ intro, parts })
   }
 }
-for (const prefix of ['/static/', '/week-1/', '/week-2/', '/week-3/', '/week-4/']) {
+for (let day = 1; day <= 28; day++) {
+  checkDay(day, 'original')
+  checkDay(day, 'deep')
+}
+for (const prefix of ['/static/', '/week-1/', '/week-2/', '/week-3/', '/week-4/', '/voice-1/', '/voice-2/']) {
   const bytes = [...files].filter(path => path.startsWith(prefix))
     .reduce((size, path) => size + statSync(join(root, path)).size, 0)
-  assert(bytes > 0 && bytes <= (prefix === '/static/' ? 1100000 : 2000000), `${prefix} size: ${bytes}`)
+  assert(bytes > 0 && bytes <= (prefix === '/static/' ? 1400000 : 2000000), `${prefix} size: ${bytes}`)
   console.log(`${prefix} audio: ${bytes} bytes`)
 }
 console.log(`Validated ${files.size} clips and ${tracks.length} full-length plans in ${root}`)

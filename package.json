@@ -1,6 +1,6 @@
 {
   "name": "ride-study-companion",
-  "version": "1.4.1",
+  "version": "1.5.0",
   "private": true,
   "description": "为每日骑行通勤设计的语音优先学习助手",
   "scripts": {
@@ -11,6 +11,7 @@
     "dev:app": "uni -p app",
     "build:app": "uni build -p app",
     "audio:generate": "node scripts/generate-course-audio.mjs",
+    "audio:deep": "node scripts/generate-deep-clips.mjs",
     "typecheck": "vue-tsc --noEmit",
     "refresh:ai": "node scripts/update-ai-briefing.mjs",
     "knowledge:refresh": "node --env-file-if-exists=.env server/pipeline/run.mjs",

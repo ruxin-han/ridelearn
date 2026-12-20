@@ -9,7 +9,7 @@ const courseId = /^remote-[a-f0-9]{16}$/
 const sessions = ['morning', 'evening']
 const audioPath = (id, session) => '/audio/' + id + '-' + session + '.m4a'
 
-// Only the two fixed resources below may be fetched. Never follow a redirect,
+// Only the fixed catalog and audio directories below may be fetched. Never follow a redirect,
 // accept a caller's URL or forward any device credentials to the publisher.
 function read(path, maxBytes, deadline) {
   return new Promise((resolve, reject) => {
@@ -50,11 +50,15 @@ function checkedCatalog(data) {
     throw new Error('Invalid course list')
   }
   const items = courses.map(item => {
-    const { id, verification, audio, audioPath: ignoredPath, audioScript: ignoredScript, ...lesson } = item
+    const { id, verification, audio, deepAudio, audioPath: ignoredPath, audioScript: ignoredScript, ...lesson } = item
     if (!courseId.test(id) || !activeIds.includes(id) ||
         !verification || verification.status !== 'metadata_verified' ||
         !audio || !sessions.every(s => audio[s] === origin + audioPath(id, s))) {
       throw new Error('Invalid course')
+    }
+    // A missing or malformed optional pair must not invalidate the original course.
+    if (deepAudio && sessions.every(s => deepAudio[s] === origin + '/deep' + audioPath(id, s))) {
+      lesson.deepAudio = { morning: deepAudio.morning, evening: deepAudio.evening }
     }
     return { ...lesson, id, verification, audio }
   })
@@ -83,17 +87,54 @@ async function catalog(deadline) {
   return cached
 }
 
+function audioResult(id, session, audio) {
+  if (audio.length < 1024 || audio.length > 1024 * 1024 || audio.toString('ascii', 4, 8) !== 'ftyp') throw new Error('Invalid audio')
+  return { id, session, bytes: audio.length, base64: audio.toString('base64') }
+}
+
+// A partial download may still have a valid ftyp header. Check the full
+// container before choosing it over the known-good original recording.
+function completeTrack(bytes) {
+  let metadata = false, samples = false
+  for (let offset = 0; offset < bytes.length;) {
+    if (offset + 8 > bytes.length) return false
+    const length = bytes.readUInt32BE(offset)
+    if (length < 8 || offset + length > bytes.length) return false
+    const type = bytes.toString('latin1', offset + 4, offset + 8)
+    if (type === 'moov' && length > 8) metadata = true
+    if (type === 'mdat' && length > 8) samples = true
+    offset += length
+  }
+  return metadata && samples
+}
+
 exports.main = async (event = {}) => {
-  const { action, id, session } = event
+  const { action, id, session, voice } = event
   const deadline = Date.now() + 1900
   if (action === 'sync') return catalog(deadline)
-  if (action !== 'audio' || typeof id !== 'string' || !courseId.test(id) || !sessions.includes(session)) {
+  if (action !== 'audio' || typeof id !== 'string' || !courseId.test(id) || !sessions.includes(session) ||
+      (voice !== undefined && voice !== 'deep')) {
     throw new Error('Invalid course request')
   }
   // Only used after a native streaming error. These mono M4A files are
   // typically 500–700 KiB. The device discards its local copy on exit.
   const path = audioPath(id, session)
   const local = __dirname + '/' + id + '-' + session + '.m4a'
+  if (voice === 'deep') {
+    // Leave time for the default recording even if a new voice times out.
+    const list = await catalog(deadline - 1200)
+    const course = list.courses.find(item => item.id === id)
+    if (!course) throw new Error('Course no longer available')
+    if (course.deepAudio) {
+      try {
+        const male = await read('/deep' + path, 1024 * 1024, deadline - 650)
+        if (!completeTrack(male)) throw new Error('Incomplete recording')
+        return { ...audioResult(id, session, male), voice: 'deep' }
+      } catch {
+        // Fall through to the original recording, without a voice marker.
+      }
+    }
+  }
   let audio
   if (release && cached.activeIds.includes(id) && release.activeIds.includes(id) && fs.existsSync(local)) {
     audio = await fs.promises.readFile(local)
@@ -102,6 +143,5 @@ exports.main = async (event = {}) => {
     if (!list.activeIds.includes(id)) throw new Error('Course no longer available')
     audio = await read(path, 1024 * 1024, deadline)
   }
-  if (audio.length < 1024 || audio.length > 1024 * 1024 || audio.toString('ascii', 4, 8) !== 'ftyp') throw new Error('Invalid audio')
-  return { id, session, bytes: audio.length, base64: audio.toString('base64') }
+  return audioResult(id, session, audio)
 }

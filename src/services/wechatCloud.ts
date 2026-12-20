@@ -4,8 +4,8 @@ import type { SyncResponse } from './courseSync'
 // are managed by WeChat. No token, profile or learning history is sent.
 const environment = import.meta.env.VITE_WECHAT_CLOUD_ENV
 type Session = 'morning' | 'evening'
-type CloudAudio = { id: string; session: Session; bytes: number; base64: string }
-type FileHandle = { path: string; remove: () => void }
+type CloudAudio = { id: string; session: Session; bytes: number; base64: string; voice?: 'deep' }
+type FileHandle = { path: string; remove: () => void; voice?: 'deep' }
 
 declare const wx: {
   env: { USER_DATA_PATH: string }
@@ -53,10 +53,10 @@ export const fetchCloudCatalog = () => invoke<SyncResponse>({ action: 'sync' }, 
 
 let sequence = 0
 export async function fetchCloudAudio(source: string, session: Session): Promise<FileHandle> {
-  const match = source.match(/\/audio\/(remote-[a-f0-9]{16})-(morning|evening)\.m4a$/)
-  if (!match || match[2] !== session) throw new Error('课程音频标识不匹配')
-  const id = match[1]
-  const audio = await invoke<CloudAudio>({ action: 'audio', id, session }, 18000)
+  const match = source.match(/\/(deep\/)?audio\/(remote-[a-f0-9]{16})-(morning|evening)\.m4a$/)
+  if (!match || match[3] !== session) throw new Error('课程音频标识不匹配')
+  const [, deep, id] = match
+  const audio = await invoke<CloudAudio>({ action: 'audio', id, session, ...(deep ? { voice: 'deep' } : {}) }, 18000)
   if (audio?.id !== id || audio.session !== session || !Number.isInteger(audio.bytes) ||
       audio.bytes < 1024 || audio.bytes > 1024 * 1024 || typeof audio.base64 !== 'string' ||
       audio.base64.length !== Math.ceil(audio.bytes / 3) * 4) {
@@ -69,7 +69,7 @@ export async function fetchCloudAudio(source: string, session: Session): Promise
     await new Promise<void>((resolve, reject) => {
       fs.writeFile({ filePath: path, data: audio.base64, encoding: 'base64', success: resolve, fail: reject })
     })
-    return { path, remove }
+    return deep && audio.voice === 'deep' ? { path, remove, voice: 'deep' } : { path, remove }
   } catch (error) {
     remove()
     throw error

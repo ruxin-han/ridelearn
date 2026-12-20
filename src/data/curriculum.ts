@@ -25,6 +25,7 @@ export interface Lesson {
   }
   sources?: Array<{ name: string; url: string; role?: string }>
   audio?: { morning?: string; evening?: string }
+  deepAudio?: { morning?: string; evening?: string }
   audioPath?: { morning?: string; evening?: string }
   difficulty?: Difficulty
 }

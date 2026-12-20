@@ -8,6 +8,7 @@ import { activeCourseRows } from '../catalog.mjs'
 import { openDatabase } from '../db.mjs'
 import { importSnapshot } from '../snapshot.mjs'
 import { buildAudioPlan } from './plan.mjs'
+import { createNarrator, renderDeep } from './deep.mjs'
 
 function duration(path) {
   return Number(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'default=nw=1:nk=1', path], { encoding: 'utf8' }).trim())
@@ -46,8 +47,26 @@ const courses = activeCourseRows(db).map(row => JSON.parse(row.payload_json))
 db.close()
 
 let generated = 0
+const deep = process.argv.includes('--deep')
+let narrator
+function narrate(...args) {
+  narrator ??= createNarrator(process.env.KOKORO_MODEL_DIR)
+  narrator(...args)
+}
 for (const course of courses) {
   for (const session of ['morning', 'evening']) {
+    if (deep) {
+      try {
+        if (renderDeep(course, session, config.publicDir, narrate)) generated++
+      } catch (error) {
+        if (!narrator) throw error
+        // One bad abstract must not prevent unrelated courses from receiving a voice.
+        console.error(`Skipping male narration for ${course.id} (${session}): ${error.message}`)
+        process.exitCode = 1
+        break
+      }
+      continue
+    }
     const relative = course.audioPath?.[session]
     if (!relative) continue
     const output = resolve(config.publicDir, relative)

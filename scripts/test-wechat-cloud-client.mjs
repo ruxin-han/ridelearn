@@ -100,6 +100,23 @@ test('a write failure cleans up the partially written file', async () => {
   assert.deepEqual(h.removed, [h.writes[0].filePath])
 })
 
+test('the male path requests a voice without sending a URL and accepts old cloud responses', async () => {
+  const deepUrl = url.replace('/audio/', '/deep/audio/')
+  for (const result of [audio, { ...audio, voice: 'deep' }]) {
+    const h = harness({ result })
+    const file = await h.api.fetchCloudAudio(deepUrl, 'morning')
+    assert.deepEqual(h.calls, [{
+      name: 'ridelearnCourses', data: { action: 'audio', id, session: 'morning', voice: 'deep' }
+    }])
+    assert.equal(file.voice, result.voice)
+    assert.equal('voice' in file, 'voice' in result)
+    file.remove()
+    assert.deepEqual(h.removed, [file.path])
+    assert(!('voice' in await h.fetch()))
+    assert.deepEqual(h.calls[1].data, { action: 'audio', id, session: 'morning' })
+  }
+})
+
 test('a cloud failure or timeout clears its timer and ignores late audio', async () => {
   const failed = harness({ result: Promise.reject(new Error('offline')) })
   await assert.rejects(failed.fetch(), /offline/)

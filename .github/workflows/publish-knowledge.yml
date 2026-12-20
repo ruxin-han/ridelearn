@@ -6,9 +6,13 @@ on:
     paths:
       - '.github/workflows/publish-knowledge.yml'
       - 'src/week-*/static/audio/**'
+      - 'src/voice-*/static/audio/**'
       - 'src/static/audio/**'
+      - 'src/static/deep/**'
       - 'src/data/builtinAudioPlan.ts'
       - 'scripts/build-builtin-audio.mjs'
+      - 'server/audio/**'
+      - 'server/static-export.mjs'
   schedule:
     - cron: '20 0 * * 1'
   workflow_dispatch:
@@ -52,6 +56,30 @@ jobs:
         env:
           KNOWLEDGE_PUBLIC_BASE_URL: https://ruxin-han.github.io/ridelearn
         run: npm run knowledge:audio
+      - name: Cache optional male narration separately
+        uses: actions/cache@v4
+        continue-on-error: true
+        with:
+          path: public/deep/audio
+          key: deep-${{ hashFiles('server/audio/**', '.github/workflows/publish-knowledge.yml') }}-${{ hashFiles('server/data/knowledge-snapshot.json') }}
+          restore-keys: deep-${{ hashFiles('server/audio/**', '.github/workflows/publish-knowledge.yml') }}-
+      - name: Generate optional bilingual male narration offline
+        id: narration
+        continue-on-error: true
+        timeout-minutes: 90
+        env:
+          NODE_PATH: ${{ runner.temp }}/narration/node_modules
+          KOKORO_MODEL_DIR: ${{ runner.temp }}/kokoro-multi-lang-v1_1
+        run: |
+          npm install --prefix "$RUNNER_TEMP/narration" --ignore-scripts --no-audit --no-fund sherpa-onnx-node@1.13.8 sherpa-onnx-linux-x64@1.13.8
+          curl -fsSL --retry 3 --max-time 300 https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-multi-lang-v1_1.tar.bz2 -o "$RUNNER_TEMP/kokoro.tar.bz2"
+          echo "b78e1ac42b852e839cceaafbe88f66806bf5860992d1d7b9a3f2ad1198427aed  $RUNNER_TEMP/kokoro.tar.bz2" | sha256sum --check -
+          tar -xjf "$RUNNER_TEMP/kokoro.tar.bz2" -C "$RUNNER_TEMP"
+          node --test server/audio/deep.test.mjs
+          node server/audio/generate.mjs --deep
+      - name: Record missing optional narration
+        if: steps.narration.outcome == 'failure'
+        run: echo 'Male narration failed. Courses without a complete pair retain the original audio.' >> "$GITHUB_STEP_SUMMARY"
       - name: Export static sync API
         env:
           KNOWLEDGE_PUBLIC_BASE_URL: https://ruxin-han.github.io/ridelearn

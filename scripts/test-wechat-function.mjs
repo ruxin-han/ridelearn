@@ -29,6 +29,15 @@ function catalog(version = 1, id = first) {
   }
 }
 
+function withDeep(version = 1, id = first) {
+  const data = catalog(version, id)
+  data.courses[0].deepAudio = {
+    morning: origin + '/deep' + track(id, 'morning'),
+    evening: origin + '/deep' + track(id, 'evening')
+  }
+  return data
+}
+
 // Model MP4 box boundaries, without relying on a real or playable recording.
 function box(type, bytes) {
   const out = Buffer.alloc(bytes.length + 8)
@@ -193,7 +202,8 @@ test('invalid actions, course identifiers and sessions are rejected before any r
   for (const event of [
     undefined, null, {}, { ...valid, action: 'other' }, { ...valid, id: [first] },
     { ...valid, id: first.toUpperCase() }, { ...valid, id: first + '/extra' },
-    { ...valid, session: 'afternoon' }, { ...valid, session: ['morning'] }, { ...valid, session: null }
+    { ...valid, session: 'afternoon' }, { ...valid, session: ['morning'] }, { ...valid, session: null },
+    { ...valid, voice: ['deep'] }, { ...valid, voice: '../deep' }, { ...valid, voice: 'https://example.test' }
   ]) await assert.rejects(h.main(event))
   assert.deepEqual(h.requests, [])
   assert.deepEqual(h.reads, [])
@@ -243,6 +253,68 @@ test('short audio, non-media responses and oversized files cannot be returned as
     ]) {
       await assert.rejects(h.main({ action: 'audio', id: first, session: 'evening' }))
       assert.equal(h.timers.size, 0)
+    }
+  }
+})
+
+test('only a published pair enables male narration, with a fixed origin and matching session', async () => {
+  for (const session of ['morning', 'evening']) {
+    const h = harness({
+      release: catalog(), files: { [localFile(first, session)]: audio },
+      replies: [json(withDeep()), { body: audio }]
+    })
+    const request = { action: 'audio', id: first, session, url: 'https://example.test/fake' }
+    const result = await h.main({ ...request, voice: 'deep' })
+    assert.equal(result.voice, 'deep')
+    assert.equal(result.session, session)
+    assert.deepEqual(Buffer.from(result.base64, 'base64'), audio)
+    assert.deepEqual(h.reads, [])
+    assert.equal((await h.sync()).courses[0].deepAudio[session], origin + '/deep' + track(first, session))
+    assert(!('voice' in await h.main(request)))
+    assert.deepEqual(h.reads, [localFile(first, session)])
+    assert.deepEqual(h.requests.map(r => r.url), [syncUrl, origin + '/deep' + track(first, session)])
+  }
+})
+
+const deepRequest = { action: 'audio', voice: 'deep', id: first, session: 'morning' }
+test('missing, foreign, cross-course or partial pairs keep originals and never trigger a male fetch', async () => {
+  for (const invalid of [undefined, 'https://example.test/fake', origin + '/deep' + track(second, 'morning'),
+    origin + '/deep' + track(first, 'evening'), origin + '/deep' + track(first, 'morning') + '?key=test']) {
+    const data = withDeep()
+    data.courses[0].deepAudio.morning = invalid
+    const h = harness({ replies: [json(data), { body: audio }] })
+    assert(!('deepAudio' in (await h.sync()).courses[0]))
+    assert(!('voice' in await h.main(deepRequest)))
+    assert.deepEqual(h.requests.map(r => r.url), [syncUrl, origin + track(first, 'morning')])
+  }
+})
+
+test('a retired course cannot use a male URL or its original packaged recording', async () => {
+  const h = harness({
+    release: withDeep(), files: { [localFile(first, 'morning')]: audio }, replies: [json(withDeep(2, second))]
+  })
+  await assert.rejects(h.main(deepRequest), /no longer available/)
+  assert.deepEqual(h.requests.map(r => r.url), [syncUrl])
+  assert.deepEqual(h.reads, [])
+})
+
+test('bad or slow male audio falls back within the deadline to packaged or online original audio', async () => {
+  for (const failure of [{ stall: true }, { status: 404 }, { status: 302 }, { body: Buffer.alloc(audio.length) },
+    { body: audio.subarray(0, audio.length - 1) }, { body: Buffer.alloc(1024 * 1024 + 1) }]) {
+    for (const local of [true, false]) {
+      const h = harness({
+        ...(local ? { release: catalog(), files: { [localFile(first, 'morning')]: audio } } : {}),
+        replies: [json(withDeep()), failure, { body: audio }]
+      })
+      const start = h.now()
+      const result = await h.main(deepRequest)
+      assert(!('voice' in result))
+      assert.deepEqual(Buffer.from(result.base64, 'base64'), audio)
+      assert(h.now() - start < 1900)
+      assert.equal(h.timers.size, 0)
+      const expected = [syncUrl, origin + '/deep' + track(first, 'morning')]
+      if (!local) expected.push(origin + track(first, 'morning'))
+      assert.deepEqual(h.requests.map(r => r.url), expected)
     }
   }
 })

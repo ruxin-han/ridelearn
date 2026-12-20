@@ -11,7 +11,9 @@
     { "root": "week-1", "name": "week-1", "pages": [{ "path": "pages/audio/index" }] },
     { "root": "week-2", "name": "week-2", "pages": [{ "path": "pages/audio/index" }] },
     { "root": "week-3", "name": "week-3", "pages": [{ "path": "pages/audio/index" }] },
-    { "root": "week-4", "name": "week-4", "pages": [{ "path": "pages/audio/index" }] }
+    { "root": "week-4", "name": "week-4", "pages": [{ "path": "pages/audio/index" }] },
+    { "root": "voice-1", "name": "voice-1", "pages": [{ "path": "pages/audio/index" }] },
+    { "root": "voice-2", "name": "voice-2", "pages": [{ "path": "pages/audio/index" }] }
   ],
   "globalStyle": {
     "backgroundColor": "#f4f1e8",

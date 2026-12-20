@@ -1,13 +1,21 @@
 export const BUILTIN_DURATION = 30 * 60
+export type Narrator = 'original' | 'deep'
+
+export function audioPackage(day: number, voice: Narrator) {
+  if (!Number.isInteger(day) || day < 1 || day > 28) throw new RangeError('无效的内置课程日期')
+  return voice === 'deep' ? 'voice-' + Math.ceil(day / 14) : 'week-' + Math.ceil(day / 7)
+}
 
 // All offsets are elapsed seconds. The gaps are independent practice time.
 // WeChat's packaged player and the hosted full-length track share this plan.
-export function builtinAudioPlan(day: number, session: 'morning' | 'evening'): Array<{ at: number, path: string }> {
-  if (!Number.isInteger(day) || day < 1 || day > 28) throw new RangeError('无效的内置课程日期')
+export function builtinAudioPlan(day: number, session: 'morning' | 'evening', voice: Narrator = 'original'): Array<{ at: number, path: string }> {
   const english = day % 4 === 1
-  const base = `/week-${Math.ceil(day / 7)}/static/audio/day-${day}`
+  const base = `/${audioPackage(day, voice)}/static/audio/day-${day}`
   const clips = [{ at: 0, path: `${base}-${session}.m4a` }]
-  const cue = (at: number, name: string) => clips.push({ at, path: `/static/audio/${name}.m4a` })
+  const cue = (at: number, name: string) => {
+    const folder = voice === 'deep' && name !== 'english' ? 'deep' : 'audio'
+    clips.push({ at, path: `/static/${folder}/${name}.m4a` })
+  }
   const example = (at: number) => clips.push({ at, path: `${base}-example.m4a` })
   cue(28, 'ready')
   if (session === 'morning') {

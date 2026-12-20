@@ -7,12 +7,77 @@ import {
   setPlaybackHidden, stopBackgroundLesson, type PlaybackState
 } from '../../services/backgroundAudio'
 import { localCatalog, syncRemoteCourses, type CourseSyncResult } from '../../services/courseSync'
+import { lessonNarration, narratorKey, narratorLabel, narrators, previewNarrator, readNarrator, type Narrator, type SampleState } from '../../services/narration'
+// #ifdef H5
+import { chineseSpeech } from '../../services/narration'
+// #endif
 import aiBriefing from '../../data/ai-briefing.json'
+// #ifdef MP-WEIXIN
+import { onResize } from '@dcloudio/uni-app'
+import { readWechatLayout } from '../../services/wechatLayout'
+// #endif
 
 type Tab = 'today' | 'plan' | 'review' | 'profile'
 type Session = 'morning' | 'evening'
 
 const activeTab = ref<Tab>('today')
+const narrator = ref<Narrator>(readNarrator())
+const showVoices = ref(false)
+const draftVoice = ref<Narrator>(narrator.value)
+const sampleState = ref<SampleState | 'idle'>('idle')
+const voiceNotice = ref('')
+const rideVoice = ref<Narrator>(narrator.value)
+let stopSample: (() => void) | undefined
+
+function closeVoices() {
+  stopSample?.()
+  stopSample = undefined
+  sampleState.value = 'idle'
+  showVoices.value = false
+}
+
+function openVoices() {
+  draftVoice.value = narrator.value
+  voiceNotice.value = ''
+  showVoices.value = true
+}
+
+function audition(id: Narrator) {
+  stopSample?.()
+  voiceNotice.value = ''
+  if (id === draftVoice.value && ['playing', 'loading'].includes(sampleState.value)) {
+    sampleState.value = sampleState.value === 'playing' ? 'ended' : 'idle'
+    return
+  }
+  draftVoice.value = id
+  stopSample = previewNarrator(id, state => {
+    sampleState.value = state
+    if (state === 'error') voiceNotice.value = '暂时无法试听，请检查设备的音频设置后重试。当前音色未更改。'
+  })
+}
+
+function saveVoice() {
+  if (draftVoice.value === narrator.value || !['playing', 'ended'].includes(sampleState.value)) return
+  try {
+    uni.setStorageSync(narratorKey, draftVoice.value)
+  } catch {
+    voiceNotice.value = '未能保存，请检查本机存储空间后重试。'
+    return
+  }
+  narrator.value = draftVoice.value
+  closeVoices()
+  uni.showToast({ title: '已使用' + narratorLabel(narrator.value), icon: 'none' })
+}
+const windowStyle = ref('')
+// #ifdef MP-WEIXIN
+function refreshLayout() {
+  windowStyle.value = readWechatLayout()
+}
+refreshLayout()
+onMounted(refreshLayout)
+onShow(refreshLayout)
+onResize(refreshLayout)
+// #endif
 const currentDay = ref(1)
 const allLessons = ref<Lesson[]>([...lessons])
 const completed = ref<Record<string, boolean>>({})
@@ -137,9 +202,13 @@ function recordCompletion(key: string, value: boolean) {
   else delete completionDates.value[key]
 }
 
-onHide(() => setPlaybackHidden(true))
+onHide(() => {
+  closeVoices()
+  setPlaybackHidden(true)
+})
 onShow(() => setPlaybackHidden(false))
 onUnmounted(() => {
+  closeVoices()
   stopBackgroundLesson()
   if (timer) clearInterval(timer)
   if (rideAutoTimer) clearTimeout(rideAutoTimer)
@@ -147,17 +216,22 @@ onUnmounted(() => {
 })
 
 function startRide(session: Session) {
+  closeVoices()
   if (currentDay.value > allLessons.value.length) {
     uni.showToast({ title: '正在同步所选课程，请稍候', icon: 'none' })
     return
   }
   const lesson = rideLesson.value = today.value
+  rideVoice.value = narrator.value
   rideSession.value = session
   rideIndex.value = 0
   seconds.value = 0
   showRide.value = true
   // #ifndef H5
+  const track = lessonNarration(lesson, session, narrator.value)
+  rideVoice.value = track.voice
   playBackgroundLesson(lesson.day, session, lesson.title, {
+    onOriginalFallback() { rideVoice.value = 'original' },
     onState(state, mode, message) {
       playback.value = state
       foregroundOnly.value = mode !== 'background'
@@ -168,7 +242,7 @@ function startRide(session: Session) {
       rideIndex.value = Math.max(0, stageOffsets.value.filter(start => start <= position).length - 1)
     },
     onEnded: finishRide
-  }, lesson.audio?.[session], !!lesson.remote)
+  }, track.url, !!lesson.remote, track.voice)
   // #endif
   // #ifdef H5
   timer = setInterval(() => seconds.value++, 1000)
@@ -286,9 +360,7 @@ function speak(text: string) {
   // #ifdef H5
   if ('speechSynthesis' in window) {
     window.speechSynthesis.cancel()
-    const utterance = new SpeechSynthesisUtterance(text)
-    utterance.lang = 'zh-CN'
-    utterance.rate = 0.92
+    const utterance = chineseSpeech(text, narrator.value)
     window.speechSynthesis.speak(utterance)
   }
   // #endif
@@ -307,9 +379,7 @@ function playCurrentStep(prefix = '') {
   // #ifdef H5
   if ('speechSynthesis' in window) {
     window.speechSynthesis.cancel()
-    const guide = new SpeechSynthesisUtterance(`${instruction}。下面开始播放，原文暂不显示。`)
-    guide.lang = 'zh-CN'
-    guide.rate = 0.92
+    const guide = chineseSpeech(`${instruction}。下面开始播放，原文暂不显示。`, narrator.value)
     const passage = new SpeechSynthesisUtterance(englishListeningScript)
     passage.lang = 'en-US'
     passage.rate = 0.88
@@ -412,7 +482,7 @@ const tabs = [
 </script>
 
 <template>
-  <view class="app-shell">
+  <view class="app-shell" :style="windowStyle">
     <view class="topbar">
       <view>
         <text class="eyebrow">RIDE · RECALL · GROW</text>
@@ -439,7 +509,10 @@ const tabs = [
 
         <view class="safety-note"><text class="safety-icon">!</text><text>请在出发前操作。骑行中只听音频，不看屏幕。</text></view>
 
-        <view class="section-head"><text>今日双程</text><text class="section-meta">共 60 分钟</text></view>
+        <view class="section-head ride-heading">
+          <text>今日双程</text><text class="section-meta">共 60 分钟</text>
+          <button class="voice-shortcut" @click="openVoices">音色设置 <text>›</text></button>
+        </view>
         <view class="session-card morning">
           <view class="session-time"><text class="time-large">30</text><text>分钟</text></view>
           <view class="session-main">
@@ -447,7 +520,7 @@ const tabs = [
             <text class="session-title">听懂一个核心概念</text>
             <text class="session-desc">{{ isFirstTrackLesson ? '先验唤醒 → 精听 → 跟随作答 → 一句话总结' : '回忆 → 精听 → 跟随作答 → 一句话总结' }}</text>
           </view>
-          <button class="round-play" @click="startRide('morning')">▶</button>
+          <button class="round-play" aria-label="播放去程课程" @click="startRide('morning')"><view class="play-mark"></view></button>
         </view>
         <view class="session-card evening">
           <view class="session-time"><text class="time-large">30</text><text>分钟</text></view>
@@ -456,7 +529,7 @@ const tabs = [
             <text class="session-title">把知识说成自己的</text>
             <text class="session-desc">回忆 → 复述 → 校准 → 明日线索</text>
           </view>
-          <button class="round-play dark" @click="startEveningSession">◉</button>
+          <button class="round-play dark" aria-label="开始返程练习" @click="startEveningSession">◉</button>
         </view>
 
         <view class="recall-card">
@@ -504,6 +577,11 @@ const tabs = [
       </view>
 
       <view v-else class="page">
+        <button class="voice-entry" @click="openVoices">
+          <view class="voice-bars"><view></view><view></view><view></view><view></view><view></view></view>
+          <view class="voice-entry-title"><text>音色设置</text><text>试听和更换课程旁白</text></view>
+          <text class="voice-current">{{ narratorLabel(narrator) }}</text><text class="chevron">›</text>
+        </button>
         <view class="profile-card"><text class="micro">YOUR LEARNING SYSTEM</text><text class="page-title">不是更用力，而是更会学。</text><view class="stats"><view><text class="stat-value">{{ completedCount }}</text><text class="stat-label">完成航段</text></view><view><text class="stat-value">{{ completedCount * 30 }}</text><text class="stat-label">学习分钟</text></view><view><text class="stat-value">{{ progress }}%</text><text class="stat-label">课程进度</text></view></view><text class="page-desc">知识库 v{{ knowledgeVersion }} · {{ syncLabels[syncSource] }}</text></view>
         <view class="section-head"><text>高手共同使用的方法</text></view>
         <view class="principle-grid">
@@ -522,14 +600,15 @@ const tabs = [
       <view class="ride-top"><text>{{ rideSession === 'morning' ? '去程 · 输入' : '返程 · 输出' }}</text><text class="ride-elapsed">{{ timeLabel }}</text></view>
       <view class="pulse-wrap"><view class="pulse p1"></view><view class="pulse p2"></view><view class="voice-core">◖</view></view>
       <!-- #ifdef H5 -->
-      <text class="ride-kicker">自动进行中 · {{ rideIndex + 1 }} / {{ sessionSteps.length }}</text>
+      <text class="ride-kicker">自动进行中 · {{ rideIndex + 1 }} / {{ sessionSteps.length }} · {{ narratorLabel(rideVoice) }}</text>
       <text class="ride-title">{{ sessionSteps[rideIndex] }}</text>
       <text class="ride-hint">无需触碰屏幕，阶段结束后会自动继续 · 耳机音量请勿遮蔽环境声</text>
       <button class="ride-next" @click="nextStep">{{ rideIndex === sessionSteps.length - 1 ? '停车后可提前结束' : '停车后可手动跳到下一步' }}</button>
       <!-- #endif -->
       <!-- #ifndef H5 -->
-      <text class="ride-kicker">{{ playbackLabels[playback] }} · {{ rideIndex + 1 }} / {{ sessionSteps.length }}</text>
+      <text class="ride-kicker">{{ playbackLabels[playback] }} · {{ rideIndex + 1 }} / {{ sessionSteps.length }} · {{ narratorLabel(rideVoice) }}</text>
       <text class="ride-title">{{ sessionSteps[rideIndex] }}</text>
+      <text v-if="rideVoice !== narrator" class="ride-hint">本次音轨暂不支持所选音色，已使用原版旁白。</text>
       <text v-if="playbackError" class="ride-error">{{ playbackError }}</text>
       <text v-else class="ride-hint">{{ foregroundOnly ? '已切换到前台播放，请保持小程序打开。' : '语音提示之间留有练习时间，会自动继续。' }}请停车后再操作。</text>
       <button v-if="playback === 'error'" class="ride-next" @click="startRide(rideSession)">重新播放</button>
@@ -558,6 +637,37 @@ const tabs = [
         <button :class="['mic-button', { listening: isListening }]" @click="toggleListening"><text>{{ isListening ? '■' : '●' }}</text><text>{{ isListening ? '停止聆听' : '按下开始说' }}</text></button>
         <button class="feedback-button" @click="evaluateAnswer">先听反馈</button>
         <button class="coach-next" @click="nextCoachStage">{{ coachStage === 3 ? '完成掌握检验' : '反馈后继续追问' }}</button>
+      </view>
+    </view>
+
+    <view v-if="showVoices" class="modal-mask" @click.self="closeVoices">
+      <view class="lesson-modal voice-sheet">
+        <view class="modal-handle"></view>
+        <view class="modal-head">
+          <text class="voice-heading">音色设置</text>
+          <button class="modal-close" aria-label="关闭音色设置" @click="closeVoices">×</button>
+        </view>
+        <text class="voice-note">点击试听同一句话，选好后确认使用。</text>
+        <button v-for="voice in narrators" :key="voice.id" :class="['voice-option', { chosen: draftVoice === voice.id }]"
+          @click="audition(voice.id)">
+          <view class="sample-play">
+            <view v-if="draftVoice === voice.id && sampleState === 'playing'" class="sample-stop"></view>
+            <view v-else class="play-mark"></view>
+          </view>
+          <text class="voice-name">{{ voice.label }}</text>
+          <text v-if="narrator === voice.id" class="voice-badge">使用中</text>
+          <text class="sample-action">{{ draftVoice !== voice.id ? '试听' : sampleState === 'loading' ? '加载中' : sampleState === 'playing' ? '停止' : sampleState === 'ended' ? '再听一次' : sampleState === 'error' ? '重试' : '试听' }}</text>
+        </button>
+        <text v-if="voiceNotice" class="voice-warning">{{ voiceNotice }}</text>
+        <!-- #ifndef H5 -->
+        <text class="voice-note">去程和返程都使用所选中文旁白，英语听力保留原声。新课暂缺所选音色时会使用原版旁白。</text>
+        <!-- #endif -->
+        <!-- #ifdef H5 -->
+        <text class="voice-note">网页版使用设备的中文语音，男声不可用时会降低音调。英语听力保留原声。</text>
+        <!-- #endif -->
+        <button class="primary-button voice-apply" :disabled="draftVoice === narrator || (sampleState !== 'playing' && sampleState !== 'ended')" @click="saveVoice">
+          {{ draftVoice === narrator ? '当前使用' + narratorLabel(narrator) : '使用这个音色' }}
+        </button>
       </view>
     </view>
 
