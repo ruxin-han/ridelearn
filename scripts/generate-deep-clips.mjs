@@ -5,7 +5,7 @@ import { execFileSync } from 'node:child_process'
 import { copyFileSync, mkdirSync, mkdtempSync, rmSync, statSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { basename, dirname, join } from 'node:path'
-import { BUILTIN_DURATION, builtinAudioPlan } from '../src/data/builtinAudioPlan.ts'
+import { BUILTIN_DURATION, builtinAudioPlan, builtinTrackPath } from '../src/data/builtinAudioPlan.ts'
 import { lessons } from '../src/data/curriculum.ts'
 import { createNarrator, narrationFilter } from '../server/audio/deep.mjs'
 import { examples, intro, prompts } from './course-audio-text.mjs'
@@ -33,6 +33,8 @@ for (const lesson of lessons) {
   texts.set(`day-${day}-example`, examples[day - 1])
   for (const session of ['morning', 'evening']) {
     texts.set(`day-${day}-${session}`, intro(lesson, session))
+    // Keep the standalone introduction available to older clients and previews.
+    plan.set(`day-${day}-${session}`, { path: builtinTrackPath(day, session, 'deep'), seconds: 28 })
     const clips = builtinAudioPlan(day, session, 'deep')
     clips.forEach(({ at, path }, i) => {
       const name = basename(path, '.m4a')

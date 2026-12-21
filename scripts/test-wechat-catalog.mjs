@@ -54,3 +54,15 @@ test('the package cannot embed invalid endpoints, unverified lessons or unrelate
   row[4] = JSON.stringify({ ...course, audioPath: { morning: 'audio/wrong.m4a' } })
   assert.throws(() => wechatCatalog(host, data), /音频/)
 })
+
+test('published v3 catalog and cold cloud instances agree on every male recording path', () => {
+  const origin = 'https://ruxin-han.github.io/ridelearn'
+  const packaged = wechatCatalog(origin + '/', snapshot)
+  for (const { id, audio, deepAudio } of packaged.courses) {
+    for (const session of ['morning', 'evening']) {
+      assert.equal(deepAudio[session], origin + '/deep/audio/' + id + '-' + session + '.m4a')
+      assert.equal(deepAudio[session], audio[session].replace('/audio/', '/deep/audio/'))
+    }
+  }
+  assert(wechatCatalog(host, snapshot).courses.every(item => !item.deepAudio))
+})

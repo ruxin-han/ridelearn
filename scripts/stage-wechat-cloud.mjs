@@ -12,6 +12,7 @@ const code = ['index.js', 'package.json', 'config.json']
 const maxBytes = 1024 * 1024
 const filename = /^remote-[a-f0-9]{16}-(morning|evening)\.m4a$/
 const release = wechatCatalog(origin)
+const catalogOnly = process.argv.includes('--catalog-only')
 const files = release.activeIds.flatMap(id => [id + '-morning.m4a', id + '-evening.m4a'])
 assert(files.length && new Set(files).size === files.length && files.every(name => filename.test(name)))
 
@@ -88,7 +89,9 @@ try {
   await mkdir(staged, { recursive: true })
   await writeFile(join(staged, 'release.json'), JSON.stringify(release))
   for (const name of code) await copyFile(join(source, name), join(staged, name))
-  const results = await Promise.allSettled(Array.from({ length: 4 }, worker))
+  // New recordings are fetched in bounded parts at runtime. Keep the old
+  // packaging option for small releases still served to earlier clients.
+  const results = await Promise.allSettled(Array.from({ length: catalogOnly ? 0 : 4 }, worker))
   const failed = results.find(item => item.status === 'rejected')
   if (failed) throw failed.reason
   if (previous) {
@@ -97,7 +100,7 @@ try {
   }
   await rename(staged, target)
   backupInUse = false
-  console.log(`Staged v${release.version}: ${files.length} tracks (${reused} reused), ${total} audio bytes at ${target}`)
+  console.log(`Staged v${release.version}: ${catalogOnly ? 'catalog only' : files.length + ' tracks (' + reused + ' reused)'}, ${total} audio bytes at ${target}`)
 } finally {
   if (backupInUse) await rename(backup, target)
   await rm(temp, { recursive: true, force: true })

@@ -36,10 +36,17 @@ export function wechatCatalog(baseUrl, snapshot) {
     const { week, day, track, trackName, title, difficulty, morning, evening,
       recallQuestion, takeaway, summary, reviewOffsets, syncVersion, publishedAt } = course
     const { status, scope, confidence, note } = verification
+    // The v3 publication gate requires both complete voice pairs. Retain
+    // those URLs in the offline catalog too so cold CloudBase instances
+    // agree on the selected voice for every part of a file.
+    const deepAudio = prefix === 'https://ruxin-han.github.io/ridelearn' ? {
+      morning: prefix + '/deep/audio/' + id + '-morning.m4a',
+      evening: prefix + '/deep/audio/' + id + '-evening.m4a'
+    } : undefined
     return {
       id, week, day, track, trackName, title, difficulty, morning, evening,
       recallQuestion, takeaway, summary, reviewOffsets, syncVersion, publishedAt,
-      remote: true, audio, verification: { status, scope, confidence, note },
+      remote: true, audio, ...(deepAudio ? { deepAudio } : {}), verification: { status, scope, confidence, note },
       sources: course.sources.map(({ name, url, role }) => ({ name, url, role }))
     }
   })

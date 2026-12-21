@@ -6,7 +6,7 @@ const exec = promisify(execFile)
 
 export async function refreshAll() {
   const pipeline = await runPipeline()
-  await exec(process.execPath, ['server/audio/generate.mjs'], { env: process.env, maxBuffer: 1024 * 1024 })
+  await exec(process.execPath, ['server/audio/generate.mjs', '--both'], { env: process.env, maxBuffer: 1024 * 1024 })
   await exec(process.execPath, ['server/static-export.mjs'], { env: process.env, maxBuffer: 1024 * 1024 })
   return pipeline
 }

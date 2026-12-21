@@ -33,8 +33,8 @@ export function lessonNarration(lesson: Lesson, session: 'morning' | 'evening', 
   return { voice: 'original' as const, url: original }
 }
 
-// H5 uses the browser's Chinese speech engine for both the sample and live
-// feedback. English passages keep the original pronunciation and speed.
+// Only the conversational coach needs the browser's speech engine. Lesson
+// auditions use an actual sample from the selected recorded voice.
 // #ifdef H5
 export function chineseSpeech(text: string, voice: Narrator) {
   const utterance = new SpeechSynthesisUtterance(text)
@@ -77,21 +77,6 @@ export function previewNarrator(id: Narrator, change: (state: SampleState) => vo
   }
   change('loading')
   try {
-    // #ifdef H5
-    // Do not confirm a pre-recorded sample if the live browser narrator
-    // cannot speak it. Some browsers load their voice list on first use.
-    if (window.speechSynthesis && window.SpeechSynthesisUtterance) {
-      const synth = window.speechSynthesis
-      synth.cancel()
-      const speech = chineseSpeech('接下来留时间让你自己思考。遇到复杂路况，先专注道路，等安全了再继续。', id)
-      speech.onstart = started
-      speech.onend = () => finish('ended')
-      speech.onerror = () => finish('error')
-      release = () => synth.cancel()
-      synth.speak(speech)
-    } else finish('error')
-    // #endif
-    // #ifndef H5
     const audio = uni.createInnerAudioContext()
     release = () => audio.destroy()
     audio.onPlay(started)
@@ -99,7 +84,6 @@ export function previewNarrator(id: Narrator, change: (state: SampleState) => vo
     audio.onError(() => finish('error'))
     audio.src = narrators.find(item => item.id === id)!.sample
     audio.play()
-    // #endif
   } catch { finish('error') }
   return stop
 }

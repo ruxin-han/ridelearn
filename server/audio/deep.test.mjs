@@ -4,7 +4,10 @@ import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSyn
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import test from 'node:test'
-import { createNarrator, deepPath, renderDeep, speechChunks } from './deep.mjs'
+import { deepPath, speechChunks } from './deep.mjs'
+
+import { renderTrack } from './render.mjs'
+import { verifyTrack } from './quality.mjs'
 
 const snapshot = resolve(import.meta.dirname, '../data/knowledge-snapshot.json')
 const course = JSON.parse(JSON.parse(readFileSync(snapshot, 'utf8')).courses.at(-1)[4])
@@ -33,7 +36,7 @@ test('long Chinese and English abstracts fit bounded chunks without losing words
 
 test('failed generation leaves no partial files', t => {
   const root = workspace(t)
-  assert.throws(() => renderDeep(course, 'morning', root, () => { throw new Error('fixture') }), /fixture/)
+  assert.throws(() => renderTrack({...course, id:'remote-failed', summary:'',audioPath:{morning:'audio/remote-failed-morning.m4a'}},'morning','deep',root), /No complete source/)
   assert.deepEqual(readdirSync(join(root, 'deep/audio')), [])
 })
 
@@ -65,18 +68,9 @@ test('static sync keeps original audio and publishes only complete male pairs', 
   })
 })
 
-test('offline model renders a 30-minute track with four audible cues', {
-  skip: !process.env.KOKORO_MODEL_DIR
-}, t => {
+test('recorded male lessons cover a full ride and all four stage starts', t => {
   const root = workspace(t)
-  const narrate = createNarrator(process.env.KOKORO_MODEL_DIR)
-  const morning = ['早上好，请注意路况。', 'English listening exercise.', '请开始复述。', '最后一句提示。']
-  assert.equal(renderDeep({ ...course, audioScript: { morning } }, 'morning', root, narrate), true)
-  const track = join(root, deepPath(course, 'morning'))
-  for (const second of [0, 180, 1080, 1560]) {
-    const pcm = execFileSync(process.env.FFMPEG || 'ffmpeg', ['-v', 'error', '-ss', String(second),
-      '-i', track, '-t', '3', '-f', 's16le', '-'])
-    assert.ok(new Int16Array(pcm.buffer, pcm.byteOffset, pcm.length / 2).some(x => Math.abs(x) > 300),
-      `No speech at ${second} seconds`)
-  }
+  const item = renderTrack(course, 'morning', 'deep', root)
+  const report = verifyTrack(join(root,item.path), course, 'morning')
+  assert.ok(report.signal >= 1050 && report.longest < 32)
 })

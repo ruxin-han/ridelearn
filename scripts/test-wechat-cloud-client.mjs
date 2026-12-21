@@ -33,7 +33,7 @@ function harness({ env = 'test-env', result = audio, writeError } = {}) {
       init(options) { init.push(structuredClone(options)) },
       async callFunction(options) {
         calls.push(structuredClone(options))
-        return { result: await result }
+        return { result: await (typeof result === 'function' ? result(options.data) : result) }
       }
     }
   }
@@ -130,4 +130,110 @@ test('a cloud failure or timeout clears its timer and ignores late audio', async
   await new Promise(resolve => setImmediate(resolve))
   assert.equal(h.timers.size, 0)
   assert.equal(h.writes.length, 0)
+})
+
+const versioned = url + '?v=3'
+const partSize = 576 * 1024
+const builtIn = 'https://ruxin-han.github.io/ridelearn/voice-2/static/audio/day-15-evening.m4a?v=3'
+function segment({ id, session, part, voice }, data) {
+  const bytes = data.subarray(part * partSize, (part + 1) * partSize)
+  return {
+    id, session, part, voice, total: data.length, revision: '"release-3"',
+    bytes: bytes.length, base64: bytes.toString('base64')
+  }
+}
+
+test('a full 6 MiB recording can be assembled from 11 parts with at most three requests in flight', async () => {
+  const data = Buffer.alloc(6 * 1024 * 1024)
+  for (let i = 0; i < data.length; i += partSize) data[i] = 7 + i / partSize
+  let current = 0, peak = 0
+  const h = harness({
+    async result(request) {
+      peak = Math.max(++current, peak)
+      if (request.part % 3 === 1) await new Promise(resolve => setImmediate(resolve))
+      current--
+      return segment(request, data)
+    }
+  })
+  const file = await h.api.fetchCloudAudio(builtIn, 'evening')
+  assert.equal(peak, 3)
+  assert.equal(h.calls.length, 11)
+  for (const [part, call] of h.calls.entries()) {
+    assert.deepEqual(call, {
+      name: 'ridelearnCourses',
+      data: { action: 'audioPart', session: 'evening', id: 'day-15', part, voice: 'deep' }
+    })
+  }
+  assert.equal(file.voice, 'deep')
+  assert.equal(h.writes.length, 1)
+  assert.deepEqual(Buffer.from(h.writes[0].data, 'base64'), data)
+  file.remove()
+  assert.deepEqual(h.removed, [file.path])
+  assert.equal(h.timers.size, 0)
+})
+
+test('a missing male recording can fall back to original without mixing narrators', async () => {
+  const data = Buffer.alloc(partSize + 1, 13)
+  for (const unavailable of ['error', 'fallback']) {
+    const h = harness({
+      result(request) {
+        if (request.voice && unavailable === 'error') throw Error('not found')
+        return segment({ ...request, voice: undefined }, data)
+      }
+    })
+    const file = await h.api.fetchCloudAudio(versioned.replace('/audio/', '/deep/audio/'), 'morning')
+    assert.equal(file.voice, undefined)
+    assert.equal(h.calls[0].data.voice, 'deep')
+    assert.equal(h.calls.at(-1).data.voice, undefined)
+    assert.deepEqual(Buffer.from(h.writes[0].data, 'base64'), data)
+    assert.equal(h.timers.size, 0)
+  }
+})
+
+test('cross-course, inconsistent, oversized or truncated parts cannot be played', async () => {
+  const data = Buffer.alloc(partSize + 2, 5)
+  for (const patch of [
+    { part: 0 }, { id: 'day-1' }, { session: 'evening' }, { bytes: 1 }, { base64: '!!!=' },
+    { base64: 'AAAA' }, { total: 6 * 1024 * 1024 + 1 }, { revision: 'changed' }, { voice: 'deep' }
+  ]) {
+    const h = harness({ result: request => ({ ...segment(request, data), ...(request.part ? patch : {}) }) })
+    await assert.rejects(h.api.fetchCloudAudio(versioned, 'morning'))
+    assert.equal(h.writes.length, 0)
+    assert.equal(h.timers.size, 0)
+  }
+  const h = harness()
+  for (const invalid of [builtIn.replace('voice-2', 'voice-1'), builtIn.replace('15', '29'),
+    builtIn.replace('evening', 'morning'), versioned]) {
+    await assert.rejects(h.api.fetchCloudAudio(invalid, 'evening'))
+  }
+  assert.equal(h.calls.length, 0)
+})
+
+test('exit while fetching a part cancels remaining requests and never writes a stale audio file', async () => {
+  let active = true
+  const h = harness({ result: request => {
+    active = false
+    return segment(request, Buffer.alloc(2 * partSize))
+  } })
+  await assert.rejects(h.api.fetchCloudAudio(builtIn, 'evening', () => active))
+  assert.equal(h.calls.length, 1)
+  assert.equal(h.writes.length, 0)
+  assert.equal(h.timers.size, 0)
+})
+
+test('a later male part failing or changing voice retries the complete original from part zero', async () => {
+  const original = Buffer.alloc(partSize + 184, 9)
+  const male = Buffer.alloc(partSize + 200, 20)
+  for (const fault of ['error', 'changed']) {
+    const h = harness({ result(request) {
+      if (request.voice && request.part === 0) return segment(request, male)
+      if (request.voice && fault === 'error') throw Error('timeout')
+      return segment({ ...request, voice: undefined }, original)
+    } })
+    const file = await h.api.fetchCloudAudio(builtIn, 'evening')
+    assert.equal(file.voice, undefined)
+    assert.deepEqual(h.calls.map(c => [c.data.part, c.data.voice]), [[0, 'deep'], [1, 'deep'], [0, undefined], [1, undefined]])
+    assert.equal(h.writes.length, 1)
+    assert.deepEqual(Buffer.from(h.writes[0].data, 'base64'), original)
+  }
 })

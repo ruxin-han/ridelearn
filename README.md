@@ -11,7 +11,7 @@ pnpm install
 pnpm dev:h5
 ```
 
-浏览器打开终端显示的本地地址。H5 端支持系统语音朗读。
+浏览器打开终端显示的本地地址。H5 端默认播放整段课程录音。线上录音需要配置课程服务地址。
 
 ## 构建
 
@@ -33,9 +33,9 @@ pnpm build:app
 在「今日」的「今日双程」旁或「我的」顶部打开「音色设置」，点「原版旁白」或「沉稳男声」试听。只有点击「使用这个音色」才会保存到当前设备。直接关闭或离开页面会停止试听，保留原设置和学习进度。
 
 - 微信小程序和 App 的 28 天内置课程均有两套中文音轨，英语盲听原文共用同一段录音。更新课只有在男声早晚两条音轨都已发布时才会提供男声。播放页会标明本次实际使用的旁白，遇到缺失时使用原版，保留用户偏好。
-- 这个项目的 H5 版用浏览器中文语音试听和朗读，设备缺少匹配的中文男声时会降低音调。预设和选择仅存于本机，不会同步独立网站中的自定义音色。
+- H5 早晚课使用完整录音，试听使用预录样本。额外的对话教练使用浏览器语音。英语前三轮可以单独减速，减速会增加实际播放时间。预设和选择仅存于本机，不会同步独立网站中的自定义音色。
 
-男声音频已包含在源码中，常规构建不需要语音服务或密钥。更新内置课文案后，用 Node 24、FFmpeg、FFprobe、`sherpa-onnx-node@1.13.8` 及对应平台的运行库，按发布工作流配置 `KOKORO_MODEL_DIR` 指向解压的 `kokoro-multi-lang-v1_1`。运行 `npm run audio:deep` 重新生成 106 个中文片段，再运行 `node scripts/build-builtin-audio.mjs` 检查两套音频。周更任务用相同的男声模型生成更新课。
+男声音频已包含在源码中，常规构建不需要语音服务或密钥。更新内置课文案后，用 Node 24、FFmpeg、FFprobe、`sherpa-onnx-node@1.13.8` 及对应平台的运行库，按发布工作流配置 `KOKORO_MODEL_DIR` 指向解压的 `kokoro-multi-lang-v1_1`。运行 `npm run audio:deep` 重新生成 106 个中文片段，再运行 `node scripts/build-builtin-audio.mjs` 检查两套音频。周更任务复用已录制的讲解和练习。更新课的原文节选由两种旁白共用，新增未录音的节选会在构建时本地合成。
 
 部署时先发布课程和音频，确认 `voice-1`、`voice-2` 下的完整音轨可访问，再部署微信云函数并上传小程序。仅替换小程序包时，新音色可能只能使用前台分包播放。
 
@@ -43,7 +43,7 @@ pnpm build:app
 
 微信小程序与原生 App 优先使用平台背景音频管理器。每一程使用一条 30 分钟的在线音轨，包含导读、示例、分段语音提示和自主练习的留白。练习期间没有连续旁白。内置课程的固定地址由 GitHub Pages 发布任务生成，旧版小程序也使用这些地址。
 
-网络播放失败或卡住时，内置课程会尝试加载对应周的分包，云端课程会尝试下载本课再播放。两种备用方式都需要保持前台。播放器只在收到音频进度后显示播放中，失败或提前退出不会自动记录完成。H5 使用浏览器语音接口，无法用来验证微信锁屏播放。
+网络播放失败或卡住时，微信会按片下载整条课程，校验版本、长度及顺序，再从最近位置继续前台播放。下载也失败时，内置课程可进入精简练习，结束不计整课完成。播放器只在收到音频进度后显示播放中，失败或提前退出不会自动记录完成。H5 端的播放结果无法用来验证微信锁屏播放。
 
 微信预览保留合法域名检查。1.4.1 起，微信端通过云函数同步课程、获取更新课的备用音频，避免直接调用 `wx.request` 和 `wx.downloadFile` 访问未配置的域名。后台音频仍由微信原生播放器直接播放。首次加载分包和获取更新课音频需要联网。
 
@@ -52,23 +52,25 @@ pnpm build:app
 在小程序关联的云开发环境中部署 `ridelearnCourses`。生产构建的 `VITE_WECHAT_CLOUD_ENV` 应与部署的环境 ID 一致。使用已登录的微信开发者工具 CLI，在项目根目录执行以下命令。将 `WX_ENV` 和 `WX_APPID` 设为目标环境 ID 和小程序 AppID。
 
 ```bash
-node scripts/stage-wechat-cloud.mjs
+node scripts/stage-wechat-cloud.mjs --catalog-only
 cli cloud functions deploy --env "$WX_ENV" --paths "$PWD/dist/cloudfunctions/ridelearnCourses" --appid "$WX_APPID"
 ```
 
-部署目录包含本次发布的课程目录和早晚音频。重新生成同一批音频后，可在第一条命令后加 `--refresh` 强制重新下载。云函数在收到同步请求时检查缓存，正常每 5 分钟重新获取一次课程清单，超时则返回上次可用版本，1 分钟后再试。更新随包备份时需重新打包部署。小程序启动时先展示本地缓存和随包目录中较新的版本，成功同步后再刷新。课程库和「我的」会标明来源。
+新版部署目录只带课程目录及云函数代码。整条录音由云函数按需分片读取。云函数在收到同步请求时检查缓存，正常每 5 分钟重新获取一次课程清单，超时则返回上次可用版本，1 分钟后再试。更新随包目录时需重新打包部署。小程序启动时先展示本地缓存和随包目录中较新的版本，成功同步后再刷新。课程库和「我的」会标明来源。
 
 ### 播放回归检查
 
 使用 Node.js 24 执行以下检查。第一条模拟播放器事件，最后一条核对微信构建包中的实际音频与课程时间表。
 
 ```bash
-node --test scripts/test-*.mjs server/tests/*.test.mjs
+node --test scripts/test-*.mjs server/tests/*.test.mjs server/audio/*.test.mjs
 pnpm build:weapp
 node scripts/build-builtin-audio.mjs dist/build/mp-weixin
 ```
 
-登录微信开发者工具后，可按 `scripts/check-wechat-preview.mjs` 文件头的说明运行模拟器检查。另用鸿蒙微信扫码真机预览，分别播放内置和云端的早晚课程。确认能听到开场、暂停后能恢复、切至后台和锁屏后下一条提示仍然响起。第一课早间第 28 秒有下一条语音提示，第 2、8、14 分钟开始三轮盲听。提前退出应保持原进度，听完后只记一次。
+在有 FFmpeg 和 FFprobe 的环境中，运行 `KNOWLEDGE_PUBLIC_DIR=dist/english-check node scripts/build-builtin-audio.mjs --render --english-only` 可单独生成两种旁白共 14 条英语早课。渲染会逐秒比对三轮英文原声。重新录制原文时需同步校准 `src/data/builtinAudioPlan.ts` 中的句子边界及 `scripts/verify-english-tracks.mjs` 中的时长。发布时保留原路径，由客户端加上 `?v=3` 更新缓存。
+
+登录微信开发者工具后，可按 `scripts/check-wechat-preview.mjs` 文件头的说明运行模拟器检查。另用鸿蒙微信扫码真机预览，分别播放内置和云端的早晚课程。确认能听到开场、暂停后能恢复、切至后台和锁屏后下一条提示仍然响起。第 1 天早课在 00:00、02:00、04:00 报轮，在 00:06、02:06、04:06 自动播放整篇英文。确认英文开头能听到 “Most people believe”，再锁屏检查下一轮报轮和英文。若显示「前台播放」，请保持页面打开，此时无法验证锁屏。提前退出应保持原进度，听完后只记一次。
 
 ## 课程方法
 
@@ -82,9 +84,9 @@ node scripts/build-builtin-audio.mjs dist/build/mp-weixin
 
 ### 英语专项：深度啃透一份语料
 
-英语线参考尚雯婕公开分享中常被概括的“听写—查清—模仿—背诵到接近原速”训练，并针对骑行安全做了改造：同一段 90—120 秒真实语料连续训练七次，骑行中只做盲听、听辨、跟读和复述，文字听写与原文校对必须停车后完成。最后加入个人观点迁移，避免只会背诵而不会真实表达。
+英语线参考尚雯婕公开分享中常被概括的“听写—查清—模仿—背诵到接近原速”训练，并针对骑行安全做了改造：同一段约 70 秒的原创录音分七课训练，骑行中只做盲听、听辨、跟读和复述，文字听写与原文校对必须停车后完成。最后加入个人观点迁移，避免只会背诵而不会真实表达。
 
-微信小程序和原生 App 的内置英语早课会先播轮次提示，再播放英文原文。三个轮次分别关注主题、人物与关键词、语气与结论。H5 在盲听步骤使用浏览器语音朗读。各端均可自动进入下一阶段，跳过按钮仅供停车后使用。
+微信小程序和原生 App 的内置英语早课会先播轮次提示，再播放英文原文。三个轮次分别关注主题、人物与关键词、语气与结论。三轮结束后进入 13 句精听和跟读。H5 使用同一份英文录音，语速设置只影响英文。各端均可自动进入下一阶段，跳过按钮仅供停车后使用。
 
 ## 安全说明
 
@@ -112,4 +114,24 @@ npm run knowledge:serve
 
 详细配置、接口和生产部署边界见 `server/README.md`。远端课程采用 1、3、7、14 天复习间隔；完成时间保存在设备本地，不上传个人学习记录。
 
-远端活动课程会生成早晚各约 30 分钟的 M4A 后台音频，包含来源摘要、阶段提示和主动回忆时间。GitHub Actions 每周更新知识快照、复用既有音频缓存并发布静态同步接口。微信云函数、H5 和 App 默认从 `https://ruxin-han.github.io/ridelearn` 获取新课程，失败时自动回退。
+远端活动课程会生成早晚各约 30 分钟的 M4A 后台音频，包含来源摘要、阶段提示和主动回忆时间。GitHub Actions 每周更新知识快照、重建整套录音并发布静态同步接口。微信云函数、H5 和 App 默认从 `https://ruxin-han.github.io/ridelearn` 获取新课程，失败时自动回退。
+
+## 1.6.0 整课录音与发布检查
+
+课程文本在 `server/audio/builtin-lessons.mjs`、`paper-notes.mjs`、`listening.mjs` 和 `workshops.mjs`。每课安排主讲、对照案例、独立作答和参考答案。目录 117 的 28 门更新课附中文导读。之后新增且尚无人工导读的课程使用来源完整句和学科练习。资料身份核验不代表复现实验。练习中的示范回答供学员自行对照。
+
+使用 Node 24、FFmpeg、FFprobe。可通过 FFMPEG 和 FFPROBE 环境变量指定本地程序路径。首次录制双语素材需安装上文的男声模型，原版录制使用 macOS 的普通话和英语声音。仓库 `server/audio/recordings` 已保存分段母带。改稿后执行 `node --input-type=module -e "import {buildBank,packSources} from './server/audio/bank.mjs'; buildBank(); packSources()"` 更新母带。对于每周新增的来源节选，Linux 环境安装 espeak-ng 即可。
+
+在干净的输出目录和独立数据库生成本次快照的录音。重新发布同一批课程不需要重新采集。
+
+```bash
+export KNOWLEDGE_PUBLIC_DIR="$PWD/dist/publication"
+export KNOWLEDGE_DB_PATH="$PWD/dist/publication.sqlite"
+export KNOWLEDGE_PUBLIC_BASE_URL=https://ruxin-han.github.io/ridelearn
+node server/audio/generate.mjs --both
+node server/static-export.mjs
+node scripts/build-builtin-audio.mjs --render
+node scripts/check-publication.mjs
+```
+
+检查成品的完整解码、四段开头、逐段有声时长、整条音频时长、英文三轮原声、双音色配对和文件校验值。连续至少 2 秒低于 −45 dB 计作静音。有声时长包含提问和反馈。早课至少 17 分 30 秒、晚课至少 16 分钟有声，连续静音不超过 32 秒。质量报告随静态目录的 quality 文件夹发布。

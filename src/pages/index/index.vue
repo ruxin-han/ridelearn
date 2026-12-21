@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { onHide, onShow } from '@dcloudio/uni-app'
-import { englishListeningScript, lessons, principles, trackColors, type Difficulty, type Lesson } from '../../data/curriculum'
+import { listeningTitle } from '../../data/builtinAudioPlan'
+import { lessons, principles, trackColors, type Difficulty, type Lesson } from '../../data/curriculum'
 import {
   playBackgroundLesson, resumeBackgroundLesson, seekBackgroundLesson,
   setPlaybackHidden, stopBackgroundLesson, type PlaybackState
@@ -9,6 +10,8 @@ import {
 import { localCatalog, syncRemoteCourses, type CourseSyncResult } from '../../services/courseSync'
 import { lessonNarration, narratorKey, narratorLabel, narrators, previewNarrator, readNarrator, type Narrator, type SampleState } from '../../services/narration'
 // #ifdef H5
+import { builtinAudioPlan, builtinStreamPath } from '../../data/builtinAudioPlan'
+import { startWebLesson } from '../../services/webListening'
 import { chineseSpeech } from '../../services/narration'
 // #endif
 import aiBriefing from '../../data/ai-briefing.json'
@@ -104,14 +107,14 @@ const transcript = ref('')
 const isListening = ref(false)
 const coachFeedback = ref<string[]>([])
 const mastery = ref<'practicing' | 'developing' | 'mastered'>('practicing')
-let timer: ReturnType<typeof setInterval> | null = null
 let coachTimer: ReturnType<typeof setInterval> | null = null
-let rideAutoTimer: ReturnType<typeof setTimeout> | null = null
+let coachPromptTimer: ReturnType<typeof setTimeout> | null = null
 let recognition: { start: () => void; stop: () => void } | null = null
 const rideLesson = ref<Lesson | null>(null)
 const playback = ref<PlaybackState>('loading')
 const playbackError = ref('')
 const foregroundOnly = ref(false)
+const compactPractice = ref(false)
 const playbackLabels: Record<PlaybackState, string> = {
   loading: '正在加载音频', playing: '播放中', practice: '练习中', paused: '已暂停', error: '未能播放'
 }
@@ -120,6 +123,25 @@ const today = computed(() => allLessons.value[currentDay.value - 1] || allLesson
 const completedCount = computed(() => Object.values(completed.value).filter(Boolean).length)
 const progress = computed(() => Math.round((completedCount.value / Math.max(2, allLessons.value.length * 2)) * 100))
 const sessionSteps = computed(() => (rideLesson.value || today.value)[rideSession.value])
+const englishToday = computed(() => today.value.track === 'english' && !today.value.remote)
+const listening = computed(() => rideLesson.value?.track === 'english' && !rideLesson.value.remote && rideSession.value === 'morning')
+const rideTitle = computed(() => listening.value ? listeningTitle(seconds.value) : sessionSteps.value[rideIndex.value])
+// #ifdef H5
+let webListening: ReturnType<typeof startWebLesson> | undefined
+const speedModes = { auto: '自动渐进', slow: '慢速', standard: '标准' }
+const savedSpeed = uni.getStorageSync('ridelearn-listening-speed')
+const speedMode = ref<keyof typeof speedModes>(savedSpeed === 'standard' || savedSpeed === 'slow' ? savedSpeed : 'auto')
+const listeningRate = computed(() => {
+  if (speedMode.value === 'slow') return 0.68
+  if (speedMode.value === 'standard') return 0.90
+  const n = lessons.filter(item => item.track === 'english' && completed.value[item.id + '-morning']).length
+  return n < 3 ? 0.68 : n < 5 ? 0.76 : n < 7 ? 0.84 : 0.92
+})
+function selectSpeed(mode: keyof typeof speedModes) {
+  speedMode.value = mode
+  uni.setStorageSync('ridelearn-listening-speed', mode)
+}
+// #endif
 const stageOffsets = computed(() => {
   let elapsed = 0
   return sessionSteps.value.map(step => {
@@ -207,11 +229,24 @@ onHide(() => {
   setPlaybackHidden(true)
 })
 onShow(() => setPlaybackHidden(false))
+function stopWebAudio() {
+  // #ifdef H5
+  webListening?.stop()
+  webListening = undefined
+  window.speechSynthesis?.cancel()
+  // #endif
+}
+
+function updateRideTime(position: number) {
+  seconds.value = Math.floor(position)
+  rideIndex.value = Math.max(0, stageOffsets.value.filter(start => start <= position).length - 1)
+}
+
 onUnmounted(() => {
+  stopWebAudio()
   closeVoices()
   stopBackgroundLesson()
-  if (timer) clearInterval(timer)
-  if (rideAutoTimer) clearTimeout(rideAutoTimer)
+  if (coachPromptTimer) clearTimeout(coachPromptTimer)
   if (coachTimer) clearInterval(coachTimer)
 })
 
@@ -222,40 +257,48 @@ function startRide(session: Session) {
     return
   }
   const lesson = rideLesson.value = today.value
-  rideVoice.value = narrator.value
   rideSession.value = session
   rideIndex.value = 0
   seconds.value = 0
+  compactPractice.value = false
   showRide.value = true
-  // #ifndef H5
   const track = lessonNarration(lesson, session, narrator.value)
   rideVoice.value = track.voice
+  // #ifndef H5
   playBackgroundLesson(lesson.day, session, lesson.title, {
     onOriginalFallback() { rideVoice.value = 'original' },
     onState(state, mode, message) {
       playback.value = state
       foregroundOnly.value = mode !== 'background'
+      compactPractice.value = mode === 'packaged'
       playbackError.value = message || ''
     },
-    onTimeUpdate(position) {
-      seconds.value = Math.floor(position)
-      rideIndex.value = Math.max(0, stageOffsets.value.filter(start => start <= position).length - 1)
-    },
-    onEnded: finishRide
+    onTimeUpdate: updateRideTime,
+    onEnded: finishRide,
+    onPracticeEnd: finishPractice
   }, track.url, !!lesson.remote, track.voice)
   // #endif
   // #ifdef H5
-  timer = setInterval(() => seconds.value++, 1000)
-  playCurrentStep(`${session === 'morning' ? '早间输入' : '晚间输出'}开始。`)
-  // #endif
-}
-
-function startEveningSession() {
-  // #ifdef H5
-  startCoach()
-  // #endif
-  // #ifndef H5
-  startRide('evening')
+  stopWebAudio()
+  playbackError.value = ''
+  foregroundOnly.value = false
+  const base = String(import.meta.env.VITE_KNOWLEDGE_API_BASE || 'https://ruxin-han.github.io/ridelearn').replace(/\/$/, '')
+  const url = lesson.remote ? track.url : base + builtinStreamPath(lesson.day, session, track.voice)
+  const practice = listening.value ? {
+    plan: builtinAudioPlan(lesson.day, session, track.voice).filter(cue => cue.path.startsWith('/static/')),
+    rate: listeningRate.value
+  } : undefined
+  webListening = startWebLesson(url, {
+    onTime: updateRideTime,
+    onEnd: finishRide,
+    onState(state) { playback.value = state },
+    onFallback() { foregroundOnly.value = compactPractice.value = true },
+    onPracticeEnd: finishPractice,
+    onError(message) {
+      playback.value = 'error'
+      playbackError.value = message
+    }
+  }, practice)
   // #endif
 }
 
@@ -340,7 +383,7 @@ function nextCoachStage() {
     coachStage.value++
     transcript.value = ''
     coachSeconds.value = 0
-    setTimeout(() => speak(coachPrompt.value), 500)
+    coachPromptTimer = setTimeout(() => speak(coachPrompt.value), 500)
   } else {
     mastery.value = 'mastered'
     speak('你已经能够独立解释、举例并说出边界。本次训练完成。')
@@ -350,10 +393,10 @@ function nextCoachStage() {
 function finishCoach() {
   recognition?.stop()
   if (coachTimer) clearInterval(coachTimer)
-  recordCompletion(`${today.value.id}-evening`, mastery.value === 'mastered')
-  persist()
+  if (coachPromptTimer) clearTimeout(coachPromptTimer)
+  stopWebAudio()
   showCoach.value = false
-  uni.showToast({ title: mastery.value === 'mastered' ? '已达到掌握标准' : '练习已保存', icon: 'none' })
+  uni.showToast({ title: mastery.value === 'mastered' ? '已达到掌握标准' : '对话练习已结束', icon: 'none' })
 }
 
 function speak(text: string) {
@@ -366,65 +409,29 @@ function speak(text: string) {
   // #endif
 }
 
-function playCurrentStep(prefix = '') {
-  const instruction = `${prefix}${sessionSteps.value[rideIndex.value]}`
-  const shouldPlayEnglish = rideSession.value === 'morning'
-    && today.value.track === 'english'
-    && /盲听|英文原声|英文素材/.test(instruction)
-  if (!shouldPlayEnglish) {
-    speak(instruction)
-    scheduleAutoAdvance()
-    return
-  }
-  // #ifdef H5
-  if ('speechSynthesis' in window) {
-    window.speechSynthesis.cancel()
-    const guide = chineseSpeech(`${instruction}。下面开始播放，原文暂不显示。`, narrator.value)
-    const passage = new SpeechSynthesisUtterance(englishListeningScript)
-    passage.lang = 'en-US'
-    passage.rate = 0.88
-    window.speechSynthesis.speak(guide)
-    window.speechSynthesis.speak(passage)
-    scheduleAutoAdvance()
-    return
-  }
-  // #endif
-  speak(instruction)
-  scheduleAutoAdvance()
-}
-
-function scheduleAutoAdvance() {
-  if (rideAutoTimer) clearTimeout(rideAutoTimer)
-  const step = sessionSteps.value[rideIndex.value]
-  const minutes = Number(step.match(/(\d+)\s*分钟/)?.[1] || 2)
-  rideAutoTimer = setTimeout(() => advanceRideStep(), minutes * 60 * 1000)
-}
-
-function advanceRideStep() {
-  if (rideIndex.value < sessionSteps.value.length - 1) {
-    rideIndex.value++
-    playCurrentStep('上一阶段已完成。')
-  } else {
-    speak('本次学习已完成，进度已经记录。')
-    finishRide()
-  }
-}
-
 function nextStep() {
-  // #ifndef H5
   const target = stageOffsets.value[rideIndex.value + 1]
-  if (target !== undefined) seekBackgroundLesson(target)
+  if (target === undefined) return
+  // #ifndef H5
+  seekBackgroundLesson(target)
   // #endif
   // #ifdef H5
-  if (rideAutoTimer) clearTimeout(rideAutoTimer)
-  advanceRideStep()
+  webListening?.seek(target)
   // #endif
+}
+
+function finishPractice() {
+  if (!showRide.value || !rideLesson.value) return
+  stopWebAudio()
+  showRide.value = false
+  rideLesson.value = null
+  uni.showToast({ title: '精简练习结束，未计入课程完成', icon: 'none' })
 }
 
 function finishRide() {
   if (!showRide.value || !rideLesson.value) return
-  if (timer) clearInterval(timer)
-  if (rideAutoTimer) clearTimeout(rideAutoTimer)
+  if (compactPractice.value) return finishPractice()
+  stopWebAudio()
   // #ifndef H5
   stopBackgroundLesson()
   // #endif
@@ -437,8 +444,7 @@ function finishRide() {
 }
 
 function exitRide() {
-  if (timer) clearInterval(timer)
-  if (rideAutoTimer) clearTimeout(rideAutoTimer)
+  stopWebAudio()
   // #ifndef H5
   stopBackgroundLesson()
   // #endif
@@ -517,11 +523,21 @@ const tabs = [
           <view class="session-time"><text class="time-large">30</text><text>分钟</text></view>
           <view class="session-main">
             <text class="session-tag">去程 · 输入</text>
-            <text class="session-title">听懂一个核心概念</text>
-            <text class="session-desc">{{ isFirstTrackLesson ? '先验唤醒 → 精听 → 跟随作答 → 一句话总结' : '回忆 → 精听 → 跟随作答 → 一句话总结' }}</text>
+            <text class="session-title">{{ englishToday ? '三轮英文盲听' : '听懂一个核心概念' }}</text>
+            <text v-if="englishToday" class="session-desc">第 6 秒开始英文原声 → 逐句精听 → 跟读</text>
+            <text v-else class="session-desc">{{ isFirstTrackLesson ? '先验唤醒 → 精听 → 跟随作答 → 一句话总结' : '回忆 → 精听 → 跟随作答 → 一句话总结' }}</text>
           </view>
           <button class="round-play" aria-label="播放去程课程" @click="startRide('morning')"><view class="play-mark"></view></button>
         </view>
+        <!-- #ifdef H5 -->
+        <view v-if="englishToday" class="listening-speed">
+          <view>英语盲听语速 <text>{{ speedModes[speedMode] }} {{ listeningRate.toFixed(2) }}×</text></view>
+          <view>
+            <button v-for="(label, mode) in speedModes" :key="mode" :class="{ chosen: speedMode === mode }" @click="selectSpeed(mode)">{{ label }}</button>
+          </view>
+          <text class="speed-note">仅调整三轮英文原文。放慢语速会延长实际播放时间。</text>
+        </view>
+        <!-- #endif -->
         <view class="session-card evening">
           <view class="session-time"><text class="time-large">30</text><text>分钟</text></view>
           <view class="session-main">
@@ -529,8 +545,11 @@ const tabs = [
             <text class="session-title">把知识说成自己的</text>
             <text class="session-desc">回忆 → 复述 → 校准 → 明日线索</text>
           </view>
-          <button class="round-play dark" aria-label="开始返程练习" @click="startEveningSession">◉</button>
+          <button class="round-play dark" aria-label="开始返程练习" @click="startRide('evening')">◉</button>
         </view>
+        <!-- #ifdef H5 -->
+        <button class="coach-entry" @click="startCoach">停车后练习 · 对话教练 ›</button>
+        <!-- #endif -->
 
         <view class="recall-card">
           <text class="quote-mark">“</text>
@@ -600,17 +619,24 @@ const tabs = [
       <view class="ride-top"><text>{{ rideSession === 'morning' ? '去程 · 输入' : '返程 · 输出' }}</text><text class="ride-elapsed">{{ timeLabel }}</text></view>
       <view class="pulse-wrap"><view class="pulse p1"></view><view class="pulse p2"></view><view class="voice-core">◖</view></view>
       <!-- #ifdef H5 -->
-      <text class="ride-kicker">自动进行中 · {{ rideIndex + 1 }} / {{ sessionSteps.length }} · {{ narratorLabel(rideVoice) }}</text>
-      <text class="ride-title">{{ sessionSteps[rideIndex] }}</text>
-      <text class="ride-hint">无需触碰屏幕，阶段结束后会自动继续 · 耳机音量请勿遮蔽环境声</text>
-      <button class="ride-next" @click="nextStep">{{ rideIndex === sessionSteps.length - 1 ? '停车后可提前结束' : '停车后可手动跳到下一步' }}</button>
+      <text class="ride-kicker">{{ playbackLabels[playback] }} · {{ rideIndex + 1 }} / {{ sessionSteps.length }} · {{ narratorLabel(rideVoice) }}</text>
+      <text class="ride-title">{{ rideTitle }}</text>
+      <text v-if="playbackError" class="ride-error">{{ playbackError }}</text>
+      <text v-else class="ride-hint">{{ compactPractice ? '完整音轨暂不可用，已切换到精简练习，不计入课程完成。请保持页面打开。' : '阶段结束后会自动继续。' }}请停车后再操作。</text>
+      <button v-if="playbackError" class="ride-next" @click="startRide(rideSession)">重新播放</button>
+      <button v-else-if="playback === 'paused'" class="ride-next" @click="webListening?.resume()">继续播放</button>
+      <view v-else-if="playback === 'playing'" class="web-controls">
+        <button v-if="!foregroundOnly" class="ride-next" @click="webListening?.pause()">暂停</button>
+        <button v-if="rideIndex < sessionSteps.length - 1" class="ride-next" @click="nextStep">跳到下一步</button>
+      </view>
       <!-- #endif -->
       <!-- #ifndef H5 -->
       <text class="ride-kicker">{{ playbackLabels[playback] }} · {{ rideIndex + 1 }} / {{ sessionSteps.length }} · {{ narratorLabel(rideVoice) }}</text>
-      <text class="ride-title">{{ sessionSteps[rideIndex] }}</text>
+      <text class="ride-title">{{ rideTitle }}</text>
       <text v-if="rideVoice !== narrator" class="ride-hint">本次音轨暂不支持所选音色，已使用原版旁白。</text>
       <text v-if="playbackError" class="ride-error">{{ playbackError }}</text>
-      <text v-else class="ride-hint">{{ foregroundOnly ? '已切换到前台播放，请保持小程序打开。' : '语音提示之间留有练习时间，会自动继续。' }}请停车后再操作。</text>
+      <text v-else-if="compactPractice" class="ride-hint">完整音轨暂不可用，已切换到精简练习，不计入课程完成。请保持前台播放，停车后再操作。</text>
+      <text v-else class="ride-hint">{{ foregroundOnly ? '已切换到前台播放，请保持应用打开。' : '语音提示之间留有练习时间，会自动继续。' }}请停车后再操作。</text>
       <button v-if="playback === 'error'" class="ride-next" @click="startRide(rideSession)">重新播放</button>
       <button v-else-if="playback === 'paused'" class="ride-next" @click="resumeBackgroundLesson()">继续播放</button>
       <button v-else-if="playback !== 'loading' && rideIndex < sessionSteps.length - 1" class="ride-next" @click="nextStep">停车后可跳到下一步</button>
@@ -663,7 +689,7 @@ const tabs = [
         <text class="voice-note">去程和返程都使用所选中文旁白，英语听力保留原声。新课暂缺所选音色时会使用原版旁白。</text>
         <!-- #endif -->
         <!-- #ifdef H5 -->
-        <text class="voice-note">网页版使用设备的中文语音，男声不可用时会降低音调。英语听力保留原声。</text>
+        <text class="voice-note">早晚课程使用预录旁白，英文保留原声。对话教练使用设备的中文语音。</text>
         <!-- #endif -->
         <button class="primary-button voice-apply" :disabled="draftVoice === narrator || (sampleState !== 'playing' && sampleState !== 'ended')" @click="saveVoice">
           {{ draftVoice === narrator ? '当前使用' + narratorLabel(narrator) : '使用这个音色' }}
@@ -715,3 +741,17 @@ const tabs = [
     </view>
   </view>
 </template>
+
+<!-- #ifdef H5 -->
+<style>
+.listening-speed { padding: 14px 16px; background: #faf8f1; border: 1px solid #17241d20; border-radius: 16px; margin: 10px 0; font-size: 14px; font-weight: 600 }
+.listening-speed > uni-view { display: flex; justify-content: space-between; gap: 8px }
+.listening-speed uni-text { color: #bf4e2e }
+.listening-speed .speed-note { display: block; margin-top: 9px; font-size: 12px; font-weight: 400; color: #59615b }
+.coach-entry { display: flex; justify-content: center; align-items: center; height: 44px; border-radius: 14px; font-size: 14px; background: #e4eae3; color: #345845 }
+.web-controls { display: flex; gap: 12px; width: 100%; max-width: 480px; margin-top: auto }
+.web-controls .ride-next { flex: 1 }
+.listening-speed uni-button { display: flex; justify-content: center; align-items: center; flex: 1; height: 40px; padding: 0; margin-top: 10px; font-size: 13px; background: #eae4d8; color: #505b54 }
+.listening-speed uni-button.chosen { background: #18251d; color: white }
+</style>
+<!-- #endif -->

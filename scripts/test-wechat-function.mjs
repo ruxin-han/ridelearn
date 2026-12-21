@@ -318,3 +318,91 @@ test('bad or slow male audio falls back within the deadline to packaged or onlin
     }
   }
 })
+
+const partBytes = 576 * 1024
+const largeAudio = Buffer.concat([
+  box('ftyp', Buffer.from('M4A ')), box('moov', Buffer.alloc(8)),
+  box('mdat', Buffer.alloc(2 * partBytes + 111, 12))
+])
+const firstPart = { action: 'audioPart', id: 'day-1', session: 'morning', part: 0 }
+function rangeReply(data, part) {
+  const start = part * partBytes
+  const end = Math.min(start + partBytes, data.length)
+  return {
+    status: 206, body: data.subarray(start, end),
+    headers: { 'content-range': 'bytes ' + start + '-' + (end - 1) + '/' + data.length, etag: '"media-v3"' }
+  }
+}
+
+test('bounded audio parts use the matching built-in week and voice and reconstruct the exact file', async () => {
+  for (const day of [1, 7, 8, 14, 15, 21, 22, 28]) {
+    for (const deep of [false, true]) {
+      const id = 'day-' + day
+      const request = { ...firstPart, id, ...(deep ? { voice: 'deep' } : {}) }
+      const folder = deep ? 'voice-' + Math.ceil(day / 14) : 'week-' + Math.ceil(day / 7)
+      const h = harness({ replies: [0, 1, 2].map(index => rangeReply(largeAudio, index)) })
+      const chunks = []
+      for (let part = 0; part < 3; part++) {
+        const result = await h.main({ ...request, part, url: 'https://example.test/other' })
+        assert.equal(result.part, part)
+        assert.equal(result.id, id)
+        assert.equal(result.session, 'morning')
+        assert.equal(result.voice, request.voice)
+        assert.equal(result.total, largeAudio.length)
+        assert.equal(result.revision, '"media-v3"')
+        assert(result.base64.length <= 768 * 1024)
+        assert.equal(h.requests[part].url, origin + '/' + folder + '/static' + track(id, 'morning') + '?v=3')
+        assert.equal(h.requests[part].headers.Range, 'bytes=' + part * partBytes + '-' + ((part + 1) * partBytes - 1))
+        assert.equal(h.requests[part].headers['Accept-Encoding'], 'identity')
+        chunks.push(result.base64)
+      }
+      assert.deepEqual(Buffer.from(chunks.join(''), 'base64'), largeAudio)
+      assert.equal(h.timers.size, 0)
+    }
+  }
+})
+
+test('updated course requests use approved current sources, including caches that ignore Range', async () => {
+  for (const deep of [true, false]) {
+    const h = harness({ replies: [json(deep ? withDeep() : catalog()), { body: largeAudio, headers: { etag: 'v' } }] })
+    const result = await h.main({ ...firstPart, id: first, session: 'evening', part: 2, voice: 'deep' })
+    assert.equal(result.voice, deep ? 'deep' : undefined)
+    assert.equal(result.total, largeAudio.length)
+    assert.deepEqual(Buffer.from(result.base64, 'base64'), largeAudio.subarray(2 * partBytes))
+    assert.deepEqual(h.requests.map(r => r.url), [syncUrl, origin + (deep ? '/deep' : '') + track(first, 'evening') + '?v=3'])
+  }
+  const retired = harness({ release: catalog(1), replies: [json(catalog(2, second))] })
+  await assert.rejects(retired.main({ ...firstPart, id: first }))
+  assert.deepEqual(retired.requests.map(r => r.url), [syncUrl])
+})
+
+test('part requests reject wrong identities, path fragments and invalid indexes before network activity', async () => {
+  const h = harness()
+  for (const patch of [
+    { id: 'day-0' }, { id: 'day-29' }, { id: 'day-01' }, { id: 'day-2/../day-1' }, { id: ['day-1'] },
+    { part: undefined }, { part: '1' }, { part: -1 }, { part: 11 }, { part: 0.5 },
+    { voice: 'other' }, { session: 'other' }
+  ]) await assert.rejects(h.main({ ...firstPart, ...patch }))
+  assert.deepEqual(h.requests, [])
+})
+
+test('part requests reject partial or incorrect ranges, missing validators, redirects and excessive sizes', async () => {
+  const valid = rangeReply(largeAudio, 0)
+  for (const reply of [
+    { ...valid, body: valid.body.subarray(0, -1) },
+    { ...valid, body: Buffer.alloc(partBytes) },
+    { ...valid, headers: { ...valid.headers, etag: '' } },
+    { ...valid, headers: { ...valid.headers, 'content-encoding': 'gzip' } },
+    { ...valid, headers: { ...valid.headers, 'content-range': 'bytes 0-589823/6291457' } },
+    { ...valid, headers: { ...valid.headers, 'content-range': 'bytes 1-589824/1500000' } },
+    { ...valid, body: largeAudio, status: 206 },
+    { status: 302, headers: { location: 'https://example.test/track' } },
+    { body: largeAudio.subarray(0, -1), headers: { etag: 'incomplete' } },
+    { stall: true }
+  ]) {
+    const h = harness({ replies: [reply] })
+    await assert.rejects(h.main(firstPart))
+    assert.equal(h.requests.length, 1)
+    assert.equal(h.timers.size, 0)
+  }
+})

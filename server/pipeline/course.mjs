@@ -4,7 +4,11 @@ import { cleanText } from './normalize.mjs'
 const trackNames = { english: '英语能力', expression: '表达能力', psychology: '心理学', ai: '大模型' }
 
 export function decomposeKnowledge(candidate) {
-  const summary = cleanText(candidate.abstract).slice(0, 900)
+  const original = cleanText(candidate.abstract)
+  const excerpt = original.slice(0, 900)
+  const lastComplete = Math.max(...Array.from(excerpt.matchAll(/[。！？]|[.!?](?=\s)/g), m => m.index + 1))
+  const summary = original.length <= 900 ? original
+    : lastComplete > 0 ? excerpt.slice(0,lastComplete) : excerpt.slice(0,899).replace(/\s+\S*$/, '') + '…'
   const claims = summary.split(/(?<=[.!?。！？])\s+/).filter(Boolean).slice(0, 3)
   const concepts = [...new Set(candidate.title.toLowerCase().match(/[a-z][a-z-]{3,}/g) || [])].slice(0, 8)
   return { summary, claims, concepts }

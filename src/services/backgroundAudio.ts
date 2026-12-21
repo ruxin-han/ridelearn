@@ -1,4 +1,4 @@
-import { audioPackage, builtinAudioPlan, BUILTIN_DURATION, type Narrator } from '../data/builtinAudioPlan'
+import { audioPackage, builtinAudioPlan, builtinStreamPath, BUILTIN_DURATION, type Narrator } from '../data/builtinAudioPlan'
 import { cloudEnabled, fetchCloudAudio } from './wechatCloud'
 
 type Session = 'morning' | 'evening'
@@ -11,6 +11,7 @@ export interface BackgroundAudioCallbacks {
   onState?: (state: PlaybackState, mode: Mode, message?: string) => void
   onTimeUpdate?: (seconds: number, duration: number) => void
   onEnded?: () => void
+  onPracticeEnd?: () => void
 }
 
 // WeChat returns one manager per app. Bind once, and detach the previous
@@ -74,9 +75,11 @@ class LessonPlayer {
   private download?: { abort(): void }
   private cloudFile?: { remove(): void }
   private watchdog?: ReturnType<typeof setTimeout>
-  private gap?: ReturnType<typeof setInterval>
+  private gap?: ReturnType<typeof setTimeout>
   private position = 0
   private duration = 0
+  private pendingSeek?: { target: number; retryWhenReady: boolean }
+  private positionAt = Date.now()
   private didStart = false
   private played = false
   private hidden = false
@@ -129,24 +132,52 @@ class LessonPlayer {
 
   started(audio: Manager | Inner) {
     if (!this.owns(audio)) return
+    if (this.state === 'paused' && (this.mode !== 'background' || audio.paused)) return
     this.didStart = true
     this.guard()
-    if (this.state === 'paused') this.status('loading')
+    if (this.state === 'paused') {
+      this.positionAt = Date.now()
+      this.status('loading')
+    }
   }
 
   progress(audio: Manager | Inner) {
     if (!this.owns(audio) || audio.paused || this.state === 'paused' || !(audio.currentTime > 0)) return
-    const position = audio.currentTime
-    // Some clients briefly expose the previous track's final timestamp after
-    // replacing src. A new stream always starts at zero.
-    if (this.mode === 'background' && !this.played && position >= BUILTIN_DURATION - 10) return
+    const excerpt = this.mode === 'packaged' && this.plan[this.clip].excerpt
+    if (excerpt && audio.currentTime >= excerpt.end) {
+      this.finishClip(excerpt.end - excerpt.start)
+      return
+    }
+    const position = audio.currentTime - (excerpt ? excerpt.start : 0)
+    if (position <= 0) return
+    // Even after the first valid progress update, the singleton manager
+    // can surface a previous track's final timestamp. A locked phone can
+    // legitimately report a long gap, bounded by the time since progress.
+    if (this.staleFinalPosition(position)) return
+    const seek = this.pendingSeek
+    if (seek) {
+      const beforeTarget = seek.target >= this.position ? position < seek.target : position > seek.target + 1
+      if (beforeTarget) {
+        // A seek issued before the duration arrived can be ignored by native audio.
+        if (seek.retryWhenReady && audio.duration > 0) this.requestSeek(audio, seek.target)
+        return
+      }
+      this.pendingSeek = undefined
+    }
     if (this.played && position === this.position) return
     this.played = true
     this.position = position
-    this.duration = audio.duration || this.duration
+    this.positionAt = Date.now()
+    this.duration = excerpt ? excerpt.end - excerpt.start : audio.duration || this.duration
     this.guard(18000)
     if (this.state !== 'playing') this.status('playing')
     this.report()
+  }
+
+  private staleFinalPosition(seconds: number) {
+    const elapsed = Math.max(0, Date.now() - this.positionAt) / 1000
+    const anchor = this.pendingSeek?.target ?? this.position
+    return this.mode === 'background' && seconds >= BUILTIN_DURATION - 10 && seconds > anchor + elapsed + 2
   }
 
   private report() {
@@ -172,90 +203,129 @@ class LessonPlayer {
   }
 
   ended(audio: Manager | Inner) {
-    if (!this.owns(audio) || !this.played) return
-    const end = Math.max(this.position, audio.currentTime || 0)
+    if (!this.owns(audio) || this.state === 'paused') return
+    if (this.staleFinalPosition(audio.currentTime)) return
+    if (!this.played && !(this.mode === 'background' && this.didStart && audio.currentTime >= BUILTIN_DURATION - 10)) return
+    const excerpt = this.mode === 'packaged' && this.plan[this.clip].excerpt
+    const end = Math.max(this.position, (audio.currentTime || 0) - (excerpt ? excerpt.start : 0))
     const length = this.duration || audio.duration
     // A stale end event or a truncated response cannot complete a lesson.
     if (!length || end < length - 2 || (this.mode !== 'packaged' && length < BUILTIN_DURATION - 10)) {
       return this.fallback('音频不完整')
     }
+    if (this.mode !== 'packaged') return this.complete()
+    if (!excerpt && this.plan[this.clip].path === '/static/audio/english.m4a' && length < 70) {
+      return this.error('英文原声不完整，请停车后重新播放。本次未记录完成。')
+    }
+    this.finishClip(length)
+  }
+
+  private finishClip(length: number) {
     clearTimeout(this.watchdog)
     this.played = false
-    if (this.mode !== 'packaged') return this.complete()
     this.releaseInner()
     this.position = length
     this.status('practice')
-    this.gap = setInterval(() => {
-      if (active !== this || this.hidden || this.state !== 'practice') return
-      this.position++
-      this.report()
-      const elapsed = this.plan[this.clip].at + this.position
-      if (elapsed >= (this.plan[this.clip + 1]?.at ?? BUILTIN_DURATION)) {
-        clearInterval(this.gap)
+    const nextAt = this.plan[this.clip + 1]?.at ?? BUILTIN_DURATION
+    // Keep fractional clip lengths from adding up to a minute of timing drift.
+    const step = () => {
+      const delta = Math.min(1, Math.max(0, nextAt - this.plan[this.clip].at - this.position))
+      this.gap = setTimeout(() => {
+        if (active !== this || this.state !== 'practice') return
+        if (this.hidden) return step()
+        this.position += delta
+        this.report()
+        if (this.plan[this.clip].at + this.position < nextAt) return step()
         if (this.clip + 1 === this.plan.length) this.complete()
         else this.playClip(this.clip + 1)
-      }
-    }, 1000)
+      }, this.hidden ? 1000 : Math.max(1, Math.round(delta * 1000)))
+    }
+    step()
   }
 
   private complete() {
     if (active !== this) return
     stopBackgroundLesson()
+    if (this.mode === 'packaged') return this.callbacks.onPracticeEnd?.()
     this.callbacks.onEnded?.()
   }
 
   private fallback(reason = '') {
-    if (active !== this || this.state === 'error') return
-    if (this.mode !== 'background') {
+    if (active !== this || this.state === 'error' || this.state === 'paused') return
+    if (this.mode === 'packaged' || (this.mode === 'download' && this.remote)) {
       const hint = this.remote ? '请检查网络，或先选择内置课程。' : '请联网加载本周音频后重试。'
       return this.error('播放失败（' + reason + '）。' + hint)
     }
-    const resumeAt = this.position
-    this.mode = this.remote ? 'download' : 'packaged'
+    const resumeAt = this.pendingSeek?.target ?? this.position
+    this.pendingSeek = undefined
+    // Prefer the complete recording to the shorter offline exercise clips.
+    // If the stream fails during a seek, retain the requested stage even
+    // before the native player reports its first position there.
+    const shouldDownload = this.mode === 'background' && !!this.source
+    this.mode = shouldDownload ? 'download' : 'packaged'
     this.status('loading')
-    this.guard(20000)
+    this.guard(shouldDownload && cloudEnabled() ? 36000 : 20000)
     this.stopStream()
-    if (this.remote) {
+    if (shouldDownload) {
+      this.position = resumeAt
       if (cloudEnabled()) {
-        fetchCloudAudio(this.source, this.session).then(file => {
-          if (active !== this || this.state === 'error') {
+        fetchCloudAudio(this.source, this.session, () => this.waitingForDownload()).then(file => {
+          if (!this.waitingForDownload()) {
             file.remove()
             return
           }
           this.cloudFile = file
           if (this.voice === 'deep' && file.voice !== 'deep') this.callbacks.onOriginalFallback?.()
           this.playInner(file.path, resumeAt)
-        }).catch(() => this.fallback('云端音频加载失败'))
+        }).catch(() => { if (this.waitingForDownload()) this.fallback('云端音频加载失败') })
         return
       }
       try {
         this.download = uni.downloadFile({
           url: this.source, timeout: 18000,
           success: result => {
-            if (active !== this || this.state === 'error') return
+            if (!this.waitingForDownload()) return
             if (result.statusCode !== 200 || !result.tempFilePath) return this.fallback('HTTP ' + result.statusCode)
             this.playInner(result.tempFilePath, resumeAt)
           },
-          fail: () => { if (this.state !== 'error') this.fallback('下载失败') }
+          fail: () => { if (this.waitingForDownload()) this.fallback('下载失败') }
         })
       } catch { this.fallback('下载不可用') }
       return
     }
+    this.download?.abort()
+    this.download = undefined
+    this.releaseInner()
+    this.cloudFile?.remove()
+    this.cloudFile = undefined
     this.plan = builtinAudioPlan(this.day, this.session, this.voice)
     loadAudioPackage(this.day, this.voice).then(() => {
       if (active !== this || this.state === 'error') return
       this.playClip(this.plan.filter(c => c.at <= resumeAt).length - 1)
-    }).catch(() => this.fallback('分包加载失败'))
+    }).catch(() => {
+      if (active !== this || this.state === 'error') return
+      // The English recording and prompts are in the main package. Only
+      // the day-specific example requires the weekly download.
+      if (this.session !== 'morning' || this.day % 4 !== 1) return this.fallback('分包加载失败')
+      this.plan = this.plan.filter(cue => cue.path.startsWith('/static/'))
+      this.playClip(this.plan.filter(c => c.at <= resumeAt).length - 1)
+    })
+  }
+
+  private waitingForDownload() {
+    return active === this && this.mode === 'download' && this.state === 'loading' && !this.inner
   }
 
   private playClip(index: number) {
     this.clip = index
-    this.playInner(this.plan[index].path, 0)
+    const cue = this.plan[index]
+    this.playInner(cue.path, cue.excerpt?.start ?? 0)
   }
 
   private playInner(path: string, offset: number) {
     this.releaseInner()
-    this.position = this.duration = 0
+    this.position = this.mode === 'download' ? offset : 0
+    this.duration = 0
     this.played = this.didStart = false
     this.status('loading')
     this.guard()
@@ -274,13 +344,25 @@ class LessonPlayer {
   }
 
   seek(seconds: number) {
-    if (!this.played && this.state !== 'practice') return
+    if ((this.state !== 'playing' && this.state !== 'practice') ||
+        !Number.isFinite(seconds) || seconds < 0 || seconds >= BUILTIN_DURATION) return
     if (this.mode === 'packaged') {
       const index = this.plan.findIndex(c => c.at >= seconds)
       if (index !== -1) this.playClip(index)
     } else {
       const audio = this.inner || manager
-      if (audio && this.duration > seconds) audio.seek(seconds)
+      if (audio) this.requestSeek(audio, seconds)
+    }
+  }
+
+  private requestSeek(audio: Manager | Inner, target: number) {
+    const duration = audio.duration || this.duration
+    this.pendingSeek = { target, retryWhenReady: !(duration > 0) }
+    this.positionAt = Date.now()
+    if (duration > 0 && duration <= target) return this.fallback('音频不完整')
+    this.guard(18000)
+    try { audio.seek(target) } catch {
+      if (duration > 0 && this.owns(audio)) this.fallback('跳转失败')
     }
   }
 
@@ -299,6 +381,7 @@ class LessonPlayer {
 
   resume() {
     if (this.state !== 'paused') return
+    this.positionAt = Date.now()
     this.status('loading')
     this.guard()
     const audio = this.inner || manager
@@ -311,7 +394,7 @@ class LessonPlayer {
   }
 
   private releaseInner() {
-    clearInterval(this.gap)
+    clearTimeout(this.gap)
     const audio = this.inner
     this.inner = undefined
     audio?.destroy()
@@ -338,7 +421,9 @@ export function playBackgroundLesson(day: number, session: Session, title: strin
   callbacks: BackgroundAudioCallbacks, remoteUrl?: string, remote = day > 28, voice: Narrator = 'original') {
   stopBackgroundLesson()
   const base = String(import.meta.env.VITE_KNOWLEDGE_API_BASE || '').replace(/\/$/, '')
-  const url = remote ? remoteUrl : base && base + builtinAudioPlan(day, session, voice)[0].path
+  const track = remoteUrl?.match(/^https:\/\/ruxin-han\.github\.io\/ridelearn\/(?:deep\/)?audio\/remote-[a-f0-9]{16}-(?:morning|evening)\.m4a$/)
+    ? remoteUrl + '?v=3' : remoteUrl
+  const url = remote ? track : base && base + builtinStreamPath(day, session, voice)
   active = new LessonPlayer(day, session, title, callbacks, remote, voice)
   active.start(url && /^https:\/\//i.test(url) ? url : '')
 }

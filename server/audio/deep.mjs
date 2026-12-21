@@ -1,8 +1,5 @@
-import { execFileSync } from 'node:child_process'
-import { mkdirSync, mkdtempSync, renameSync, rmSync, statSync } from 'node:fs'
 import { createRequire } from 'node:module'
-import { resolve, dirname } from 'node:path'
-import { buildAudioPlan, plannedDuration } from './plan.mjs'
+import { resolve } from 'node:path'
 
 // Match the original Mandarin cues before switching to the English recording.
 // Reserve headroom for peaks and AAC encoding.
@@ -62,37 +59,5 @@ export function createNarrator(modelDir) {
       offset += part.length
     }
     sherpa.writeWave(path, { samples, sampleRate: tts.sampleRate })
-  }
-}
-
-export function renderDeep(course, session, root, narrate) {
-  const relative = deepPath(course, session)
-  if (!relative) return false
-  const output = resolve(root, relative)
-  const cached = statSync(output, { throwIfNoEntry: false })
-  if (cached?.isFile() && cached.size && process.env.AUDIO_FORCE !== 'true') return false
-  mkdirSync(dirname(output), { recursive: true })
-  const work = mkdtempSync(resolve(dirname(output), '.render-'))
-  try {
-    const plan = buildAudioPlan(course, session)
-    const inputs = plan.flatMap(({ text, targetSeconds }, index) => {
-      const path = resolve(work, `${index}.wav`)
-      narrate(text, path, targetSeconds)
-      return ['-i', path]
-    })
-    const filters = plan.map(({ targetSeconds }, i) =>
-      `[${i}:a]${narrationFilter},aresample=22050,apad,atrim=duration=${targetSeconds},asetpts=PTS-STARTPTS[c${i}]`)
-    filters.push(plan.map((_, i) => `[c${i}]`).join('') + `concat=n=${plan.length}:v=0:a=1[out]`)
-    const track = resolve(work, 'track.m4a')
-    execFileSync(process.env.FFMPEG || 'ffmpeg', ['-hide_banner', '-loglevel', 'error', ...inputs,
-      '-filter_complex', filters.join(';'), '-map', '[out]', '-c:a', 'aac', '-b:a', '16k',
-      '-ar', '22050', '-ac', '1', '-movflags', '+faststart', track])
-    const seconds = Number(execFileSync(process.env.FFPROBE || 'ffprobe', ['-v', 'error',
-      '-show_entries', 'format=duration', '-of', 'default=nw=1:nk=1', track], { encoding: 'utf8' }))
-    if (!(Math.abs(seconds - plannedDuration(plan)) < 0.2)) throw new Error('Unexpected track length')
-    renameSync(track, output)
-    return true
-  } finally {
-    rmSync(work, { recursive: true, force: true })
   }
 }
