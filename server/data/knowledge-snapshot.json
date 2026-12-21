@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "version": 111,
-  "generatedAt": "2026-12-20T09:45:09.347Z",
+  "version": 117,
+  "generatedAt": "2026-12-21T05:53:53.443Z",
   "knowledge": [
     [
       "d5a8b79ad539e2999f2d65d05bb4f9a5a06997081269e7a3075c75982d4aecc0",
@@ -106,7 +106,7 @@
       "bibliographic_metadata_crosscheck",
       0.95,
       "2026-12-03T08:33:21.695Z",
-      "2026-12-20T09:45:07.560Z"
+      "2026-12-21T05:53:52.810Z"
     ],
     [
       "3d0b9a6f469b895c9eaa686fd4f5d25ea0518f2035f34147049377d2e62b3a87",
@@ -121,7 +121,7 @@
       "bibliographic_metadata_crosscheck",
       0.95,
       "2026-12-03T08:33:22.019Z",
-      "2026-12-20T09:45:07.629Z"
+      "2026-12-21T05:53:52.826Z"
     ],
     [
       "c784d6c77c96ace4570bd6fa28cd4a26148a6f3ae0278535dace49d936bcc9fe",
@@ -136,7 +136,7 @@
       "bibliographic_metadata_crosscheck",
       0.95,
       "2026-12-03T08:33:22.331Z",
-      "2026-12-20T09:45:07.876Z"
+      "2026-12-21T05:53:52.933Z"
     ],
     [
       "1b5d7c416d006a4829596f40cb4cdde5325d33d986056612be68045dab34a27d",
@@ -151,7 +151,7 @@
       "bibliographic_metadata_crosscheck",
       0.8833333333333333,
       "2026-12-03T08:33:22.629Z",
-      "2026-12-20T09:45:07.946Z"
+      "2026-12-21T05:53:52.953Z"
     ],
     [
       "b0b61a90553d3a969c621fc8feae1cff49e977c9c48fa4a4eb58b6a3171f23d4",
@@ -166,7 +166,7 @@
       "bibliographic_metadata_crosscheck",
       0.95,
       "2026-12-03T08:33:22.896Z",
-      "2026-12-20T09:45:08.034Z"
+      "2026-12-21T05:53:52.972Z"
     ],
     [
       "b4bcf9647a03972f7cc33200593210be7793b2f640fc7daa84c4fc90a910e70c",
@@ -181,7 +181,7 @@
       "bibliographic_metadata_crosscheck",
       0.95,
       "2026-12-03T08:33:24.793Z",
-      "2026-12-20T09:45:08.331Z"
+      "2026-12-21T05:53:53.109Z"
     ],
     [
       "18e0c1e882eea65aa1a0f452efce67caa588069c4e84667ff2baa2d7df31c2db",
@@ -196,7 +196,7 @@
       "bibliographic_metadata_crosscheck",
       0.95,
       "2026-12-03T08:33:25.457Z",
-      "2026-12-20T09:45:08.169Z"
+      "2026-12-21T05:53:53.049Z"
     ],
     [
       "9b52d45c35edc8ca4b6029054f2506c4d3b4492b5a39f7b950e8d22722bdcba8",
@@ -211,7 +211,7 @@
       "bibliographic_metadata_crosscheck",
       0.95,
       "2026-12-03T08:33:26.061Z",
-      "2026-12-20T09:45:08.533Z"
+      "2026-12-21T05:53:53.167Z"
     ],
     [
       "e861aad99edeb680464f0cb5d16a008c08772ea9bce6109d5a104d7beaf714e0",
@@ -241,7 +241,7 @@
       "bibliographic_metadata_crosscheck",
       0.95,
       "2026-12-03T08:33:27.604Z",
-      "2026-12-20T09:45:08.912Z"
+      "2026-12-21T05:53:53.340Z"
     ],
     [
       "6d0e5651e5bd4df7c5be9caaf614f8e51cfc24eb6914b1bd878584a5a51dd08c",
@@ -256,7 +256,7 @@
       "bibliographic_metadata_crosscheck",
       0.95,
       "2026-12-03T08:33:28.412Z",
-      "2026-12-20T09:45:08.668Z"
+      "2026-12-21T05:53:53.221Z"
     ],
     [
       "cb921a765c6c2bf39d7cbe778a4bc93f05cb338747406904b0bdec37f681984a",
@@ -271,7 +271,7 @@
       "bibliographic_metadata_crosscheck",
       0.95,
       "2026-12-03T08:33:30.113Z",
-      "2026-12-20T09:45:08.980Z"
+      "2026-12-21T05:53:53.356Z"
     ],
     [
       "7d545ab6d1e650d196708c6e49234a74a2ebbcd75807d3f2231ff2a3b64d22cc",
@@ -376,7 +376,7 @@
       "bibliographic_metadata_crosscheck",
       0.95,
       "2026-12-03T08:45:26.300Z",
-      "2026-12-20T09:45:08.787Z"
+      "2026-12-21T05:53:53.286Z"
     ],
     [
       "7edbca71ae27d169b0b1615ee415c0e89aeee3ae43f4ef950a985d3833a7cff2",
@@ -631,7 +631,7 @@
       "bibliographic_metadata_crosscheck",
       0.95,
       "2026-12-17T03:51:54.563Z",
-      "2026-12-20T09:45:09.126Z"
+      "2026-12-21T05:53:53.388Z"
     ],
     [
       "3d33fb5f557af5c6bf16dd2d8db41a7447cec4d10febdce33bd80e3a6e06f2d3",
@@ -781,7 +781,7 @@
       "bibliographic_metadata_crosscheck",
       0.95,
       "2026-12-20T09:45:09.048Z",
-      "2026-12-20T09:45:09.048Z"
+      "2026-12-21T05:53:53.374Z"
     ],
     [
       "8a091f08ec4ef485070942849b592abe23ae580b6a646d91c475176fe2892dd7",
@@ -796,7 +796,7 @@
       "bibliographic_metadata_crosscheck",
       0.95,
       "2026-12-20T09:45:09.262Z",
-      "2026-12-20T09:45:09.262Z"
+      "2026-12-21T05:53:53.419Z"
     ],
     [
       "1471b8727800cd4ed46cee4456d97acc995d02749a78ed038afdc29a1ba9dbd0",
@@ -811,7 +811,97 @@
       "bibliographic_metadata_crosscheck",
       0.95,
       "2026-12-20T09:45:09.341Z",
-      "2026-12-20T09:45:09.341Z"
+      "2026-12-21T05:53:53.437Z"
+    ],
+    [
+      "f6a47d8dabc89a19578a52aa2677991b9a76e6ef2128714e08d71f2166701775",
+      "ai",
+      "Demystifying Thinking With Images",
+      "Thinking With Images (TWI) -- grounding a region, focusing on it through a cropped view, and referring to that view in subsequent reasoning -- is now a standard component of multimodal intelligence. With supervised fine-tuning (SFT) and reinforcement learning (RL), TWI consistently improves performance across a wide range of benchmarks. Despite its effectiveness, the mechanism behind these improvements is poorly understood. In this work, we demystify TWI by systematically ablating each of its components at test time, during SFT and during RL across three representative frameworks (Thyme SFT, DeepEyes and Chain-of-Focus), on thirteen benchmarks and on a set of images evaluated at controlled resolutions, and further examine the reduced-input RL recipe of HART. Our findings narrow the scope of this paradigm. (i) On general benchmarks a trained model is on average at least as accurate withou",
+      "[\"demystifying\",\"thinking\",\"with\",\"images\"]",
+      "[\"Thinking With Images (TWI) -- grounding a region, focusing on it through a cropped view, and referring to that view in subsequent reasoning -- is now a standard component of multimodal intelligence.\",\"With supervised fine-tuning (SFT) and reinforcement learning (RL), TWI consistently improves performance across a wide range of benchmarks.\",\"Despite its effectiveness, the mechanism behind these improvements is poorly understood.\"]",
+      "[{\"name\":\"Hugging Face Daily Papers\",\"url\":\"https://huggingface.co/papers/2612.12272\",\"role\":\"collector\"},{\"name\":\"arXiv\",\"url\":\"https://arxiv.org/abs/2612.12272\",\"role\":\"primary_record_check\"}]",
+      "2026-12-08T00:00:00.000Z",
+      "metadata_verified",
+      "bibliographic_metadata_crosscheck",
+      0.95,
+      "2026-12-21T05:53:52.515Z",
+      "2026-12-21T05:53:52.515Z"
+    ],
+    [
+      "4d6841d629d99e8fdac1a74d732e3c4725ed650e2e374be78477f0abd9ed1283",
+      "ai",
+      "Drift-WAM: Tailoring Video and Action Objectives for One-Step World-Action Models",
+      "We introduce Drift-WAM, a method for training one-step world-action models (WAMs) without a pretrained multi-step teacher. Recent efficient WAMs compute video features in a single pass, but iterative action sampling still dominates latency, and sampling actions in one step lowers the success rate on RoboTwin 2.0 from 93.1% to 68.9%. We address this drop by tailoring each branch's objective to its role in one-step control. For the video branch, we find that action prediction depends on how much of the future its single-pass features capture rather than on the quality of the generated video, and propose Future Video Alignment (FVA), which aligns these features with those computed from the ground-truth future. For the action branch, a drifting loss applied separately to each action component samples from a multimodal action distribution in one step. Drift-WAM outperforms prior one-step WAMs",
+      "[\"drift-wam\",\"tailoring\",\"video\",\"action\",\"objectives\",\"one-step\",\"world-action\",\"models\"]",
+      "[\"We introduce Drift-WAM, a method for training one-step world-action models (WAMs) without a pretrained multi-step teacher.\",\"Recent efficient WAMs compute video features in a single pass, but iterative action sampling still dominates latency, and sampling actions in one step lowers the success rate on RoboTwin 2.0 from 93.1% to 68.9%.\",\"We address this drop by tailoring each branch's objective to its role in one-step control.\"]",
+      "[{\"name\":\"Hugging Face Daily Papers\",\"url\":\"https://huggingface.co/papers/2612.29867\",\"role\":\"collector\"},{\"name\":\"arXiv\",\"url\":\"https://arxiv.org/abs/2612.29867\",\"role\":\"primary_record_check\"}]",
+      "2026-12-18T00:00:00.000Z",
+      "metadata_verified",
+      "bibliographic_metadata_crosscheck",
+      0.95,
+      "2026-12-21T05:53:52.752Z",
+      "2026-12-21T05:53:52.752Z"
+    ],
+    [
+      "88efe792a690469e75aa793208489c455d9abe3feeafbe73edf10c5d462f6a8c",
+      "ai",
+      "PITA: Unified Multimodal Flow Modeling in Raw Pixel Space",
+      "Unified continuous multimodal flows model images and text inside a single flow-matching Transformer, yet existing methods still operate in frozen latent spaces through external visual codecs. This design imposes a single-encoder trade-off between spatial structure and semantics, adds deployment overhead, and relies on lossy fixed-resolution representations. In this work, we propose PITA, a unified continuous multimodal flow operating directly on raw pixels without external visual encoders or decoders at inference. During training, PITA internalizes complementary geometric and semantic priors into a middle Transformer layer through bidirectional dual-teacher alignment, paired with stabilized single-pass pixel-text flow modeling and confidence-gated parallel text decoding. Controlled comparisons show that training-time dual-teacher supervision breaks the single-encoder trade-off of frozen ",
+      "[\"pita\",\"unified\",\"multimodal\",\"flow\",\"modeling\",\"pixel\",\"space\"]",
+      "[\"Unified continuous multimodal flows model images and text inside a single flow-matching Transformer, yet existing methods still operate in frozen latent spaces through external visual codecs.\",\"This design imposes a single-encoder trade-off between spatial structure and semantics, adds deployment overhead, and relies on lossy fixed-resolution representations.\",\"In this work, we propose PITA, a unified continuous multimodal flow operating directly on raw pixels without external visual encoders or decoders at inference.\"]",
+      "[{\"name\":\"Hugging Face Daily Papers\",\"url\":\"https://huggingface.co/papers/2612.30448\",\"role\":\"collector\"},{\"name\":\"arXiv\",\"url\":\"https://arxiv.org/abs/2612.30448\",\"role\":\"primary_record_check\"}]",
+      "2026-12-18T00:00:00.000Z",
+      "metadata_verified",
+      "bibliographic_metadata_crosscheck",
+      0.95,
+      "2026-12-21T05:53:52.764Z",
+      "2026-12-21T05:53:52.764Z"
+    ],
+    [
+      "83a65c89017997dcbc3a23e4e4d182efa1f887d6a5bea4e801b92cd787ce6cb7",
+      "ai",
+      "CAESR-Bench: Benchmarking Coding Agents for Executable Scene Replication",
+      "Executable digital scene replicas for a target scene provide scalable environments for data generation, model training, and interactive experimentation. Coding agents offer a promising route to building these scene replicas by combining visual observation, code generation, and tool use. A useful scene replica requires not only 3D/4D visual fidelity, but also faithful responses to new inputs and reliable support for planning and control. This motivates our question: How far are Coding Agents from building faithful, Executable Scene Replicas (CAESR) of target scenes? We introduce \\benchmark{} (pronounced as ``Caesar Bench''), which independently assesses four complementary capabilities: Reconstruction, Simulation, Control, and Diagnosis, through twelve task families and sixty tasks across fifteen primary domains. Evaluation combines executable testing with quantitative measurements of geom",
+      "[\"caesr-bench\",\"benchmarking\",\"coding\",\"agents\",\"executable\",\"scene\",\"replication\"]",
+      "[\"Executable digital scene replicas for a target scene provide scalable environments for data generation, model training, and interactive experimentation.\",\"Coding agents offer a promising route to building these scene replicas by combining visual observation, code generation, and tool use.\",\"A useful scene replica requires not only 3D/4D visual fidelity, but also faithful responses to new inputs and reliable support for planning and control.\"]",
+      "[{\"name\":\"Hugging Face Daily Papers\",\"url\":\"https://huggingface.co/papers/2612.19738\",\"role\":\"collector\"},{\"name\":\"arXiv\",\"url\":\"https://arxiv.org/abs/2612.19738\",\"role\":\"primary_record_check\"}]",
+      "2026-12-12T00:00:00.000Z",
+      "metadata_verified",
+      "bibliographic_metadata_crosscheck",
+      0.95,
+      "2026-12-21T05:53:52.776Z",
+      "2026-12-21T05:53:52.776Z"
+    ],
+    [
+      "d118b02d9fc8924a2b8b2182a6e04f35e5ec0caa38607c7f0a04a6443a2c5dde",
+      "ai",
+      "Web2LongTraj: Scaling Long-Horizon Agent Trajectories from Natural Web Corpora for Mid-Training",
+      "Long-horizon agent trajectories are expensive to obtain because most existing pipelines synthesize them in manually engineered executable environments. We present Web2LongTraj, a corpus-first pipeline that mines natural web corpora for real multi-step problem-solving records and compiles them into source-grounded agent trajectories, with actions and outcomes constrained by the source and observations audited for machine-output form. Screening 317 million web records, Web2LongTraj first yields 1.15 million audited trajectories. We then propose two operators that expand short trajectories into long-horizon supervision along two axes: within-task dependency distance and multi-task composition. AnchorStretch extends dependency distances within a trajectory: it first identifies an early premise and a later step that depends on it, then inserts topically similar audited episodes between them. ",
+      "[\"longtraj\",\"scaling\",\"long-horizon\",\"agent\",\"trajectories\",\"from\",\"natural\",\"corpora\"]",
+      "[\"Long-horizon agent trajectories are expensive to obtain because most existing pipelines synthesize them in manually engineered executable environments.\",\"We present Web2LongTraj, a corpus-first pipeline that mines natural web corpora for real multi-step problem-solving records and compiles them into source-grounded agent trajectories, with actions and outcomes constrained by the source and observations audited for machine-output form.\",\"Screening 317 million web records, Web2LongTraj first yields 1.15 million audited trajectories.\"]",
+      "[{\"name\":\"Hugging Face Daily Papers\",\"url\":\"https://huggingface.co/papers/2612.29491\",\"role\":\"collector\"},{\"name\":\"arXiv\",\"url\":\"https://arxiv.org/abs/2612.29491\",\"role\":\"primary_record_check\"}]",
+      "2026-12-17T00:00:00.000Z",
+      "metadata_verified",
+      "bibliographic_metadata_crosscheck",
+      0.95,
+      "2026-12-21T05:53:52.781Z",
+      "2026-12-21T05:53:52.781Z"
+    ],
+    [
+      "5c35489d501b8674adbd5c88d2352946eb05b989219a213dfe882df3a34d53b1",
+      "ai",
+      "Uni-MapX: Metric Point Clouds as Shared State for Robot-Use Agents",
+      "Language models can now operate robots: they look through the robot's cameras, write control code, and read back what happened. Yet manipulation is metric. A plug meets its socket within millimetres, and images do not say where things are. We present Uni-MapX, a robot-use agent whose perception, planning and manipulation share one state: a metric 3D point cloud built online from RGB wrist-camera motion, without a depth sensor. Each point records its precision and recency; contradicted points are removed, and unseen space stays empty. The controller acts and previews against this cloud, while the planner queries it as measurements and metric views before committing to motion. On the RoboDojo Agent tasks without task-specific training, Uni-MapX scores 98.58/100 with GPT-6.3 Astra (98.7% success) and 92.36 with Gemini 4 Neon, both above all entries on the public Agent board. Complete code a",
+      "[\"uni-mapx\",\"metric\",\"point\",\"clouds\",\"shared\",\"state\",\"robot-use\",\"agents\"]",
+      "[\"Language models can now operate robots: they look through the robot's cameras, write control code, and read back what happened.\",\"Yet manipulation is metric.\",\"A plug meets its socket within millimetres, and images do not say where things are.\"]",
+      "[{\"name\":\"Hugging Face Daily Papers\",\"url\":\"https://huggingface.co/papers/2612.22483\",\"role\":\"collector\"},{\"name\":\"arXiv\",\"url\":\"https://arxiv.org/abs/2612.22483\",\"role\":\"primary_record_check\"}]",
+      "2026-12-17T00:00:00.000Z",
+      "metadata_verified",
+      "bibliographic_metadata_crosscheck",
+      0.95,
+      "2026-12-21T05:53:52.792Z",
+      "2026-12-21T05:53:52.792Z"
     ]
   ],
   "courses": [
@@ -1354,6 +1444,66 @@
       "5af6c66f2d9469808ef768ea932fdc7f518622c6cea11ad6585b8fb24ae4bf5d",
       111,
       "2026-12-20T09:45:09.341Z"
+    ],
+    [
+      "remote-f6a47d8dabc89a19",
+      "f6a47d8dabc89a19578a52aa2677991b9a76e6ef2128714e08d71f2166701775",
+      "ai",
+      "Demystifying Thinking With Images",
+      "{\"id\":\"remote-f6a47d8dabc89a19\",\"week\":0,\"day\":0,\"track\":\"ai\",\"trackName\":\"大模型\",\"title\":\"Demystifying Thinking With Images\",\"difficulty\":\"foundation\",\"morning\":[\"3 分钟：只根据标题预测材料想解决什么问题\",\"15 分钟：听取来源摘要与核心概念，区分来源声称与已证实事实\",\"8 分钟：用问题—方法或观点—证据结构复述，不确定处明确说不知道\",\"4 分钟：说出一个可能的应用和一个不能越过的边界\"],\"evening\":[\"5 分钟：不看提示回忆标题、问题和三个关键词\",\"12 分钟：用自己的话解释“Demystifying Thinking With Images”\",\"8 分钟：对照来源摘要，修正夸大、遗漏和因果倒置\",\"5 分钟：形成一句可验证的结论，并记录下次需要查证的问题\"],\"recallQuestion\":\"不看提示，你能否说明“Demystifying Thinking With Images”讨论了什么、证据来自哪里、目前不能推出什么？\",\"takeaway\":\"Thinking With Images (TWI) -- grounding a region, focusing on it through a cropped view, and referring to that view in subsequent reasoning -- is now a standard component of multimodal intelligence.\",\"summary\":\"Thinking With Images (TWI) -- grounding a region, focusing on it through a cropped view, and referring to that view in subsequent reasoning -- is now a standard component of multimodal intelligence. With supervised fine-tuning (SFT) and reinforcement learning (RL), TWI consistently improves performance across a wide range of benchmarks. Despite its effectiveness, the mechanism behind these improvements is poorly understood. In this work, we demystify TWI by systematically ablating each of its components at test time, during SFT and during RL across three representative frameworks (Thyme SFT, DeepEyes and Chain-of-Focus), on thirteen benchmarks and on a set of images evaluated at controlled resolutions, and further examine the reduced-input RL recipe of HART. Our findings narrow the scope of this paradigm. (i) On general benchmarks a trained model is on average at least as accurate withou\",\"verification\":{\"status\":\"metadata_verified\",\"scope\":\"bibliographic_metadata_crosscheck\",\"confidence\":0.95,\"note\":\"本课只复述来源摘要明确表达的内容。文献身份已经交叉核验，但研究结论没有在本系统中独立复现实验。\"},\"sources\":[{\"name\":\"Hugging Face Daily Papers\",\"url\":\"https://huggingface.co/papers/2612.12272\",\"role\":\"collector\"},{\"name\":\"arXiv\",\"url\":\"https://arxiv.org/abs/2612.12272\",\"role\":\"primary_record_check\"}],\"reviewOffsets\":[1,3,7,14],\"remote\":true,\"audioPath\":{\"morning\":\"audio/remote-f6a47d8dabc89a19-morning.m4a\",\"evening\":\"audio/remote-f6a47d8dabc89a19-evening.m4a\"},\"audioScript\":{\"morning\":[\"骑学新课程，大模型，Demystifying Thinking With Images。先只根据标题预测：它试图解决什么问题？接下来有安静思考时间，请继续注意道路。\",\"本课只复述来源摘要明确表达的内容。文献身份已经交叉核验，但研究结论没有在本系统中独立复现实验。 信息来源是Hugging Face Daily Papers、arXiv。来源摘要如下：Thinking With Images (TWI) -- grounding a region, focusing on it through a cropped view, and referring to that view in subsequent reasoning -- is now a standard component of multimodal intelligence. With supervised fine-tuning (SFT) and reinforcement learning (RL), TWI consistently improves performance across a wide range of benchmarks. Despite its effectiveness, the mechanism behind these improvements is poorly understood. In this work, we demystify TWI by systematically ablating each of its components at test time, during SFT and during RL across three representative frameworks (Thyme SFT, DeepEyes and Chain-of-Focus), on thirteen benchmarks and on a set of images evaluated at controlled resolutions, and further examine the reduced-input RL recipe of HART. Our findings narrow the scope of this paradigm. (i) On general benchmarks a trained model is on average at least as accurate withou\",\"现在请用自己的话复述。先说问题，再说方法、观点或证据。不确定的地方请明确说不知道，不要补造内容。\",\"最后，请说出一个可能的应用和一个不能越过的边界。今天最值得带走的一句话是：Thinking With Images (TWI) -- grounding a region, focusing on it through a cropped view, and referring to that view in subsequent reasoning -- is now a standard component of multimodal intelligence.\"],\"evening\":[\"返程主动回忆开始。课程是Demystifying Thinking With Images。请先无提示回忆标题、研究问题和三个关键词。\",\"现在请把知识说成自己的：它讨论了什么，证据来自哪里，目前不能推出什么？请举一个真实使用场景。\",\"开始校准。来源摘要是：Thinking With Images (TWI) -- grounding a region, focusing on it through a cropped view, and referring to that view in subsequent reasoning -- is now a standard component of multimodal intelligence. With supervised fine-tuning (SFT) and reinforcement learning (RL), TWI consistently improves performance across a wide range of benchmarks. Despite its effectiveness, the mechanism behind these improvements is poorly understood. In this work, we demystify TWI by systematically ablating each of its components at test time, during SFT and during RL across three representative frameworks (Thyme SFT, DeepEyes and Chain-of-Focus), on thirteen benchmarks and on a set of images evaluated at controlled resolutions, and further examine the reduced-input RL recipe of HART. Our findings narrow the scope of this paradigm. (i) On general benchmarks a trained model is on average at least as accurate withou。请检查自己刚才是否夸大了结论、遗漏了限制，或者把相关关系说成因果关系。\",\"请用一句可验证的话收束，并说出下次仍需查证的问题。本课程结束后，将按一、三、七、十四天安排复习。\"]}}",
+      "826f61f406265e66e54fbc57822dd583e6543b76a266b6f2b2ec8641fccec4a3",
+      112,
+      "2026-12-21T05:53:52.515Z"
+    ],
+    [
+      "remote-4d6841d629d99e8f",
+      "4d6841d629d99e8fdac1a74d732e3c4725ed650e2e374be78477f0abd9ed1283",
+      "ai",
+      "Drift-WAM: Tailoring Video and Action Objectives fo…",
+      "{\"id\":\"remote-4d6841d629d99e8f\",\"week\":0,\"day\":0,\"track\":\"ai\",\"trackName\":\"大模型\",\"title\":\"Drift-WAM: Tailoring Video and Action Objectives fo…\",\"difficulty\":\"challenge\",\"morning\":[\"3 分钟：只根据标题预测材料想解决什么问题\",\"15 分钟：听取来源摘要与核心概念，区分来源声称与已证实事实\",\"8 分钟：用问题—方法或观点—证据结构复述，不确定处明确说不知道\",\"4 分钟：说出一个可能的应用和一个不能越过的边界\"],\"evening\":[\"5 分钟：不看提示回忆标题、问题和三个关键词\",\"12 分钟：用自己的话解释“Drift-WAM: Tailoring Video and Action Objectives fo…”\",\"8 分钟：对照来源摘要，修正夸大、遗漏和因果倒置\",\"5 分钟：形成一句可验证的结论，并记录下次需要查证的问题\"],\"recallQuestion\":\"不看提示，你能否说明“Drift-WAM: Tailoring Video and Action Objectives fo…”讨论了什么、证据来自哪里、目前不能推出什么？\",\"takeaway\":\"We introduce Drift-WAM, a method for training one-step world-action models (WAMs) without a pretrained multi-step teacher.\",\"summary\":\"We introduce Drift-WAM, a method for training one-step world-action models (WAMs) without a pretrained multi-step teacher. Recent efficient WAMs compute video features in a single pass, but iterative action sampling still dominates latency, and sampling actions in one step lowers the success rate on RoboTwin 2.0 from 93.1% to 68.9%. We address this drop by tailoring each branch's objective to its role in one-step control. For the video branch, we find that action prediction depends on how much of the future its single-pass features capture rather than on the quality of the generated video, and propose Future Video Alignment (FVA), which aligns these features with those computed from the ground-truth future. For the action branch, a drifting loss applied separately to each action component samples from a multimodal action distribution in one step. Drift-WAM outperforms prior one-step WAMs\",\"verification\":{\"status\":\"metadata_verified\",\"scope\":\"bibliographic_metadata_crosscheck\",\"confidence\":0.95,\"note\":\"本课只复述来源摘要明确表达的内容。文献身份已经交叉核验，但研究结论没有在本系统中独立复现实验。\"},\"sources\":[{\"name\":\"Hugging Face Daily Papers\",\"url\":\"https://huggingface.co/papers/2612.29867\",\"role\":\"collector\"},{\"name\":\"arXiv\",\"url\":\"https://arxiv.org/abs/2612.29867\",\"role\":\"primary_record_check\"}],\"reviewOffsets\":[1,3,7,14],\"remote\":true,\"audioPath\":{\"morning\":\"audio/remote-4d6841d629d99e8f-morning.m4a\",\"evening\":\"audio/remote-4d6841d629d99e8f-evening.m4a\"},\"audioScript\":{\"morning\":[\"骑学新课程，大模型，Drift-WAM: Tailoring Video and Action Objectives fo…。先只根据标题预测：它试图解决什么问题？接下来有安静思考时间，请继续注意道路。\",\"本课只复述来源摘要明确表达的内容。文献身份已经交叉核验，但研究结论没有在本系统中独立复现实验。 信息来源是Hugging Face Daily Papers、arXiv。来源摘要如下：We introduce Drift-WAM, a method for training one-step world-action models (WAMs) without a pretrained multi-step teacher. Recent efficient WAMs compute video features in a single pass, but iterative action sampling still dominates latency, and sampling actions in one step lowers the success rate on RoboTwin 2.0 from 93.1% to 68.9%. We address this drop by tailoring each branch's objective to its role in one-step control. For the video branch, we find that action prediction depends on how much of the future its single-pass features capture rather than on the quality of the generated video, and propose Future Video Alignment (FVA), which aligns these features with those computed from the ground-truth future. For the action branch, a drifting loss applied separately to each action component samples from a multimodal action distribution in one step. Drift-WAM outperforms prior one-step WAMs\",\"现在请用自己的话复述。先说问题，再说方法、观点或证据。不确定的地方请明确说不知道，不要补造内容。\",\"最后，请说出一个可能的应用和一个不能越过的边界。今天最值得带走的一句话是：We introduce Drift-WAM, a method for training one-step world-action models (WAMs) without a pretrained multi-step teacher.\"],\"evening\":[\"返程主动回忆开始。课程是Drift-WAM: Tailoring Video and Action Objectives fo…。请先无提示回忆标题、研究问题和三个关键词。\",\"现在请把知识说成自己的：它讨论了什么，证据来自哪里，目前不能推出什么？请举一个真实使用场景。\",\"开始校准。来源摘要是：We introduce Drift-WAM, a method for training one-step world-action models (WAMs) without a pretrained multi-step teacher. Recent efficient WAMs compute video features in a single pass, but iterative action sampling still dominates latency, and sampling actions in one step lowers the success rate on RoboTwin 2.0 from 93.1% to 68.9%. We address this drop by tailoring each branch's objective to its role in one-step control. For the video branch, we find that action prediction depends on how much of the future its single-pass features capture rather than on the quality of the generated video, and propose Future Video Alignment (FVA), which aligns these features with those computed from the ground-truth future. For the action branch, a drifting loss applied separately to each action component samples from a multimodal action distribution in one step. Drift-WAM outperforms prior one-step WAMs。请检查自己刚才是否夸大了结论、遗漏了限制，或者把相关关系说成因果关系。\",\"请用一句可验证的话收束，并说出下次仍需查证的问题。本课程结束后，将按一、三、七、十四天安排复习。\"]}}",
+      "11596169c3d18dc0367c31f4d750c69383be78f3f3838b68b00adf607f90b645",
+      113,
+      "2026-12-21T05:53:52.752Z"
+    ],
+    [
+      "remote-88efe792a690469e",
+      "88efe792a690469e75aa793208489c455d9abe3feeafbe73edf10c5d462f6a8c",
+      "ai",
+      "PITA: Unified Multimodal Flow Modeling in Raw Pixel…",
+      "{\"id\":\"remote-88efe792a690469e\",\"week\":0,\"day\":0,\"track\":\"ai\",\"trackName\":\"大模型\",\"title\":\"PITA: Unified Multimodal Flow Modeling in Raw Pixel…\",\"difficulty\":\"challenge\",\"morning\":[\"3 分钟：只根据标题预测材料想解决什么问题\",\"15 分钟：听取来源摘要与核心概念，区分来源声称与已证实事实\",\"8 分钟：用问题—方法或观点—证据结构复述，不确定处明确说不知道\",\"4 分钟：说出一个可能的应用和一个不能越过的边界\"],\"evening\":[\"5 分钟：不看提示回忆标题、问题和三个关键词\",\"12 分钟：用自己的话解释“PITA: Unified Multimodal Flow Modeling in Raw Pixel…”\",\"8 分钟：对照来源摘要，修正夸大、遗漏和因果倒置\",\"5 分钟：形成一句可验证的结论，并记录下次需要查证的问题\"],\"recallQuestion\":\"不看提示，你能否说明“PITA: Unified Multimodal Flow Modeling in Raw Pixel…”讨论了什么、证据来自哪里、目前不能推出什么？\",\"takeaway\":\"Unified continuous multimodal flows model images and text inside a single flow-matching Transformer, yet existing methods still operate in frozen latent spaces through external visual codecs.\",\"summary\":\"Unified continuous multimodal flows model images and text inside a single flow-matching Transformer, yet existing methods still operate in frozen latent spaces through external visual codecs. This design imposes a single-encoder trade-off between spatial structure and semantics, adds deployment overhead, and relies on lossy fixed-resolution representations. In this work, we propose PITA, a unified continuous multimodal flow operating directly on raw pixels without external visual encoders or decoders at inference. During training, PITA internalizes complementary geometric and semantic priors into a middle Transformer layer through bidirectional dual-teacher alignment, paired with stabilized single-pass pixel-text flow modeling and confidence-gated parallel text decoding. Controlled comparisons show that training-time dual-teacher supervision breaks the single-encoder trade-off of frozen \",\"verification\":{\"status\":\"metadata_verified\",\"scope\":\"bibliographic_metadata_crosscheck\",\"confidence\":0.95,\"note\":\"本课只复述来源摘要明确表达的内容。文献身份已经交叉核验，但研究结论没有在本系统中独立复现实验。\"},\"sources\":[{\"name\":\"Hugging Face Daily Papers\",\"url\":\"https://huggingface.co/papers/2612.30448\",\"role\":\"collector\"},{\"name\":\"arXiv\",\"url\":\"https://arxiv.org/abs/2612.30448\",\"role\":\"primary_record_check\"}],\"reviewOffsets\":[1,3,7,14],\"remote\":true,\"audioPath\":{\"morning\":\"audio/remote-88efe792a690469e-morning.m4a\",\"evening\":\"audio/remote-88efe792a690469e-evening.m4a\"},\"audioScript\":{\"morning\":[\"骑学新课程，大模型，PITA: Unified Multimodal Flow Modeling in Raw Pixel…。先只根据标题预测：它试图解决什么问题？接下来有安静思考时间，请继续注意道路。\",\"本课只复述来源摘要明确表达的内容。文献身份已经交叉核验，但研究结论没有在本系统中独立复现实验。 信息来源是Hugging Face Daily Papers、arXiv。来源摘要如下：Unified continuous multimodal flows model images and text inside a single flow-matching Transformer, yet existing methods still operate in frozen latent spaces through external visual codecs. This design imposes a single-encoder trade-off between spatial structure and semantics, adds deployment overhead, and relies on lossy fixed-resolution representations. In this work, we propose PITA, a unified continuous multimodal flow operating directly on raw pixels without external visual encoders or decoders at inference. During training, PITA internalizes complementary geometric and semantic priors into a middle Transformer layer through bidirectional dual-teacher alignment, paired with stabilized single-pass pixel-text flow modeling and confidence-gated parallel text decoding. Controlled comparisons show that training-time dual-teacher supervision breaks the single-encoder trade-off of frozen \",\"现在请用自己的话复述。先说问题，再说方法、观点或证据。不确定的地方请明确说不知道，不要补造内容。\",\"最后，请说出一个可能的应用和一个不能越过的边界。今天最值得带走的一句话是：Unified continuous multimodal flows model images and text inside a single flow-matching Transformer, yet existing methods still operate in frozen latent spaces through external visual codecs.\"],\"evening\":[\"返程主动回忆开始。课程是PITA: Unified Multimodal Flow Modeling in Raw Pixel…。请先无提示回忆标题、研究问题和三个关键词。\",\"现在请把知识说成自己的：它讨论了什么，证据来自哪里，目前不能推出什么？请举一个真实使用场景。\",\"开始校准。来源摘要是：Unified continuous multimodal flows model images and text inside a single flow-matching Transformer, yet existing methods still operate in frozen latent spaces through external visual codecs. This design imposes a single-encoder trade-off between spatial structure and semantics, adds deployment overhead, and relies on lossy fixed-resolution representations. In this work, we propose PITA, a unified continuous multimodal flow operating directly on raw pixels without external visual encoders or decoders at inference. During training, PITA internalizes complementary geometric and semantic priors into a middle Transformer layer through bidirectional dual-teacher alignment, paired with stabilized single-pass pixel-text flow modeling and confidence-gated parallel text decoding. Controlled comparisons show that training-time dual-teacher supervision breaks the single-encoder trade-off of frozen 。请检查自己刚才是否夸大了结论、遗漏了限制，或者把相关关系说成因果关系。\",\"请用一句可验证的话收束，并说出下次仍需查证的问题。本课程结束后，将按一、三、七、十四天安排复习。\"]}}",
+      "a7f20261aca4d36400a49742c7c5d1fed8adbce8e8c7d90ec693aea80dc7f883",
+      114,
+      "2026-12-21T05:53:52.764Z"
+    ],
+    [
+      "remote-83a65c89017997dc",
+      "83a65c89017997dcbc3a23e4e4d182efa1f887d6a5bea4e801b92cd787ce6cb7",
+      "ai",
+      "CAESR-Bench: Benchmarking Coding Agents for Executa…",
+      "{\"id\":\"remote-83a65c89017997dc\",\"week\":0,\"day\":0,\"track\":\"ai\",\"trackName\":\"大模型\",\"title\":\"CAESR-Bench: Benchmarking Coding Agents for Executa…\",\"difficulty\":\"challenge\",\"morning\":[\"3 分钟：只根据标题预测材料想解决什么问题\",\"15 分钟：听取来源摘要与核心概念，区分来源声称与已证实事实\",\"8 分钟：用问题—方法或观点—证据结构复述，不确定处明确说不知道\",\"4 分钟：说出一个可能的应用和一个不能越过的边界\"],\"evening\":[\"5 分钟：不看提示回忆标题、问题和三个关键词\",\"12 分钟：用自己的话解释“CAESR-Bench: Benchmarking Coding Agents for Executa…”\",\"8 分钟：对照来源摘要，修正夸大、遗漏和因果倒置\",\"5 分钟：形成一句可验证的结论，并记录下次需要查证的问题\"],\"recallQuestion\":\"不看提示，你能否说明“CAESR-Bench: Benchmarking Coding Agents for Executa…”讨论了什么、证据来自哪里、目前不能推出什么？\",\"takeaway\":\"Executable digital scene replicas for a target scene provide scalable environments for data generation, model training, and interactive experimentation.\",\"summary\":\"Executable digital scene replicas for a target scene provide scalable environments for data generation, model training, and interactive experimentation. Coding agents offer a promising route to building these scene replicas by combining visual observation, code generation, and tool use. A useful scene replica requires not only 3D/4D visual fidelity, but also faithful responses to new inputs and reliable support for planning and control. This motivates our question: How far are Coding Agents from building faithful, Executable Scene Replicas (CAESR) of target scenes? We introduce \\\\benchmark{} (pronounced as ``Caesar Bench''), which independently assesses four complementary capabilities: Reconstruction, Simulation, Control, and Diagnosis, through twelve task families and sixty tasks across fifteen primary domains. Evaluation combines executable testing with quantitative measurements of geom\",\"verification\":{\"status\":\"metadata_verified\",\"scope\":\"bibliographic_metadata_crosscheck\",\"confidence\":0.95,\"note\":\"本课只复述来源摘要明确表达的内容。文献身份已经交叉核验，但研究结论没有在本系统中独立复现实验。\"},\"sources\":[{\"name\":\"Hugging Face Daily Papers\",\"url\":\"https://huggingface.co/papers/2612.19738\",\"role\":\"collector\"},{\"name\":\"arXiv\",\"url\":\"https://arxiv.org/abs/2612.19738\",\"role\":\"primary_record_check\"}],\"reviewOffsets\":[1,3,7,14],\"remote\":true,\"audioPath\":{\"morning\":\"audio/remote-83a65c89017997dc-morning.m4a\",\"evening\":\"audio/remote-83a65c89017997dc-evening.m4a\"},\"audioScript\":{\"morning\":[\"骑学新课程，大模型，CAESR-Bench: Benchmarking Coding Agents for Executa…。先只根据标题预测：它试图解决什么问题？接下来有安静思考时间，请继续注意道路。\",\"本课只复述来源摘要明确表达的内容。文献身份已经交叉核验，但研究结论没有在本系统中独立复现实验。 信息来源是Hugging Face Daily Papers、arXiv。来源摘要如下：Executable digital scene replicas for a target scene provide scalable environments for data generation, model training, and interactive experimentation. Coding agents offer a promising route to building these scene replicas by combining visual observation, code generation, and tool use. A useful scene replica requires not only 3D/4D visual fidelity, but also faithful responses to new inputs and reliable support for planning and control. This motivates our question: How far are Coding Agents from building faithful, Executable Scene Replicas (CAESR) of target scenes? We introduce \\\\benchmark{} (pronounced as ``Caesar Bench''), which independently assesses four complementary capabilities: Reconstruction, Simulation, Control, and Diagnosis, through twelve task families and sixty tasks across fifteen primary domains. Evaluation combines executable testing with quantitative measurements of geom\",\"现在请用自己的话复述。先说问题，再说方法、观点或证据。不确定的地方请明确说不知道，不要补造内容。\",\"最后，请说出一个可能的应用和一个不能越过的边界。今天最值得带走的一句话是：Executable digital scene replicas for a target scene provide scalable environments for data generation, model training, and interactive experimentation.\"],\"evening\":[\"返程主动回忆开始。课程是CAESR-Bench: Benchmarking Coding Agents for Executa…。请先无提示回忆标题、研究问题和三个关键词。\",\"现在请把知识说成自己的：它讨论了什么，证据来自哪里，目前不能推出什么？请举一个真实使用场景。\",\"开始校准。来源摘要是：Executable digital scene replicas for a target scene provide scalable environments for data generation, model training, and interactive experimentation. Coding agents offer a promising route to building these scene replicas by combining visual observation, code generation, and tool use. A useful scene replica requires not only 3D/4D visual fidelity, but also faithful responses to new inputs and reliable support for planning and control. This motivates our question: How far are Coding Agents from building faithful, Executable Scene Replicas (CAESR) of target scenes? We introduce \\\\benchmark{} (pronounced as ``Caesar Bench''), which independently assesses four complementary capabilities: Reconstruction, Simulation, Control, and Diagnosis, through twelve task families and sixty tasks across fifteen primary domains. Evaluation combines executable testing with quantitative measurements of geom。请检查自己刚才是否夸大了结论、遗漏了限制，或者把相关关系说成因果关系。\",\"请用一句可验证的话收束，并说出下次仍需查证的问题。本课程结束后，将按一、三、七、十四天安排复习。\"]}}",
+      "8b8665c9472711a3cb044e0eed3927d3ce0fad86b6696cc0ab6f9afb5dde1220",
+      115,
+      "2026-12-21T05:53:52.776Z"
+    ],
+    [
+      "remote-d118b02d9fc8924a",
+      "d118b02d9fc8924a2b8b2182a6e04f35e5ec0caa38607c7f0a04a6443a2c5dde",
+      "ai",
+      "Web2LongTraj: Scaling Long-Horizon Agent Trajectori…",
+      "{\"id\":\"remote-d118b02d9fc8924a\",\"week\":0,\"day\":0,\"track\":\"ai\",\"trackName\":\"大模型\",\"title\":\"Web2LongTraj: Scaling Long-Horizon Agent Trajectori…\",\"difficulty\":\"challenge\",\"morning\":[\"3 分钟：只根据标题预测材料想解决什么问题\",\"15 分钟：听取来源摘要与核心概念，区分来源声称与已证实事实\",\"8 分钟：用问题—方法或观点—证据结构复述，不确定处明确说不知道\",\"4 分钟：说出一个可能的应用和一个不能越过的边界\"],\"evening\":[\"5 分钟：不看提示回忆标题、问题和三个关键词\",\"12 分钟：用自己的话解释“Web2LongTraj: Scaling Long-Horizon Agent Trajectori…”\",\"8 分钟：对照来源摘要，修正夸大、遗漏和因果倒置\",\"5 分钟：形成一句可验证的结论，并记录下次需要查证的问题\"],\"recallQuestion\":\"不看提示，你能否说明“Web2LongTraj: Scaling Long-Horizon Agent Trajectori…”讨论了什么、证据来自哪里、目前不能推出什么？\",\"takeaway\":\"Long-horizon agent trajectories are expensive to obtain because most existing pipelines synthesize them in manually engineered executable environments.\",\"summary\":\"Long-horizon agent trajectories are expensive to obtain because most existing pipelines synthesize them in manually engineered executable environments. We present Web2LongTraj, a corpus-first pipeline that mines natural web corpora for real multi-step problem-solving records and compiles them into source-grounded agent trajectories, with actions and outcomes constrained by the source and observations audited for machine-output form. Screening 317 million web records, Web2LongTraj first yields 1.15 million audited trajectories. We then propose two operators that expand short trajectories into long-horizon supervision along two axes: within-task dependency distance and multi-task composition. AnchorStretch extends dependency distances within a trajectory: it first identifies an early premise and a later step that depends on it, then inserts topically similar audited episodes between them. \",\"verification\":{\"status\":\"metadata_verified\",\"scope\":\"bibliographic_metadata_crosscheck\",\"confidence\":0.95,\"note\":\"本课只复述来源摘要明确表达的内容。文献身份已经交叉核验，但研究结论没有在本系统中独立复现实验。\"},\"sources\":[{\"name\":\"Hugging Face Daily Papers\",\"url\":\"https://huggingface.co/papers/2612.29491\",\"role\":\"collector\"},{\"name\":\"arXiv\",\"url\":\"https://arxiv.org/abs/2612.29491\",\"role\":\"primary_record_check\"}],\"reviewOffsets\":[1,3,7,14],\"remote\":true,\"audioPath\":{\"morning\":\"audio/remote-d118b02d9fc8924a-morning.m4a\",\"evening\":\"audio/remote-d118b02d9fc8924a-evening.m4a\"},\"audioScript\":{\"morning\":[\"骑学新课程，大模型，Web2LongTraj: Scaling Long-Horizon Agent Trajectori…。先只根据标题预测：它试图解决什么问题？接下来有安静思考时间，请继续注意道路。\",\"本课只复述来源摘要明确表达的内容。文献身份已经交叉核验，但研究结论没有在本系统中独立复现实验。 信息来源是Hugging Face Daily Papers、arXiv。来源摘要如下：Long-horizon agent trajectories are expensive to obtain because most existing pipelines synthesize them in manually engineered executable environments. We present Web2LongTraj, a corpus-first pipeline that mines natural web corpora for real multi-step problem-solving records and compiles them into source-grounded agent trajectories, with actions and outcomes constrained by the source and observations audited for machine-output form. Screening 317 million web records, Web2LongTraj first yields 1.15 million audited trajectories. We then propose two operators that expand short trajectories into long-horizon supervision along two axes: within-task dependency distance and multi-task composition. AnchorStretch extends dependency distances within a trajectory: it first identifies an early premise and a later step that depends on it, then inserts topically similar audited episodes between them. \",\"现在请用自己的话复述。先说问题，再说方法、观点或证据。不确定的地方请明确说不知道，不要补造内容。\",\"最后，请说出一个可能的应用和一个不能越过的边界。今天最值得带走的一句话是：Long-horizon agent trajectories are expensive to obtain because most existing pipelines synthesize them in manually engineered executable environments.\"],\"evening\":[\"返程主动回忆开始。课程是Web2LongTraj: Scaling Long-Horizon Agent Trajectori…。请先无提示回忆标题、研究问题和三个关键词。\",\"现在请把知识说成自己的：它讨论了什么，证据来自哪里，目前不能推出什么？请举一个真实使用场景。\",\"开始校准。来源摘要是：Long-horizon agent trajectories are expensive to obtain because most existing pipelines synthesize them in manually engineered executable environments. We present Web2LongTraj, a corpus-first pipeline that mines natural web corpora for real multi-step problem-solving records and compiles them into source-grounded agent trajectories, with actions and outcomes constrained by the source and observations audited for machine-output form. Screening 317 million web records, Web2LongTraj first yields 1.15 million audited trajectories. We then propose two operators that expand short trajectories into long-horizon supervision along two axes: within-task dependency distance and multi-task composition. AnchorStretch extends dependency distances within a trajectory: it first identifies an early premise and a later step that depends on it, then inserts topically similar audited episodes between them. 。请检查自己刚才是否夸大了结论、遗漏了限制，或者把相关关系说成因果关系。\",\"请用一句可验证的话收束，并说出下次仍需查证的问题。本课程结束后，将按一、三、七、十四天安排复习。\"]}}",
+      "6534dcce0415d44f1922205fae4dc086f578068c3e04444b391b6c3fc6fe0d57",
+      116,
+      "2026-12-21T05:53:52.781Z"
+    ],
+    [
+      "remote-5c35489d501b8674",
+      "5c35489d501b8674adbd5c88d2352946eb05b989219a213dfe882df3a34d53b1",
+      "ai",
+      "Uni-MapX: Metric Point Clouds as Shared State for R…",
+      "{\"id\":\"remote-5c35489d501b8674\",\"week\":0,\"day\":0,\"track\":\"ai\",\"trackName\":\"大模型\",\"title\":\"Uni-MapX: Metric Point Clouds as Shared State for R…\",\"difficulty\":\"challenge\",\"morning\":[\"3 分钟：只根据标题预测材料想解决什么问题\",\"15 分钟：听取来源摘要与核心概念，区分来源声称与已证实事实\",\"8 分钟：用问题—方法或观点—证据结构复述，不确定处明确说不知道\",\"4 分钟：说出一个可能的应用和一个不能越过的边界\"],\"evening\":[\"5 分钟：不看提示回忆标题、问题和三个关键词\",\"12 分钟：用自己的话解释“Uni-MapX: Metric Point Clouds as Shared State for R…”\",\"8 分钟：对照来源摘要，修正夸大、遗漏和因果倒置\",\"5 分钟：形成一句可验证的结论，并记录下次需要查证的问题\"],\"recallQuestion\":\"不看提示，你能否说明“Uni-MapX: Metric Point Clouds as Shared State for R…”讨论了什么、证据来自哪里、目前不能推出什么？\",\"takeaway\":\"Language models can now operate robots: they look through the robot's cameras, write control code, and read back what happened.\",\"summary\":\"Language models can now operate robots: they look through the robot's cameras, write control code, and read back what happened. Yet manipulation is metric. A plug meets its socket within millimetres, and images do not say where things are. We present Uni-MapX, a robot-use agent whose perception, planning and manipulation share one state: a metric 3D point cloud built online from RGB wrist-camera motion, without a depth sensor. Each point records its precision and recency; contradicted points are removed, and unseen space stays empty. The controller acts and previews against this cloud, while the planner queries it as measurements and metric views before committing to motion. On the RoboDojo Agent tasks without task-specific training, Uni-MapX scores 98.58/100 with GPT-6.3 Astra (98.7% success) and 92.36 with Gemini 4 Neon, both above all entries on the public Agent board. Complete code a\",\"verification\":{\"status\":\"metadata_verified\",\"scope\":\"bibliographic_metadata_crosscheck\",\"confidence\":0.95,\"note\":\"本课只复述来源摘要明确表达的内容。文献身份已经交叉核验，但研究结论没有在本系统中独立复现实验。\"},\"sources\":[{\"name\":\"Hugging Face Daily Papers\",\"url\":\"https://huggingface.co/papers/2612.22483\",\"role\":\"collector\"},{\"name\":\"arXiv\",\"url\":\"https://arxiv.org/abs/2612.22483\",\"role\":\"primary_record_check\"}],\"reviewOffsets\":[1,3,7,14],\"remote\":true,\"audioPath\":{\"morning\":\"audio/remote-5c35489d501b8674-morning.m4a\",\"evening\":\"audio/remote-5c35489d501b8674-evening.m4a\"},\"audioScript\":{\"morning\":[\"骑学新课程，大模型，Uni-MapX: Metric Point Clouds as Shared State for R…。先只根据标题预测：它试图解决什么问题？接下来有安静思考时间，请继续注意道路。\",\"本课只复述来源摘要明确表达的内容。文献身份已经交叉核验，但研究结论没有在本系统中独立复现实验。 信息来源是Hugging Face Daily Papers、arXiv。来源摘要如下：Language models can now operate robots: they look through the robot's cameras, write control code, and read back what happened. Yet manipulation is metric. A plug meets its socket within millimetres, and images do not say where things are. We present Uni-MapX, a robot-use agent whose perception, planning and manipulation share one state: a metric 3D point cloud built online from RGB wrist-camera motion, without a depth sensor. Each point records its precision and recency; contradicted points are removed, and unseen space stays empty. The controller acts and previews against this cloud, while the planner queries it as measurements and metric views before committing to motion. On the RoboDojo Agent tasks without task-specific training, Uni-MapX scores 98.58/100 with GPT-6.3 Astra (98.7% success) and 92.36 with Gemini 4 Neon, both above all entries on the public Agent board. Complete code a\",\"现在请用自己的话复述。先说问题，再说方法、观点或证据。不确定的地方请明确说不知道，不要补造内容。\",\"最后，请说出一个可能的应用和一个不能越过的边界。今天最值得带走的一句话是：Language models can now operate robots: they look through the robot's cameras, write control code, and read back what happened.\"],\"evening\":[\"返程主动回忆开始。课程是Uni-MapX: Metric Point Clouds as Shared State for R…。请先无提示回忆标题、研究问题和三个关键词。\",\"现在请把知识说成自己的：它讨论了什么，证据来自哪里，目前不能推出什么？请举一个真实使用场景。\",\"开始校准。来源摘要是：Language models can now operate robots: they look through the robot's cameras, write control code, and read back what happened. Yet manipulation is metric. A plug meets its socket within millimetres, and images do not say where things are. We present Uni-MapX, a robot-use agent whose perception, planning and manipulation share one state: a metric 3D point cloud built online from RGB wrist-camera motion, without a depth sensor. Each point records its precision and recency; contradicted points are removed, and unseen space stays empty. The controller acts and previews against this cloud, while the planner queries it as measurements and metric views before committing to motion. On the RoboDojo Agent tasks without task-specific training, Uni-MapX scores 98.58/100 with GPT-6.3 Astra (98.7% success) and 92.36 with Gemini 4 Neon, both above all entries on the public Agent board. Complete code a。请检查自己刚才是否夸大了结论、遗漏了限制，或者把相关关系说成因果关系。\",\"请用一句可验证的话收束，并说出下次仍需查证的问题。本课程结束后，将按一、三、七、十四天安排复习。\"]}}",
+      "87aa846b677f9ef08695e3053092533a5c06db05b35f06d0c84bbe6170362886",
+      117,
+      "2026-12-21T05:53:52.792Z"
     ]
   ]
 }
