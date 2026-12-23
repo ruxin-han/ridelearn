@@ -4,6 +4,7 @@ import { constants } from 'node:fs'
 import { access, lstat, mkdir, mkdtemp, readFile, readdir, realpath, rename, rm, rmdir, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { isAbsolute, join, relative, resolve, sep } from 'node:path'
+import { createInterface } from 'node:readline'
 import { fileURLToPath } from 'node:url'
 import { promisify } from 'node:util'
 import { createRequire } from 'node:module'
@@ -99,11 +100,13 @@ function childEnv(env, provider) {
 
 function uploadFailure(error) {
   const text = [error.stdout, error.stderr].join(' ')
-  if (error.killed || /timed?\s*out|超时/i.test(text)) return new UploadError(504, 'upload_timeout')
+  if (error.code === 'ERR_CHILD_PROCESS_STDIO_MAXBUFFER') return new UploadError(502, 'upload_log_limit')
+  if (error.killed) return new UploadError(504, 'upload_timeout')
   if (/service port disabled|端口已关闭/i.test(text)) return new UploadError(503, 'cli_port_disabled')
   if (/not logged in|not login|未登录|重新登录/i.test(text)) return new UploadError(503, 'cli_login_required')
   if (/whitelist|白名单|invalid ip/i.test(text)) return new UploadError(502, 'ci_ip_denied')
   if (/private key|密钥错误|签名错误/i.test(text)) return new UploadError(502, 'ci_key_rejected')
+  if (/timed?\s*out|超时/i.test(text)) return new UploadError(504, 'upload_timeout')
   return new UploadError(502, 'upload_failed')
 }
 
@@ -116,21 +119,28 @@ async function checkDevtools(options, env) {
   }
 }
 
-async function send(options, project, desc, env) {
+async function send(options, project, desc, env, { timeoutMs = 180_000, useCOS, onProgress }) {
   const { cli, provider, robot, keyPath } = options
   const temp = await mkdtemp(join(tmpdir(), 'ridelearn-upload-'))
   const receipt = join(temp, 'result.json')
   const command = cli || process.execPath
   const args = cli
     ? ['upload', '--project', project, '--version', version, '--desc=' + desc, '--info-output', receipt, '--lang', 'zh']
-    : [worker, JSON.stringify({ appid, project, version, desc, robot, receipt })]
+    : [worker, JSON.stringify({ appid, project, version, desc, robot, receipt, useCOS })]
   const child = childEnv(env, provider)
   if (keyPath) child.WECHAT_PRIVATE_KEY_PATH = keyPath
   try {
     // No shell and no inherited admin token. Never pass raw SDK logs to callers.
-    await exec(command, args, {
-      env: child, timeout: 180_000, killSignal: 'SIGKILL', maxBuffer: 2 * 1024 * 1024
-    }).catch(error => { throw uploadFailure(error) })
+    const task = exec(command, args, {
+      env: child, timeout: timeoutMs, killSignal: 'SIGKILL', maxBuffer: 2 * 1024 * 1024
+    })
+    if (!cli && onProgress) {
+      createInterface({ input: task.child.stderr }).on('line', line => {
+        if (line === 'ridelearn:compile') onProgress('compile')
+        if (line === 'ridelearn:transfer') onProgress('transfer')
+      })
+    }
+    await task.catch(error => { throw uploadFailure(error) })
     const result = await readJson(receipt).catch(() => null)
     if (!result || typeof result !== 'object' || Array.isArray(result) ||
         result.error || result.success === false || Number(result.errCode ?? result.errcode ?? 0) !== 0 ||
@@ -150,7 +160,8 @@ async function send(options, project, desc, env) {
   }
 }
 
-export async function uploadWechat(input, env = process.env) {
+// Execution options belong to the runner and are never read from the API payload.
+export async function uploadWechat(input, env = process.env, execution = {}) {
   validate(input)
   const project = resolve(env.WECHAT_PROJECT_DIR || join(root, 'dist/build/mp-weixin'))
   const state = resolve(env.WECHAT_UPLOAD_STATE_DIR || join(root, '.wechat-upload'))
@@ -184,7 +195,7 @@ export async function uploadWechat(input, env = process.env) {
       if (error.code !== 'ENOENT') throw new UploadError(503, 'upload_state_unavailable')
     })
     if (previous?.uploaded) return { ...previous, reused: true }
-    const meta = await send(options, project, input.desc.trim(), env)
+    const meta = await send(options, project, input.desc.trim(), env, execution)
     const after = await inspectWechatBuild(project).catch(() => null)
     if (after?.sha256 !== build.sha256) throw new UploadError(502, 'upload_build_changed')
     const result = { ...summary, ...meta, ok: true, dryRun, uploaded: true, stage: 'development', uploadedAt: new Date().toISOString() }
