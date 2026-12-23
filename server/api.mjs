@@ -1,4 +1,5 @@
 import { createServer } from 'node:http'
+import { timingSafeEqual } from 'node:crypto'
 import { createReadStream, existsSync } from 'node:fs'
 import { basename, resolve } from 'node:path'
 import { config } from './config.mjs'
@@ -6,6 +7,7 @@ import { currentVersion, openDatabase } from './db.mjs'
 import { refreshAll } from './refresh-all.mjs'
 import { syncPayload } from './catalog.mjs'
 import { importSnapshot } from './snapshot.mjs'
+import { uploadWechat as defaultUploadWechat, UploadError } from './wechat/upload.mjs'
 
 function json(response, status, body, headers = {}) {
   response.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...headers })
@@ -18,7 +20,35 @@ function corsHeaders(request) {
   return { 'Access-Control-Allow-Origin': origin, Vary: 'Origin', 'Access-Control-Allow-Headers': 'Authorization, Content-Type' }
 }
 
-export function createApiServer() {
+async function readUploadRequest(request) {
+  const mediaType = request.headers['content-type']?.split(';')[0].trim().toLowerCase()
+  if (mediaType !== 'application/json' || (request.headers['content-encoding'] || 'identity') !== 'identity') {
+    throw new UploadError(415, 'unsupported_media_type')
+  }
+  const limit = 4096
+  if (Number(request.headers['content-length']) > limit) throw new UploadError(413, 'body_too_large')
+  const chunks = []
+  let size = 0
+  for await (const chunk of request.iterator({ destroyOnReturn: false })) {
+    size += chunk.length
+    if (size > limit) throw new UploadError(413, 'body_too_large')
+    chunks.push(chunk)
+  }
+  let body
+  try {
+    body = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(Buffer.concat(chunks)))
+  } catch {
+    throw new UploadError(400, 'invalid_json')
+  }
+  if (!body || typeof body.version !== 'string' || typeof body.desc !== 'string' ||
+      (body.dryRun !== undefined && typeof body.dryRun !== 'boolean') ||
+      Object.keys(body).some(key => !['version', 'desc', 'dryRun'].includes(key))) {
+    throw new UploadError(400, 'invalid_upload_request')
+  }
+  return body
+}
+
+export function createApiServer({ uploadWechat = defaultUploadWechat } = {}) {
   return createServer(async (request, response) => {
     const cors = corsHeaders(request)
     if (request.method === 'OPTIONS') return json(response, 204, {}, { ...cors, 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS' })
@@ -46,6 +76,23 @@ export function createApiServer() {
       const body = syncPayload(db, { after, publicBaseUrl })
       db.close()
       return json(response, 200, body, { ...cors, ETag: `"${body.version}"` })
+    }
+    if (request.method === 'POST' && url.pathname === '/v1/admin/wechat/upload') {
+      const token = config.wechatUploadToken
+      if (token.length < 32 || token === config.adminToken) return json(response, 503, { error: 'upload_disabled' }, cors)
+      const expected = Buffer.from(`Bearer ${token}`)
+      const actual = Buffer.from(request.headers.authorization || '')
+      if (actual.length !== expected.length || !timingSafeEqual(actual, expected)) {
+        return json(response, 401, { error: 'unauthorized' }, cors)
+      }
+      if (url.search) return json(response, 400, { error: 'invalid_upload_request' }, cors)
+      try {
+        const payload = await readUploadRequest(request)
+        return json(response, 200, await uploadWechat(payload), cors)
+      } catch (error) {
+        if (error instanceof UploadError) return json(response, error.status, { error: error.code }, cors)
+        return json(response, 502, { error: 'upload_failed' }, cors)
+      }
     }
     if (request.method === 'POST' && url.pathname === '/v1/admin/refresh') {
       if (!config.adminToken || request.headers.authorization !== `Bearer ${config.adminToken}`) return json(response, 401, { error: 'unauthorized' }, cors)

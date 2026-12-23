@@ -28,6 +28,8 @@ pnpm build:app
 
 微信开发者工具导入 `dist/build/mp-weixin`。iOS / Android 使用 HBuilderX 导入项目后进行云打包。App 已配置包名 `com.ruxin.ridelearn`，iOS 已声明音频后台模式。
 
+上传微信开发版前，可用 `npm run wechat:upload -- --devtools --dry-run --desc "检查骑学版本"` 核对本机工具和构建包。独立服务器可通过微信官方 SDK 上传，发布电脑也可用 `--remote` 调用受保护的接口。[配置上传方式、试运行和核对回执](server/README.md#微信开发版上传)。
+
 ## 试听和更换旁白
 
 在「今日」的「今日双程」旁或「我的」顶部打开「音色设置」，点「原版旁白」或「沉稳男声」试听。只有点击「使用这个音色」才会保存到当前设备。直接关闭或离开页面会停止试听，保留原设置和学习进度。

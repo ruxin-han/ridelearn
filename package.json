@@ -8,6 +8,8 @@
     "build:h5": "uni build",
     "dev:weapp": "uni -p mp-weixin",
     "build:weapp": "uni build -p mp-weixin",
+    "wechat:install": "npm ci --prefix server/wechat --ignore-scripts --no-fund --no-audit",
+    "wechat:upload": "node --env-file-if-exists=.env server/wechat/cli.mjs",
     "dev:app": "uni -p app",
     "build:app": "uni build -p app",
     "audio:generate": "node scripts/generate-course-audio.mjs",

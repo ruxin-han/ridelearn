@@ -7,6 +7,7 @@ export const config = {
   allowedOrigins: (process.env.KNOWLEDGE_ALLOWED_ORIGINS || 'http://localhost:5173,http://127.0.0.1:5173')
     .split(',').map(value => value.trim()).filter(Boolean),
   adminToken: process.env.KNOWLEDGE_ADMIN_TOKEN || '',
+  wechatUploadToken: process.env.WECHAT_UPLOAD_TOKEN?.trim() || '',
   contactEmail: process.env.KNOWLEDGE_CONTACT_EMAIL || '',
   autoRefresh: process.env.KNOWLEDGE_AUTO_REFRESH === 'true',
   refreshHours: Math.max(1, Number(process.env.KNOWLEDGE_REFRESH_HOURS || 168)),
