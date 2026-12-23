@@ -117,7 +117,7 @@ test('does not save a misleading receipt if the build changes during upload', as
   assert.deepEqual(await readdir(env.WECHAT_UPLOAD_STATE_DIR), [])
 })
 
-async function ciFixture(t) {
+async function ciFixture(t, { actions = false, scenario = 'success' } = {}) {
   const env = await fixture(t)
   const dir = resolve(env.WECHAT_PROJECT_DIR, '..')
   const mod = join(dir, 'app/server/wechat')
@@ -137,6 +137,16 @@ async function ciFixture(t) {
       assert.equal(process.env.WECHAT_UPLOAD_TOKEN, undefined)
       assert.equal(options.robot, 3)
       assert.equal(options.version, ${JSON.stringify(version)})
+      assert.equal(options.useCOS, ${actions ? 'false' : 'undefined'})
+      if (${actions}) assert.equal(options.desc, '骑学开发版 · main · aaaaaaaaaa')
+      switch (${JSON.stringify(scenario)}) {
+        case 'timeout':
+          options.onProgressUpdate({ message: 'private-progress-text', status: 'doing' })
+          options.onProgressUpdate({ message: '上传', status: 'doing' })
+          throw new Error('private-error-text Timeout')
+        case 'empty': return {}
+        case 'missing': return undefined
+      }
       return { strUint64Version: '18446744073709551612', subPackageInfo: [{ name:'main', size:100 }] }
     }
   `)
@@ -159,8 +169,8 @@ test('isolated CI worker uses server-only key, validated robot and string receip
   assert.equal(result.uploaded, true)
 })
 
-test('Actions verifies the artifact, accepts only main and removes the key on both exit paths', async t => {
-  const { dir, env } = await ciFixture(t)
+async function actionsFixture(t, scenario) {
+  const { dir, env } = await ciFixture(t, { actions: true, scenario })
   const cwd = join(dir, 'app')
   const temp = join(dir, 'temp')
   await mkdir(temp)
@@ -174,6 +184,11 @@ test('Actions verifies the artifact, accepts only main and removes the key on bo
   await run('check', { WECHAT_PRIVATE_KEY: '' })
   vars.EXPECTED_BUILD_SHA = (await readFile(vars.GITHUB_OUTPUT, 'utf8')).trim().split('=')[1]
   assert.match(vars.EXPECTED_BUILD_SHA, /^[0-9a-f]{64}$/)
+  return { cwd, temp, vars, run }
+}
+
+test('Actions verifies the artifact, accepts only main and removes the key on both exit paths', async t => {
+  const { cwd, temp, vars, run } = await actionsFixture(t)
   for (const [overrides, code] of [
     [{ GITHUB_EVENT_NAME: 'pull_request' }, 'upload_not_allowed'],
     [{ GITHUB_REF: 'refs/heads/dev' }, 'upload_not_allowed'],
@@ -190,9 +205,30 @@ test('Actions verifies the artifact, accepts only main and removes the key on bo
   assert.equal((data + stdout).includes(vars.WECHAT_PRIVATE_KEY), false)
   const receipt = JSON.parse(data)
   assert.equal(receipt.commit, vars.GITHUB_SHA)
+  assert.equal(receipt.desc, '骑学开发版 · main · ' + vars.GITHUB_SHA.slice(0, 10))
   assert.equal(receipt.sha256, vars.EXPECTED_BUILD_SHA)
   assert.equal(receipt.stage, 'development')
   assert.deepEqual(await readdir(temp), [])
+})
+
+test('Actions reports a safe upload stage and rejects missing SDK receipts', async t => {
+  for (const scenario of ['timeout', 'empty', 'missing']) {
+    const { cwd, temp, vars, run } = await actionsFixture(t, scenario)
+    await assert.rejects(run('upload'), ({ stdout, stderr }) => {
+      const logs = stdout + stderr
+      if (scenario === 'timeout') {
+        assert.match(logs, /upload_timeout/)
+        assert.match(logs, /传输或等待微信回执/)
+      } else {
+        assert.match(logs, /upload_unconfirmed/)
+      }
+      assert.doesNotMatch(logs, /private-(progress|error)-text/)
+      assert.equal(logs.includes(vars.WECHAT_PRIVATE_KEY), false)
+      return true
+    })
+    assert.deepEqual(await readdir(temp), [])
+    await assert.rejects(readFile(join(cwd, 'dist/wechat-receipt.json')), { code: 'ENOENT' })
+  }
 })
 
 test('remote CLI sends a real authenticated HTTP dry run and refuses insecure remote addresses', async t => {
