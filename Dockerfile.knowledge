@@ -1,7 +1,14 @@
-FROM node:24-alpine
+FROM node:24-alpine AS base
 WORKDIR /app
 RUN apk add --no-cache espeak-ng ffmpeg
 COPY package.json ./
+COPY src/manifest.json ./src/manifest.json
 COPY server ./server
 EXPOSE 8787
 CMD ["node", "server/api.mjs"]
+
+# Opt in with --target wechat. Mount the compiled project and key at runtime.
+FROM base AS wechat
+RUN npm ci --prefix server/wechat --omit=dev --ignore-scripts --no-audit --no-fund
+
+FROM base AS knowledge

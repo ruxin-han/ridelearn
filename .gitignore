@@ -5,6 +5,13 @@ dist/
 *.local
 .hbuilderx/
 .env
+.env.*
+!.env.example
+!.env.production
+*.key
+*.pem
+*.p12
+.wechat-upload/
 server/data/*.sqlite
 server/data/*.sqlite-*
 public/
