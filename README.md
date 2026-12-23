@@ -30,6 +30,18 @@ pnpm build:app
 
 上传微信开发版前，可用 `npm run wechat:upload -- --devtools --dry-run --desc "检查骑学版本"` 核对本机工具和构建包。独立服务器可通过微信官方 SDK 上传，发布电脑也可用 `--remote` 调用受保护的接口。[配置上传方式、试运行和核对回执](server/README.md#微信开发版上传)。
 
+### GitHub Actions 自动上传微信开发版
+
+[WeChat development](https://github.com/ruxin-han/ridelearn/actions/workflows/wechat-development.yml) 在合入 `main` 的小程序源码、构建依赖、随包课程目录或上传流程有变化时自动构建并上传开发版。面向 `main` 的拉取请求只构建和测试。工作流不会提交审核、发布正式版或更新微信云函数。
+
+1. 在微信公众平台找到 AppID `wx8cb2bf5947ae4ec6` 的「开发管理 → 开发设置 → 小程序代码上传」。将代码上传密钥文件的完整内容（含首尾行）保存为 [仓库 Actions Secret](https://github.com/ruxin-han/ridelearn/settings/secrets/actions/new) `WECHAT_PRIVATE_KEY`。密钥不能提交到仓库。已有密钥请直接使用，无需重置。
+2. 默认用微信机器人 1。需要更换时，设置仓库变量 `WECHAT_CI_ROBOT` 为 1–30。若启用了微信 IP 白名单，可将 `WECHAT_UPLOAD_RUNNER` 设置为受控 Linux 执行器的唯一标签，并将其固定出口 IP 加入微信白名单。该执行器需要 Git、Node 24 运行环境及 GitHub CLI。
+3. 在 Actions 选择 **WeChat development → Run workflow → main** 可手动补传。只验证时勾选「仅构建和验证」。新配好密钥后请发起新运行。若主分支已有更新，旧运行会停止上传，避免覆盖新包。
+
+构建任务核对类型、播放逻辑、分包音频和版本，保留 `mp-weixin-<提交号>` 七天。上传任务单独下载并比对构建摘要，仅上传步骤使用密钥，完成后清除临时密钥。成功时保留 `wechat-receipt-<运行号>-<尝试次数>` 三十天，可用其中的版本、提交号、机器人和上传时间对照「微信公众平台 → 版本管理 → 开发版本」。未配置密钥会显示 `ci_key_missing`，此时可下载已构建的包，但微信没有收到新版本。
+
+课程音频的每周发布仍由独立工作流处理。GitHub 默认令牌写回的课程快照不会触发新的推送工作流，需同步更新随包内容时可从最新 `main` 手动运行。
+
 ## 试听和更换旁白
 
 在「今日」的「今日双程」旁或「我的」顶部打开「音色设置」，点「原版旁白」或「沉稳男声」试听。只有点击「使用这个音色」才会保存到当前设备。直接关闭或离开页面会停止试听，保留原设置和学习进度。

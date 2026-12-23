@@ -33,7 +33,7 @@ function validate({ version: requested, desc, dryRun = false }) {
 
 // Only a trusted, prebuilt mini program is eligible. The HTTP caller cannot
 // choose an executable, appid, build directory, key, robot or upload provider.
-async function inspect(project) {
+export async function inspectWechatBuild(project) {
   const cfg = await readJson(join(project, 'project.config.json'))
   if (cfg.appid !== appid || cfg.compileType !== 'miniprogram') throw new UploadError(409, 'project_mismatch')
   const dir = resolve(project, cfg.miniprogramRoot || '.')
@@ -155,7 +155,7 @@ export async function uploadWechat(input, env = process.env) {
   const project = resolve(env.WECHAT_PROJECT_DIR || join(root, 'dist/build/mp-weixin'))
   const state = resolve(env.WECHAT_UPLOAD_STATE_DIR || join(root, '.wechat-upload'))
   const dryRun = input.dryRun ?? false
-  const build = await inspect(project).catch(error => {
+  const build = await inspectWechatBuild(project).catch(error => {
     if (error instanceof UploadError) throw error
     throw new UploadError(409, 'invalid_build')
   })
@@ -185,7 +185,7 @@ export async function uploadWechat(input, env = process.env) {
     })
     if (previous?.uploaded) return { ...previous, reused: true }
     const meta = await send(options, project, input.desc.trim(), env)
-    const after = await inspect(project).catch(() => null)
+    const after = await inspectWechatBuild(project).catch(() => null)
     if (after?.sha256 !== build.sha256) throw new UploadError(502, 'upload_build_changed')
     const result = { ...summary, ...meta, ok: true, dryRun, uploaded: true, stage: 'development', uploadedAt: new Date().toISOString() }
     const pending = path + '.tmp'

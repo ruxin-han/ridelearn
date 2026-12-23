@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { execFile } from 'node:child_process'
 import { once } from 'node:events'
-import { copyFile, mkdir, mkdtemp, readFile, readdir, rm, symlink, writeFile } from 'node:fs/promises'
+import { copyFile, cp, mkdir, mkdtemp, readFile, readdir, rm, symlink, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import test from 'node:test'
@@ -117,20 +117,21 @@ test('does not save a misleading receipt if the build changes during upload', as
   assert.deepEqual(await readdir(env.WECHAT_UPLOAD_STATE_DIR), [])
 })
 
-test('isolated CI worker uses server-only key, validated robot and string receipt ID', async t => {
+async function ciFixture(t) {
   const env = await fixture(t)
   const dir = resolve(env.WECHAT_PROJECT_DIR, '..')
   const mod = join(dir, 'app/server/wechat')
   await mkdir(join(mod, 'node_modules/miniprogram-ci'), { recursive: true })
   await mkdir(join(dir, 'app/src'))
   await writeFile(join(dir, 'app/src/manifest.json'), JSON.stringify(manifest))
-  for (const file of ['upload.mjs', 'ci-worker.cjs']) await copyFile(join('server/wechat', file), join(mod, file))
+  for (const file of ['upload.mjs', 'ci-worker.cjs', 'actions.mjs']) await copyFile(join('server/wechat', file), join(mod, file))
   await writeFile(join(mod, 'node_modules/miniprogram-ci/index.js'), `
     const assert = require('node:assert/strict')
     exports.Project = class { constructor(opts) {
       assert.equal(opts.type, 'miniProgram')
       assert.equal(opts.appid, ${JSON.stringify(appid)})
       assert.equal(opts.privateKeyPath, process.env.WECHAT_PRIVATE_KEY_PATH)
+      assert.equal(process.env.WECHAT_PRIVATE_KEY, undefined)
     }}
     exports.upload = async options => {
       assert.equal(process.env.WECHAT_UPLOAD_TOKEN, undefined)
@@ -139,6 +140,11 @@ test('isolated CI worker uses server-only key, validated robot and string receip
       return { strUint64Version: '18446744073709551612', subPackageInfo: [{ name:'main', size:100 }] }
     }
   `)
+  return { env, dir, mod }
+}
+
+test('isolated CI worker uses server-only key, validated robot and string receipt ID', async t => {
+  const { env, dir, mod } = await ciFixture(t)
   const worker = await import(join(mod, 'upload.mjs'))
   env.WECHAT_UPLOAD_PROVIDER = 'ci'
   await assert.rejects(worker.uploadWechat(request, env), { code: 'ci_key_missing' })
@@ -151,6 +157,42 @@ test('isolated CI worker uses server-only key, validated robot and string receip
   assert.equal(result.wechatVersionId, '18446744073709551612')
   assert.equal(result.robot, 3)
   assert.equal(result.uploaded, true)
+})
+
+test('Actions verifies the artifact, accepts only main and removes the key on both exit paths', async t => {
+  const { dir, env } = await ciFixture(t)
+  const cwd = join(dir, 'app')
+  const temp = join(dir, 'temp')
+  await mkdir(temp)
+  await cp(env.WECHAT_PROJECT_DIR, join(cwd, 'dist/build/mp-weixin'), { recursive: true })
+  await writeFile(join(cwd, 'package.json'), JSON.stringify({ version }))
+  const vars = { PATH: process.env.PATH, RUNNER_TEMP: temp, GITHUB_OUTPUT: join(dir, 'output'),
+    GITHUB_SHA: 'a'.repeat(40), GITHUB_REF: 'refs/heads/main', GITHUB_EVENT_NAME: 'push',
+    WECHAT_CI_ROBOT: '3', WECHAT_PRIVATE_KEY: 'test-only-key-content' }
+  const run = (mode, overrides) => exec(process.execPath, ['server/wechat/actions.mjs', mode],
+    { cwd, env: { ...vars, ...overrides } })
+  await run('check', { WECHAT_PRIVATE_KEY: '' })
+  vars.EXPECTED_BUILD_SHA = (await readFile(vars.GITHUB_OUTPUT, 'utf8')).trim().split('=')[1]
+  assert.match(vars.EXPECTED_BUILD_SHA, /^[0-9a-f]{64}$/)
+  for (const [overrides, code] of [
+    [{ GITHUB_EVENT_NAME: 'pull_request' }, 'upload_not_allowed'],
+    [{ GITHUB_REF: 'refs/heads/dev' }, 'upload_not_allowed'],
+    [{ EXPECTED_BUILD_SHA: 'b'.repeat(64) }, 'artifact_mismatch'],
+    [{ WECHAT_PRIVATE_KEY: '' }, 'ci_key_missing'],
+    [{ WECHAT_CI_ROBOT: '0' }, 'invalid_robot']
+  ]) {
+    await assert.rejects(run('upload', overrides), { stderr: new RegExp(code) })
+    assert.deepEqual(await readdir(temp), [])
+    await assert.rejects(readFile(join(cwd, 'dist/wechat-receipt.json')), { code: 'ENOENT' })
+  }
+  const { stdout } = await run('upload')
+  const data = await readFile(join(cwd, 'dist/wechat-receipt.json'), 'utf8')
+  assert.equal((data + stdout).includes(vars.WECHAT_PRIVATE_KEY), false)
+  const receipt = JSON.parse(data)
+  assert.equal(receipt.commit, vars.GITHUB_SHA)
+  assert.equal(receipt.sha256, vars.EXPECTED_BUILD_SHA)
+  assert.equal(receipt.stage, 'development')
+  assert.deepEqual(await readdir(temp), [])
 })
 
 test('remote CLI sends a real authenticated HTTP dry run and refuses insecure remote addresses', async t => {

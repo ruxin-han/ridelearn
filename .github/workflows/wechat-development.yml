@@ -1,0 +1,116 @@
+name: WeChat development
+run-name: WeChat development · ${{ github.ref_name }} · ${{ github.run_number }}
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/wechat-development.yml'
+      - '.env.production'
+      - 'src/**'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - 'tsconfig.json'
+      - 'vite.config.ts'
+      - 'scripts/wechat-catalog.mjs'
+      - 'scripts/build-builtin-audio.mjs'
+      - 'server/catalog.mjs'
+      - 'server/config.mjs'
+      - 'server/data/knowledge-snapshot.json'
+      - 'server/wechat/**'
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      build_only:
+        description: '仅构建和验证，不上传微信'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and verify mini program
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      build_sha: ${{ steps.verify.outputs.build_sha }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Install locked dependencies
+        run: npx --yes pnpm@10.28.2 install --frozen-lockfile
+      - name: Check types, playback and uploader
+        run: |
+          npm run typecheck
+          node --test scripts/test-*.mjs server/tests/*.test.mjs
+      - name: Build and validate packaged audio
+        id: verify
+        run: |
+          npm run build:weapp
+          if ! command -v ffprobe >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
+          node scripts/build-builtin-audio.mjs dist/build/mp-weixin
+          node server/wechat/actions.mjs check
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: mp-weixin-${{ github.sha }}
+          path: dist/build/mp-weixin/
+          if-no-files-found: error
+          retention-days: 7
+          overwrite: true
+
+  upload:
+    name: Upload WeChat development version
+    needs: build
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && !inputs.build_only))
+    runs-on: ${{ vars.WECHAT_UPLOAD_RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 12
+    concurrency:
+      group: ridelearn-wechat-development
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: mp-weixin-${{ github.sha }}
+          path: dist/build/mp-weixin
+      - name: Install isolated WeChat SDK
+        run: npm run wechat:install
+      - name: Check main still points to this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          current="$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)"
+          if [ "$current" != "$GITHUB_SHA" ]; then
+            echo "::error::main 已更新，请在最新 main 上运行，避免旧版本覆盖新版本。"
+            exit 1
+          fi
+      - name: Upload development version only
+        env:
+          EXPECTED_BUILD_SHA: ${{ needs.build.outputs.build_sha }}
+          WECHAT_PRIVATE_KEY: ${{ secrets.WECHAT_PRIVATE_KEY }}
+          WECHAT_CI_ROBOT: ${{ vars.WECHAT_CI_ROBOT || '1' }}
+        run: node server/wechat/actions.mjs upload
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: wechat-receipt-${{ github.run_id }}-${{ github.run_attempt }}
+          path: dist/wechat-receipt.json
+          if-no-files-found: error
+          retention-days: 30
