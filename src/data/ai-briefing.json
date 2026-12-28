@@ -1,110 +1,110 @@
 {
-  "updatedAt": "2026-12-21T02:47:08.173Z",
+  "updatedAt": "2026-12-28T03:30:30.717Z",
   "sourceNote": "自动采集自 Hugging Face Daily Papers 与公开 Model Hub；热度只用于发现候选，课程讲解仍需核对论文、代码和模型卡。",
   "papers": [
     {
-      "id": "2612.28863",
-      "title": "TwinEnv-Bench: Beyond Greenhouse Sandboxes via Counterfactual Evaluation of Reactive and Proactive Environment Adaptation in Software Agents",
-      "summary": "Modern software and terminal agents are post-trained and evaluated inside uniform \"greenhouse\" containers with permissive defaults, creating a structural train-inference environment mismatch that hides whether models can genuinely adapt to…",
-      "publishedAt": "2026-12-17T00:00:00.000Z",
+      "id": "2612.39241",
+      "title": "Don't Just Flag Errors, Show Models a Way Forward - SteerGen: Steering LLM agents with data-temporal policies",
+      "summary": "A declarative temporal policy language with precomputed checks and corrective feedback steers LLM agents toward policy-compliant task completion, improving accuracy on benchmarks.",
+      "publishedAt": "2026-12-23T00:00:00.000Z",
       "upvotes": 4,
-      "url": "https://huggingface.co/papers/2612.28863",
-      "codeUrl": "https://github.com/TraceLite-AI/TwinEnv-Bench"
+      "url": "https://huggingface.co/papers/2612.39241",
+      "codeUrl": "https://github.com/uiuc-focal-lab/steergen"
     },
     {
-      "id": "2612.30215",
-      "title": "WorldWalker: Embodied Navigation as a Subtask for General-Purpose Agents",
-      "summary": "Extending a general-purpose coding agent with navigation capabilities and training it through supervised fine-tuning and closed-loop reinforcement learning yields strong embodied navigation performance, with a smaller distilled model retai…",
-      "publishedAt": "2026-12-18T00:00:00.000Z",
+      "id": "2612.40783",
+      "title": "Obs2Act: Co-Evolving Reusable Tools and Task Experience from Structured Execution Feedback",
+      "summary": "Obs2Act co-evolves text-based strategic memory with self-checking executable perception tools via a shared Blackboard, improving long-horizon embodied manipulation success and efficiency without parameter updates.",
+      "publishedAt": "2026-12-24T00:00:00.000Z",
+      "upvotes": 5,
+      "url": "https://huggingface.co/papers/2612.40783",
+      "codeUrl": null
+    },
+    {
+      "id": "2612.40074",
+      "title": "Love an Elephant, Write Larger Numbers: Subliminal Traces Carry the Meaning of a Trait",
+      "summary": "Language models can encode the meaning of traits like animal weight in internal representations that influence seemingly unrelated numerical outputs, with the effect shaped by existing knowledge and architecture.",
+      "publishedAt": "2026-12-23T00:00:00.000Z",
+      "upvotes": 8,
+      "url": "https://huggingface.co/papers/2612.40074",
+      "codeUrl": "https://github.com/kkt94/trait-meaning"
+    },
+    {
+      "id": "2612.41052",
+      "title": "PhysBarrier-WM: Division-Free Polytope Control Barriers, Stateless Antithetic Dithering, and Structure-Preserving Online World Models",
+      "summary": "GPU-parallel controllers for contact-rich manipulation face three coupled failure modes. Planners exploit deterministic 4-bit quantization staircases to hallucinate reward. QP filters stall under divisions and warp divergence. Meanwhile, f…",
+      "publishedAt": "2026-12-24T00:00:00.000Z",
+      "upvotes": 0,
+      "url": "https://huggingface.co/papers/2612.41052",
+      "codeUrl": null
+    },
+    {
+      "id": "2507.14503",
+      "title": "Knowledge Distillation as Conditional Generation",
+      "summary": "CondKD reformulates knowledge distillation as conditional generation of teacher representations from student representations, using Split Tokenization and Distribution Contraction to enable stable unsupervised and supervised training, impr…",
+      "publishedAt": "2026-12-24T00:00:00.000Z",
       "upvotes": 2,
-      "url": "https://huggingface.co/papers/2612.30215",
-      "codeUrl": "https://github.com/ZYT-AIM/WorldWalker"
+      "url": "https://huggingface.co/papers/2507.14503",
+      "codeUrl": "https://github.com/jiequancui/Representation-Learning-As-Conditional-Generation"
     },
     {
-      "id": "2612.11317",
-      "title": "LQ-Molecule: Modeling all-atom biomolecular dynamics",
-      "summary": "LQ-Molecule is a non-Markovian generative model with multiscale memory and a dual-track spatiotemporal diffusion architecture that generates long all-atom biomolecular trajectories and supports diverse dynamics tasks with high accuracy and…",
-      "publishedAt": "2026-12-07T00:00:00.000Z",
-      "upvotes": 4,
-      "url": "https://huggingface.co/papers/2612.11317",
-      "codeUrl": "https://github.com/LingQiong-AI-Lab/LQ-Molecule"
-    },
-    {
-      "id": "2612.23707",
-      "title": "Playing the Long Game: Adversarial Self-Play for Multi-Turn Safety",
-      "summary": "Language models may refuse a harmful request when asked outright, but will often respond when an adversary decomposes the goal across multiple turns and adapts each follow-up to the model's prior replies. Static multi-turn safety datasets …",
-      "publishedAt": "2026-12-15T00:00:00.000Z",
-      "upvotes": 2,
-      "url": "https://huggingface.co/papers/2612.23707",
-      "codeUrl": "https://github.com/facebookresearch/parry"
-    },
-    {
-      "id": "2612.22924",
-      "title": "Surround: Camera-Controllable 360° Video Generation from Sparse Views via Persistent 3D Conditioning",
-      "summary": "Surround generates camera-controllable 360° video from unordered perspective images by fine-tuning a video diffusion model with point-cloud render conditioning and distilling it into a fast autoregressive generator.",
-      "publishedAt": "2026-12-14T18:55:40.000Z",
-      "upvotes": 3,
-      "url": "https://huggingface.co/papers/2612.22924",
-      "codeUrl": "https://github.com/facebookresearch/surround"
-    },
-    {
-      "id": "2612.27739",
-      "title": "BSM Atlas: Forces and Matter Beyond the Standard Model",
-      "summary": "Forces and matter are the defining ingredients of the Standard Model and serve as a starting point for classifying its extensions in the BSM Atlas: bsm-atlas.org. Each entry records a theory's gauge algebra, the Lorentz and gauge represent…",
-      "publishedAt": "2026-12-17T01:36:40.000Z",
-      "upvotes": 1,
-      "url": "https://huggingface.co/papers/2612.27739",
-      "codeUrl": "https://github.com/bastoscostadavi/bsm-atlas"
+      "id": "2612.38130",
+      "title": "Adaptive Gradient Descent Breaks the Silver Rate",
+      "summary": "Determining the optimal convergence rate of adaptive gradient descent is a fundamental problem in first-order optimization. For smooth convex minimization, the Silver Stepsize Schedule attains the optimal worst-case rate Θ(T^{-s}) among de…",
+      "publishedAt": "2026-12-23T00:00:00.000Z",
+      "upvotes": 10,
+      "url": "https://huggingface.co/papers/2612.38130",
+      "codeUrl": "https://github.com/sizzziy/adaptive-gd-break-silver"
     }
   ],
   "models": [
     {
-      "id": "LoyalAI/loyal-6gb",
-      "updatedAt": "2026-12-18T14:37:42.000Z",
-      "likes": 647,
-      "downloads": 265439,
-      "license": "apache-2.0",
-      "url": "https://huggingface.co/LoyalAI/loyal-6gb"
+      "id": "zai-org/GLM-5.4",
+      "updatedAt": "2026-12-23T15:32:13.000Z",
+      "likes": 1083,
+      "downloads": 14124,
+      "license": "other",
+      "url": "https://huggingface.co/zai-org/GLM-5.4"
+    },
+    {
+      "id": "FermionResearch/Neutrino-2",
+      "updatedAt": "2026-12-27T00:07:01.000Z",
+      "likes": 634,
+      "downloads": 12050,
+      "license": "other",
+      "url": "https://huggingface.co/FermionResearch/Neutrino-2"
     },
     {
       "id": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
-      "updatedAt": "2026-12-19T00:12:06.000Z",
-      "likes": 471,
-      "downloads": 4868,
+      "updatedAt": "2026-12-23T22:19:24.000Z",
+      "likes": 1233,
+      "downloads": 22136,
       "license": "other",
       "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B"
     },
     {
-      "id": "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF",
-      "updatedAt": "2026-12-15T09:06:37.000Z",
-      "likes": 678,
-      "downloads": 534671,
-      "license": "mit",
-      "url": "https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF"
+      "id": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+      "updatedAt": "2026-12-22T17:52:49.000Z",
+      "likes": 471,
+      "downloads": 122439,
+      "license": "other",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF"
     },
     {
-      "id": "banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF",
-      "updatedAt": "2026-12-20T07:28:13.000Z",
-      "likes": 586,
-      "downloads": 599064,
+      "id": "LoyalAI/loyal-6gb",
+      "updatedAt": "2026-12-18T14:37:42.000Z",
+      "likes": 1145,
+      "downloads": 535811,
       "license": "apache-2.0",
-      "url": "https://huggingface.co/banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF"
+      "url": "https://huggingface.co/LoyalAI/loyal-6gb"
     },
     {
-      "id": "GeneralReasoning/Relic-Y2K-20B-Chat",
-      "updatedAt": "2026-12-17T13:49:21.000Z",
-      "likes": 328,
-      "downloads": 1697,
-      "license": "apache-2.0",
-      "url": "https://huggingface.co/GeneralReasoning/Relic-Y2K-20B-Chat"
-    },
-    {
-      "id": "nvidia/Qwen4-35B-A3B-NVFP4",
-      "updatedAt": "2026-12-17T18:49:20.000Z",
-      "likes": 331,
-      "downloads": 10551,
-      "license": "apache-2.0",
-      "url": "https://huggingface.co/nvidia/Qwen4-35B-A3B-NVFP4"
+      "id": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+      "updatedAt": "2026-12-22T17:51:58.000Z",
+      "likes": 326,
+      "downloads": 7023,
+      "license": "other",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16"
     }
   ],
   "recommendations": [
